@@ -186,47 +186,47 @@ export default function BurgerMenuDrawer({
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  // Link formateado para WhatsApp con modalidad, dirección y forma de pago (sin emojis 4-byte que rompen en WhatsApp Desktop)
+  // Link formateado para WhatsApp con modalidad y dirección
   const buildWhatsAppUrl = () => {
     if (cart.length === 0) return '#';
     let msg = '¡Hola BOIS! Quiero hacer este pedido desde la web:\n\n';
 
     cart.forEach((item) => {
       const sizeLabel = item.size.charAt(0).toUpperCase() + item.size.slice(1);
-      msg += `• ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
+      msg += `🍔 ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
       if (item.note && item.note.trim()) {
         msg += `   ↳ Aclaración: ${item.note.trim()}\n`;
       }
     });
 
-    msg += `\n*Total: $${totalPrice.toLocaleString('es-AR')}*\n`;
-    msg += `_(Todas las burgers incluyen papas fritas)_\n\n`;
+    msg += `\n💰 *Total: $${totalPrice.toLocaleString('es-AR')}*\n`;
+    msg += `🍟 _(Todas las burgers incluyen papas fritas)_\n\n`;
 
     if (orderType === 'delivery') {
-      msg += `*Modalidad:* DELIVERY\n`;
+      msg += `🛵 *Modalidad: DELIVERY*\n`;
       if (deliveryAddress && deliveryAddress.trim()) {
-        msg += `*Dirección de entrega:* ${deliveryAddress.trim()}\n`;
+        msg += `📍 *Dirección de entrega*: ${deliveryAddress.trim()}\n`;
       } else {
-        msg += `*Dirección de entrega:* (Te paso la dirección a continuación)\n`;
+        msg += `📍 *Dirección de entrega*: (Te paso la dirección a continuación)\n`;
       }
     } else {
-      msg += `*Modalidad:* PASAR A RETIRAR (Take Away)\n`;
-      msg += `*Retiro por el local:* Tucumán 2900 (esquina Castelli 2000)\n`;
+      msg += `🛍️ *Modalidad: PASAR A RETIRAR (Take Away)*\n`;
+      msg += `📍 *Retiro por el local*: Tucumán 2900 (esquina Castelli 2000)\n`;
     }
 
     msg +=
       paymentMethod === 'efectivo'
-        ? `*Forma de pago:* Efectivo\n`
-        : `*Forma de pago:* Transferencia\n`;
+        ? `💵 *Forma de pago*: Efectivo\n`
+        : `📲 *Forma de pago*: Transferencia\n`;
 
     if (generalNote && generalNote.trim()) {
-      msg += `*Nota adicional:* ${generalNote.trim()}\n`;
+      msg += `📝 *Nota adicional*: ${generalNote.trim()}\n`;
     }
 
     msg += `\n¿Me confirman demora? ¡Muchas gracias!`;
 
     const phone = SITE_CONFIG.contact.whatsappPhone || '5492234251674';
-    return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
   };
 
   if (!isOpen) return null;

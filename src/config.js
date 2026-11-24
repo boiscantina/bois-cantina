@@ -149,7 +149,7 @@ export const SITE_CONFIG = {
       { icon: "badge", label: "Beneficios", text: "Promos todos los días." },
     ],
     ctaText: "Ver menú y pedir ahora",
-    ctaPrompt: "¡Hola BOIS! Quiero ver el menú y hacer un pedido de burgers.",
+    ctaPrompt: "¡Hola BOIS! Quiero ver el menú y hacer un pedido de burgers 🍔🍟",
   },
 
   // Las 3 Hamburguesas Destacadas (con fotos 100% reales de BOIS)
@@ -359,7 +359,7 @@ export const SITE_CONFIG = {
       "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con café de especialidad y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
     ctaText: "Reservar mesa o evento",
     ctaPrompt:
-      "¡Hola BOIS! Quiero consultar disponibilidad para reservar una mesa o festejo grupal.",
+      "¡Hola BOIS! Quiero consultar disponibilidad para reservar una mesa / festejo grupal 🎉",
     gallery: [
       {
         type: "image",
