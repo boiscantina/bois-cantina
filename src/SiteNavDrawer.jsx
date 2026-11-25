@@ -3,6 +3,7 @@ import {
   X,
   Home,
   Beef,
+  Utensils,
   Star,
   PartyPopper,
   Coffee,
@@ -54,6 +55,13 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
       subtitle: '12 opciones smasheadas, crispy y veggies',
       icon: Beef,
       badge: '12 Variedades',
+    },
+    {
+      id: 'menu-del-dia',
+      title: 'Menú del Día',
+      subtitle: 'Lun a Vie desde las 11 hs · Salón $18.500 / Take Away $13.500',
+      icon: Utensils,
+      badge: 'Lun a Vie',
     },
     {
       id: 'resenas',

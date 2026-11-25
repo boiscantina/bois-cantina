@@ -152,6 +152,58 @@ export const SITE_CONFIG = {
     ctaPrompt: "¡Hola BOIS! Quiero ver el menú y hacer un pedido de burgers 🍔🍟",
   },
 
+  // Sección: Menú del Día / Menú Ejecutivo (SEO Local + GEO + Conversión Mediodía)
+  dailyMenuSection: {
+    eyebrow: "LUNES A VIERNES · DESDE LAS 11 HS",
+    title: "Menú del Día & Menú Ejecutivo",
+    description:
+      "Resolvemos tu almuerzo en Mar del Plata con un plato casero distinto cada día: rico, abundante y listo rápido. Ideal para cortar la jornada laboral o comer bien sin cocinar.",
+    options: [
+      {
+        id: "salon",
+        title: "En Salón",
+        price: 18500,
+        badge: "Más completo",
+        includes: [
+          "Plato casero abundante del día",
+          "Bebida incluida",
+          "Café de especialidad incluido",
+        ],
+      },
+      {
+        id: "takeaway",
+        title: "Take Away",
+        price: 13500,
+        badge: "Retiro rápido",
+        includes: [
+          "Plato casero abundante del día",
+          "Bebida incluida",
+          "Retirás desde las 11 hs por Tucumán 2900 (o delivery desde las 12 hs)",
+        ],
+      },
+    ],
+    photos: [
+      {
+        src: "/images/menu-dia/sorrentinos.jpg",
+        alt: "Sorrentinos caseros gratinados con salsa fileto y crema del menú del día en BOIS Mar del Plata",
+        caption: "Pastas caseras & salsas",
+      },
+      {
+        src: "/images/menu-dia/bondiola-braseada.jpg",
+        alt: "Carne braseada glaseada con papas españolas y encurtidos del menú ejecutivo de BOIS",
+        caption: "Braseados & guarniciones",
+      },
+      {
+        src: "/images/menu-dia/sandwich-braseado.jpg",
+        alt: "Sándwich de carne desmenuzada con papas cuña y tomates cherry en BOIS Mar del Plata",
+        caption: "Platos abundantes cada mediodía",
+      },
+    ],
+    ctaText: "Consultar el plato de hoy por WhatsApp",
+    ctaPrompt:
+      "¡Hola BOIS! ¿Cuál es el menú del día / menú ejecutivo de hoy?",
+  },
+
   // Las 3 Hamburguesas Destacadas (con fotos 100% reales de BOIS)
   starBurgers: [
     {
@@ -463,8 +515,12 @@ export const SITE_CONFIG = {
       a: "Sí, todas nuestras Smash Burgers pueden pedirse con pan sin gluten (Sin TACC) o medallón vegano/vegetariano.",
     },
     {
-      q: "¿Qué opciones tienen para desayunar, entrenar (Fit) o almorzar?",
-      a: "Café Fruto Negro de Bolivia, medialunas, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On). De lunes a viernes, menú ejecutivo con bebida incluida.",
+      q: "¿Qué incluye el menú del día / menú ejecutivo y cuánto sale?",
+      a: "De lunes a viernes desde las 11 hs sacamos un plato casero distinto, rico y abundante. En salón sale $18.500 (incluye plato del día, bebida y café) y en modalidad Take Away sale $13.500 (incluye plato del día y bebida). También podés pedirlo por delivery desde las 12 hs escribiéndonos por WhatsApp.",
+    },
+    {
+      q: "¿Qué opciones tienen para desayunar o entrenar (Fit)?",
+      a: "Café Fruto Negro de Bolivia, medialunas, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On).",
     },
   ],
 

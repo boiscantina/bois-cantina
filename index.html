@@ -181,8 +181,35 @@
               },
               {
                 "@type": "Menu",
-                "name": "Menú Ejecutivo de Lunes a Viernes",
-                "url": "/menus/menu-mediodia.pdf"
+                "name": "Menú del Día / Menú Ejecutivo de Lunes a Viernes (desde las 11 hs)",
+                "hasMenuSection": [
+                  {
+                    "@type": "MenuSection",
+                    "name": "Opciones de Almuerzo Ejecutivo en Mar del Plata",
+                    "hasMenuItem": [
+                      {
+                        "@type": "MenuItem",
+                        "name": "Menú Ejecutivo en Salón (Plato del día + Bebida + Café)",
+                        "description": "Plato casero abundante distinto cada día de lunes a viernes desde las 11 hs en Tucumán 2900 esq. Castelli, Mar del Plata. Incluye bebida y café.",
+                        "offers": {
+                          "@type": "Offer",
+                          "price": "18500",
+                          "priceCurrency": "ARS"
+                        }
+                      },
+                      {
+                        "@type": "MenuItem",
+                        "name": "Menú del Día Take Away (Plato del día + Bebida)",
+                        "description": "Plato casero abundante distinto cada día de lunes a viernes desde las 11 hs para retirar por el local. Incluye bebida.",
+                        "offers": {
+                          "@type": "Offer",
+                          "price": "13500",
+                          "priceCurrency": "ARS"
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               {
                 "@type": "Menu",
@@ -228,10 +255,18 @@
               },
               {
                 "@type": "Question",
+                "name": "¿Qué incluye el menú del día / menú ejecutivo de BOIS en Mar del Plata y cuánto sale?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "De lunes a viernes a partir de las 11:00 hs ofrecemos un plato casero distinto, rico y abundante. En salón cuesta $18.500 e incluye plato del día, bebida y café; en Take Away cuesta $13.500 e incluye plato del día y bebida. Estamos en Tucumán 2900 esquina Castelli (zona Paseo Aldrey, Mar del Plata)."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "¿Qué opciones tienen para desayunar, entrenar (Fit) o almorzar?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Servimos café de especialidad Fruto Negro importado de Bolivia, medialunas horneadas en el momento, huevos con panceta, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On). Además, de lunes a viernes ofrecemos un nuevo menú ejecutivo abundante con bebida incluida."
+                  "text": "Servimos café de especialidad Fruto Negro importado de Bolivia, medialunas horneadas en el momento, huevos con panceta, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On). Además, de lunes a viernes desde las 11 hs ofrecemos menú ejecutivo en salón ($18.500 con bebida y café) y Take Away ($13.500 con bebida)."
                 }
               }
             ]

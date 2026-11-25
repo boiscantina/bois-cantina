@@ -477,6 +477,97 @@ export default function App() {
           </div>
         </section>
 
+        {/* 2B. MENÚ DEL DÍA / MENÚ EJECUTIVO (LUNES A VIERNES DESDE LAS 11 HS) */}
+        <section
+          id="menu-del-dia"
+          className="daily-menu-section"
+          aria-label="Menú del Día y Menú Ejecutivo en Mar del Plata"
+        >
+          <div className="container">
+            <div className="daily-menu-card">
+              <div className="daily-menu-top">
+                <div className="daily-menu-intro">
+                  <span className="section-eyebrow">
+                    <Clock size={14} /> {SITE_CONFIG.dailyMenuSection.eyebrow}
+                  </span>
+                  <h2 className="section-title daily-menu-title">
+                    {SITE_CONFIG.dailyMenuSection.title}
+                  </h2>
+                  <p className="section-description daily-menu-desc">
+                    {SITE_CONFIG.dailyMenuSection.description}
+                  </p>
+                </div>
+
+                {/* Fotos reales de platos del mediodía */}
+                <div className="daily-menu-photos-grid" role="list" aria-label="Ejemplos de platos del menú del día">
+                  {SITE_CONFIG.dailyMenuSection.photos.map((photo, idx) => (
+                    <figure key={idx} className="daily-menu-photo-card" role="listitem">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="daily-menu-photo-img"
+                      />
+                      <figcaption className="daily-menu-photo-caption">
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+
+              {/* 2 Tarjetas de Precio: Salón ($18.500) y Take Away ($13.500) */}
+              <div className="daily-menu-options-grid">
+                {SITE_CONFIG.dailyMenuSection.options.map((opt) => (
+                  <div
+                    key={opt.id}
+                    className={`daily-menu-option-card ${opt.id === 'salon' ? 'is-featured' : ''}`}
+                  >
+                    <div className="daily-menu-option-head">
+                      <div>
+                        <span className="daily-menu-option-badge">{opt.badge}</span>
+                        <h3 className="daily-menu-option-title">{opt.title}</h3>
+                      </div>
+                      <div className="daily-menu-price-box">
+                        <span className="daily-menu-price-value">
+                          ${opt.price.toLocaleString('es-AR')}
+                        </span>
+                      </div>
+                    </div>
+                    <ul className="daily-menu-includes-list">
+                      {opt.includes.map((line, i) => (
+                        <li key={i}>
+                          <CheckCircle2 size={15} />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA directo para consultar el plato del día */}
+              <div className="daily-menu-cta-bar">
+                <p className="daily-menu-cta-hint">
+                  <Sparkles size={15} />
+                  <span>Cada día cambiamos la propuesta · Consultá el plato de hoy y reservalo sin esperas</span>
+                </p>
+                <a
+                  href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-daily-menu-wa"
+                  onClick={() => trackWhatsAppLead('menu_ejecutivo')}
+                >
+                  <MessageCircle size={18} />
+                  <span>{SITE_CONFIG.dailyMenuSection.ctaText}</span>
+                  <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 3. PRUEBA SOCIAL ELEVADA: GOOGLE MAPS REVIEWS (4.9★ · +271 OPINIONES) */}
         <section id="resenas" className="reviews-section" aria-label="Reseñas reales en Google Maps">
           <div className="container">

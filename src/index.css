@@ -5198,3 +5198,300 @@ a {
     padding: 7px 10px;
   }
 }
+
+
+/* ==========================================================================
+   SECCIÓN MENÚ DEL DÍA / MENÚ EJECUTIVO (LUNES A VIERNES DESDE LAS 11 HS)
+   ========================================================================== */
+.daily-menu-section {
+  padding: 64px 0;
+  background: var(--bg-page);
+}
+
+.daily-menu-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 28px;
+  padding: clamp(26px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  box-shadow: 0 18px 40px rgba(26, 72, 97, 0.07);
+}
+
+.daily-menu-top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.daily-menu-intro {
+  max-width: 720px;
+}
+
+.daily-menu-title {
+  margin-bottom: 10px;
+}
+
+.daily-menu-desc {
+  margin-bottom: 0;
+}
+
+.daily-menu-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.daily-menu-photo-card {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  box-shadow: 0 10px 24px rgba(18, 52, 71, 0.08);
+}
+
+.daily-menu-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.daily-menu-photo-card:hover .daily-menu-photo-img {
+  transform: scale(1.05);
+}
+
+.daily-menu-photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 14px 12px;
+  background: linear-gradient(to top, rgba(12, 32, 44, 0.84) 0%, transparent 100%);
+  color: var(--bois-cream);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.daily-menu-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.daily-menu-option-card {
+  background: var(--bg-page);
+  border: 1.5px solid var(--border-light);
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.daily-menu-option-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(26, 72, 97, 0.08);
+}
+
+.daily-menu-option-card.is-featured {
+  background: var(--bois-blue);
+  border-color: var(--bois-blue);
+  color: var(--bois-cream);
+  box-shadow: 0 16px 32px rgba(26, 72, 97, 0.18);
+}
+
+.daily-menu-option-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.daily-menu-option-card.is-featured .daily-menu-option-head {
+  border-bottom-color: rgba(252, 251, 228, 0.22);
+}
+
+.daily-menu-option-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bois-sage-soft);
+  color: var(--bois-blue);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+}
+
+.daily-menu-option-card.is-featured .daily-menu-option-badge {
+  background: var(--bois-sage);
+  color: var(--bois-blue-dark);
+}
+
+.daily-menu-option-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--bois-blue);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.daily-menu-option-card.is-featured .daily-menu-option-title {
+  color: var(--bois-cream);
+}
+
+.daily-menu-price-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.daily-menu-price-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  color: var(--bois-blue);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.daily-menu-option-card.is-featured .daily-menu-price-value {
+  color: var(--bois-sage);
+}
+
+.daily-menu-includes-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.daily-menu-includes-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.daily-menu-includes-list li svg {
+  color: var(--wa-green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.daily-menu-option-card.is-featured .daily-menu-includes-list li {
+  color: rgba(252, 251, 228, 0.92);
+}
+
+.daily-menu-option-card.is-featured .daily-menu-includes-list li svg {
+  color: var(--bois-sage);
+}
+
+.daily-menu-cta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: var(--bois-cream);
+  border: 1px solid var(--bois-sage);
+  border-radius: 18px;
+  padding: 16px 20px;
+}
+
+.daily-menu-cta-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--bois-blue);
+  margin: 0;
+}
+
+.daily-menu-cta-hint svg {
+  flex-shrink: 0;
+  color: var(--bois-blue);
+}
+
+.btn-daily-menu-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--wa-green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px var(--wa-glow);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-daily-menu-wa:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .daily-menu-section {
+    padding: 46px 0;
+  }
+
+  .daily-menu-photos-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .daily-menu-photos-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .daily-menu-photo-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+
+  .daily-menu-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-menu-cta-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .daily-menu-cta-hint {
+    justify-content: center;
+  }
+
+  .btn-daily-menu-wa {
+    width: 100%;
+    white-space: normal;
+  }
+}
