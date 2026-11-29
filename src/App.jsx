@@ -1442,20 +1442,6 @@ export default function App() {
         </div>
       </footer>
 
-      {/* BOTÓN FLOTANTE A LA IZQUIERDA (CÓMO LLEGAR EN MAPS) */}
-      <div className="floating-cta-bar">
-        <a
-          href={SITE_CONFIG.contact.googleMapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="floating-maps-btn"
-          aria-label="Cómo llegar a Tucumán 2901, Mar del Plata en Google Maps"
-        >
-          <MapPin size={19} />
-          <span>Cómo llegar</span>
-        </a>
-      </div>
-
       {/* PASTILLA FLOTANTE DEL PEDIDO (SOLO APARECE CUANDO EL USUARIO SALE DE LA SECCIÓN DE BURGERS) */}
       {burgerCart.length > 0 && !isBurgerDrawerOpen && !isBurgersVisible && (
         <button
