@@ -1234,7 +1234,7 @@ export default function App() {
                     onClick={() => trackWhatsAppLead('horarios')}
                   >
                     <MessageCircle size={16} />
-                    <span>WhatsApp {SITE_CONFIG.contact.whatsappDisplay}</span>
+                    <span>Escribinos por acá</span>
                   </a>
                 </div>
               </div>
@@ -1415,7 +1415,7 @@ export default function App() {
                   onClick={() => trackWhatsAppLead('footer')}
                 >
                   <MessageCircle size={16} />
-                  <span>WhatsApp {SITE_CONFIG.contact.whatsappDisplay}</span>
+                  <span>Consultas &amp; Reservas</span>
                   <ArrowUpRight size={14} />
                 </a>
               </div>

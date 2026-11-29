@@ -6461,9 +6461,11 @@ a {
 }
 
 .btn-footer-editorial-ig:hover {
-  background: rgba(252, 251, 228, 0.18);
-  border-color: var(--bois-sage);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(220, 39, 67, 0.35);
+  transform: translateY(-2px);
 }
 
 .btn-footer-editorial-wa {

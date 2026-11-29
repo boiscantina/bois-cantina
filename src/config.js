@@ -74,8 +74,8 @@ export const SITE_CONFIG = {
   // Imagen de fondo principal del Hero y sección interactiva de 3 pilares debajo del Hero
   heroBackgroundImage: "/images/hero-bois.jpg",
   introSection: {
-    title: "Especialistas en buenos planes",
-    lead: "El punto de encuentro en zona Paseo Aldrey que resuelve cualquier momento del día. Ideal para venir solo a desconectar o juntarse a comer bien, de la mañana a la noche.",
+    title: "Siempre es un buen plan venir a Tucumán & Castelli",
+    lead: "El punto de encuentro en zona Paseo Aldrey que resuelve cualquier momento del día. Ideal para venir solo a desconectar o juntarse a comer bien, de la mañana a la noche. Los fines de semana siempre con plancitos & eventos para conocernos mejor.",
     mapEmbedUrl:
       "https://maps.google.com/maps?q=Tucuman+2901,+Mar+del+Plata,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed",
     mapAddressLabel: "Tucumán esq. Castelli",
