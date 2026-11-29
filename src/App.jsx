@@ -1316,74 +1316,117 @@ export default function App() {
         </section>
       </main>
 
-      {/* FOOTER CON FONDO AZUL MARCA (#1A4861), BARRA DE INSTAGRAM Y LINKS */}
-      <footer className="site-footer">
+      {/* FOOTER EDITORIAL EN 3 COLUMNAS */}
+      <footer className="site-footer site-footer-editorial">
         <div className="container footer-inner">
-          {/* Frase y accesos de Seguinos en Instagram */}
-          <div className="footer-instagram-bar">
-            <div className="footer-instagram-lead">
-              <Instagram size={24} className="footer-ig-icon" />
-              <div>
-                <strong className="footer-ig-title">Seguinos en Instagram</strong>
-                <p className="footer-ig-subtitle">
-                  {SITE_CONFIG.instagram.sectionSubtitle}
-                </p>
-              </div>
-            </div>
-            <div className="footer-instagram-buttons">
-              {SITE_CONFIG.instagram.accounts.map((acc) => (
-                <a
-                  key={acc.handle}
-                  href={acc.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-footer-ig"
-                  onClick={() =>
-                    trackEvent('click_instagram', { account: acc.handle, location: 'footer' })
-                  }
-                >
-                  <Instagram size={16} />
-                  <span>{acc.label}</span>
-                  <ArrowUpRight size={14} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="footer-bottom-row">
-            <div className="footer-brand">
+          <div className="footer-editorial-grid">
+            {/* Columna 1: Marca y reputación */}
+            <div className="footer-col footer-col-brand">
               <img
                 src={SITE_CONFIG.logos.fullCream}
-                alt="BOIS café & cantina"
-                className="footer-logo-img"
+                alt="BOIS café, cantina & hamburguesería"
+                className="footer-editorial-logo"
               />
-              <div className="footer-brand-info">
-                <strong>
-                  {SITE_CONFIG.brandName} · {SITE_CONFIG.brandSub}
-                </strong>
-                <span>
-                  {SITE_CONFIG.city} · Calificación {SITE_CONFIG.googleRating.score}★ (+{SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)
-                </span>
-              </div>
-            </div>
-            <div className="footer-links">
-              <a href="#horarios-faq" onClick={scrollToSection('horarios-faq')}>Horarios &amp; Dudas</a>
-              <a href={SITE_CONFIG.contact.googleMapsUrl} target="_blank" rel="noopener noreferrer">
-                Cómo llegar
-              </a>
+              <strong className="footer-editorial-brandline">
+                {SITE_CONFIG.brandName} · {SITE_CONFIG.brandSub}
+              </strong>
+              <p className="footer-editorial-tagline">
+                Tu punto de encuentro en Mar del Plata, de la mañana a la noche.
+              </p>
               <a
-                href={mainWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppLead('footer')}
+                href="#resenas"
+                onClick={scrollToSection('resenas')}
+                className="footer-rating-badge"
               >
-                WhatsApp ({SITE_CONFIG.contact.whatsappDisplay})
+                <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                <span>
+                  <strong>{SITE_CONFIG.googleRating.score}</strong> (+{SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)
+                </span>
               </a>
+            </div>
+
+            {/* Columna 2: Navegación rápida */}
+            <nav className="footer-col footer-col-nav" aria-label="Enlaces del pie de página">
+              <h3 className="footer-col-heading">Explorar</h3>
+              <ul className="footer-nav-list">
+                <li>
+                  <a href="#burgers" onClick={scrollToSection('burgers')}>
+                    Hamburguesas
+                  </a>
+                </li>
+                <li>
+                  <a href="#menu-del-dia" onClick={scrollToSection('menu-del-dia')}>
+                    Menú del Día
+                  </a>
+                </li>
+                <li>
+                  <a href="#cumples" onClick={scrollToSection('cumples')}>
+                    Cumpleaños &amp; Grupos
+                  </a>
+                </li>
+                <li>
+                  <a href="#horarios-faq" onClick={scrollToSection('horarios-faq')}>
+                    Horarios &amp; Dudas
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE_CONFIG.contact.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('click_como_llegar', { location: 'footer' })}
+                  >
+                    Cómo llegar <ArrowUpRight size={13} />
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            {/* Columna 3: Comunidad & Contacto */}
+            <div className="footer-col footer-col-social">
+              <h3 className="footer-col-heading">Seguinos &amp; Escribinos</h3>
+              <p className="footer-social-subtitle">
+                {SITE_CONFIG.instagram.sectionSubtitle}
+              </p>
+              <div className="footer-social-stack">
+                <div className="footer-ig-pair">
+                  {SITE_CONFIG.instagram.accounts.map((acc) => (
+                    <a
+                      key={acc.handle}
+                      href={acc.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-footer-editorial-ig"
+                      onClick={() =>
+                        trackEvent('click_instagram', { account: acc.handle, location: 'footer' })
+                      }
+                    >
+                      <Instagram size={15} />
+                      <span>{acc.handle}</span>
+                      <ArrowUpRight size={13} />
+                    </a>
+                  ))}
+                </div>
+                <a
+                  href={mainWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-footer-editorial-wa"
+                  onClick={() => trackWhatsAppLead('footer')}
+                >
+                  <MessageCircle size={16} />
+                  <span>WhatsApp {SITE_CONFIG.contact.whatsappDisplay}</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="footer-credits-row">
-            <span>
+          <div className="footer-legal-bar">
+            <span className="footer-copyright">
+              © {new Date().getFullYear()} {SITE_CONFIG.brandName} · {SITE_CONFIG.city}
+            </span>
+            <span className="footer-credits-inline">
               Comunicación digital y estrategia web por{' '}
               <a
                 href="https://api.whatsapp.com/send?phone=5492236369800&text=%C2%A1Hola%20VREAL!%20Vi%20la%20web%20de%20BOIS%20y%20me%20gustar%C3%ADa%20consultar%20por%20comunicaci%C3%B3n%20digital%20y%20estrategia%20web."

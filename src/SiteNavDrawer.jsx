@@ -133,7 +133,7 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
             />
             <div>
               <span className="site-nav-title">Navegación</span>
-              <span className="site-nav-sub">BOIS Café & Cantina</span>
+              <span className="site-nav-sub">BOIS · café, cantina &amp; hamburguesería</span>
             </div>
           </div>
           <button

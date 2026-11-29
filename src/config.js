@@ -6,7 +6,7 @@
 
 export const SITE_CONFIG = {
   brandName: "BOIS",
-  brandSub: "café & cantina",
+  brandSub: "café, cantina & hamburguesería",
   city: "Mar del Plata",
   neighborhood: "Zona Paseo Aldrey (a 5 cuadras)",
   addressFull:

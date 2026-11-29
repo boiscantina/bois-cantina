@@ -6319,3 +6319,195 @@ a {
 .footer-credits-link:hover {
   color: var(--bois-cream);
 }
+
+
+/* ==========================================================================
+   FOOTER EDITORIAL EN 3 COLUMNAS (BOIS CAFÉ, CANTINA & HAMBURGUESERÍA)
+   ========================================================================== */
+.site-footer.site-footer-editorial {
+  background: linear-gradient(180deg, #163d53 0%, #0e2838 100%);
+  color: var(--bois-cream);
+  padding: 56px 0 32px;
+  border-top: 1px solid rgba(252, 251, 228, 0.12);
+}
+
+.footer-editorial-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.15fr);
+  gap: 40px;
+  padding-bottom: 36px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-editorial-logo {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
+
+.footer-editorial-brandline {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bois-cream);
+  line-height: 1.25;
+}
+
+.footer-editorial-tagline {
+  font-size: 0.86rem;
+  color: rgba(252, 251, 228, 0.78);
+  line-height: 1.5;
+  max-width: 320px;
+  margin: 0;
+}
+
+.footer-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  background: rgba(252, 251, 228, 0.08);
+  border: 1px solid rgba(252, 251, 228, 0.18);
+  color: var(--bois-cream);
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  text-decoration: none;
+  margin-top: 4px;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.footer-rating-badge:hover {
+  background: rgba(252, 251, 228, 0.15);
+  border-color: var(--bois-sage);
+}
+
+.footer-col-heading {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--bois-sage);
+  margin: 0 0 4px;
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-nav-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(252, 251, 228, 0.86);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-nav-list a:hover {
+  color: var(--bois-sage);
+  transform: translateX(3px);
+}
+
+.footer-social-subtitle {
+  font-size: 0.84rem;
+  color: rgba(252, 251, 228, 0.76);
+  line-height: 1.45;
+  margin: 0 0 4px;
+}
+
+.footer-social-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-ig-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.btn-footer-editorial-ig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(252, 251, 228, 0.09);
+  border: 1px solid rgba(252, 251, 228, 0.22);
+  color: var(--bois-cream);
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-footer-editorial-ig:hover {
+  background: rgba(252, 251, 228, 0.18);
+  border-color: var(--bois-sage);
+  transform: translateY(-1px);
+}
+
+.btn-footer-editorial-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--wa-green);
+  color: #ffffff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-footer-editorial-wa:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-1px);
+}
+
+.footer-legal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(252, 251, 228, 0.14);
+  font-size: 0.78rem;
+  color: rgba(252, 251, 228, 0.65);
+}
+
+@media (max-width: 860px) {
+  .footer-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .footer-legal-bar {
+    flex-direction: column;
+    text-align: center;
+    padding-bottom: 58px;
+  }
+}
