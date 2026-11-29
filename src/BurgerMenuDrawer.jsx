@@ -90,7 +90,7 @@ export default function BurgerMenuDrawer({
     }
   }, [isOpen, onClose]);
 
-  // Si abrieron el drawer para un burger específico, hacer scroll hasta él
+  // Si abrieron el drawer para un burger específico, hacer scroll hasta él; si abrieron sin foco y ya hay carrito, desplegar el resumen
   useEffect(() => {
     if (isOpen && selectedBurgerIdToFocus) {
       setTimeout(() => {
@@ -99,8 +99,10 @@ export default function BurgerMenuDrawer({
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }, 150);
+    } else if (isOpen && !selectedBurgerIdToFocus && cart.length > 0) {
+      setShowCartDetails(true);
     }
-  }, [isOpen, selectedBurgerIdToFocus]);
+  }, [isOpen, selectedBurgerIdToFocus, cart.length]);
 
   const handleSizeChange = (burgerId, size) => {
     setSelectedSizes((prev) => ({

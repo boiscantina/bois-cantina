@@ -29,6 +29,8 @@ import {
   BadgePercent,
   Menu,
   X,
+  Plus,
+  Minus,
 } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl, getBoisLiveStatus } from './config';
 import BurgerMenuDrawer from './BurgerMenuDrawer';
@@ -84,6 +86,13 @@ export default function App() {
   const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [burgerCart, setBurgerCart] = useState([]);
+  const [selectedBurgerSizes, setSelectedBurgerSizes] = useState(() => {
+    const initial = {};
+    SITE_CONFIG.allBurgers.forEach((b) => {
+      initial[b.id] = b.defaultSize || Object.keys(b.prices)[0];
+    });
+    return initial;
+  });
   const [drawerFocusBurgerId, setDrawerFocusBurgerId] = useState(null);
   const [helpfulCounts, setHelpfulCounts] = useState(() =>
     SITE_CONFIG.reviews.reduce((acc, r) => ({ ...acc, [r.id]: r.helpfulCount || 4 }), {})
@@ -91,6 +100,64 @@ export default function App() {
   const [userLikedReviews, setUserLikedReviews] = useState({});
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
+
+  const handleInlineSizeChange = (burgerId, size) => {
+    setSelectedBurgerSizes((prev) => ({ ...prev, [burgerId]: size }));
+  };
+
+  const addBurgerInline = (burger) => {
+    const size = selectedBurgerSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
+    const price = burger.prices[size];
+    const itemKey = `${burger.id}_${size}`;
+
+    trackEvent('add_to_cart', {
+      currency: 'ARS',
+      value: price,
+      items: [
+        {
+          item_id: burger.id,
+          item_name: burger.name,
+          item_variant: size,
+          price,
+          quantity: 1,
+        },
+      ],
+    });
+
+    setBurgerCart((prev) => {
+      const idx = prev.findIndex((i) => i.key === itemKey);
+      if (idx >= 0) {
+        const updated = [...prev];
+        updated[idx] = { ...updated[idx], quantity: updated[idx].quantity + 1 };
+        return updated;
+      }
+      return [
+        ...prev,
+        {
+          key: itemKey,
+          burgerId: burger.id,
+          name: burger.name,
+          size,
+          price,
+          quantity: 1,
+          image: burger.image,
+          note: '',
+        },
+      ];
+    });
+  };
+
+  const updateBurgerInlineQty = (itemKey, delta) => {
+    setBurgerCart((prev) =>
+      prev
+        .map((item) => {
+          if (item.key !== itemKey) return item;
+          const nextQty = item.quantity + delta;
+          return nextQty > 0 ? { ...item, quantity: nextQty } : null;
+        })
+        .filter(Boolean)
+    );
+  };
 
   const scrollBurgerCarousel = (direction) => {
     if (burgerCarouselRef.current) {
@@ -338,12 +405,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. SECCIÓN BURGERS: LAYOUT SPLIT CON TEXTO A LA IZQUIERDA Y CARRUSEL A LA DERECHA */}
+        {/* 2. SECCIÓN BURGERS: FORMATO CATÁLOGO DELIVERY TIPO PEDIDOSYA */}
         <section id="burgers" className="burgers-section" aria-label="Hamburguesas Tope de Gama">
           <div className="container">
-            <div className="burgers-split-layout">
-              {/* COLUMNA IZQUIERDA: CONTENIDO Y CTA PRINCIPAL */}
-              <div className="burgers-split-content">
+            <div className="burgers-delivery-header">
+              <div className="burgers-delivery-intro">
                 <span className="section-eyebrow">
                   <Sparkles size={14} /> {SITE_CONFIG.burgersSection.eyebrow}
                 </span>
@@ -354,125 +420,153 @@ export default function App() {
                     </span>
                   ))}
                 </h2>
-                <p className="section-description burgers-split-lead">
+                <p className="section-description burgers-delivery-lead">
                   {SITE_CONFIG.burgersSection.description}
                 </p>
-
-                <div className="burger-specs-vertical">
-                  {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
-                    <div key={idx} className={`burger-spec-row spec-${spec.icon}`}>
-                      <div className={`burger-spec-icon-box box-${spec.icon}`} aria-hidden="true">
-                        {renderSpecIcon(spec.icon)}
-                      </div>
-                      <div className="burger-spec-text-group">
-                        <strong className="burger-spec-label">{spec.label}: </strong>
-                        <span className="burger-spec-desc">{spec.text}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Botón Ver menú y pedir ahora (Abre el Menú Lateral de Burgers) */}
-                <div className="burgers-split-cta-wrap">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      trackEvent('open_carta_burgers', { source: 'cta_principal' });
-                      setDrawerFocusBurgerId(null);
-                      setIsBurgerDrawerOpen(true);
-                    }}
-                    className="btn-burgers-main-cta"
-                    aria-label="Abrir menú de burgers y pedir online"
-                  >
-                    <Utensils size={20} className="cta-icon" />
-                    <span>{SITE_CONFIG.burgersSection.ctaText}</span>
-                    <ArrowUpRight size={19} className="arrow-icon" />
-                  </button>
-                </div>
               </div>
 
-              {/* COLUMNA DERECHA: CARRUSEL DE TODAS LAS BURGERS */}
-              <div className="burgers-carousel-wrap">
-                <div className="burgers-carousel-header">
-                  <span className="burgers-carousel-tag">
-                    <Sparkles size={13} />
-                    <span>Nuestra Carta ({SITE_CONFIG.allBurgers.length} Variedades)</span>
-                  </span>
-                  <div className="burgers-carousel-nav">
-                    <button
-                      type="button"
-                      onClick={() => scrollBurgerCarousel('left')}
-                      className="btn-carousel-arrow"
-                      aria-label="Burger anterior"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollBurgerCarousel('right')}
-                      className="btn-carousel-arrow"
-                      aria-label="Burger siguiente"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
+              <div className="burgers-specs-pills" aria-label="Diferenciales de nuestras hamburguesas">
+                {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
+                  <div key={idx} className={`burger-spec-pill spec-${spec.icon}`}>
+                    <span className="burger-spec-pill-icon" aria-hidden="true">
+                      {renderSpecIcon(spec.icon)}
+                    </span>
+                    <span>
+                      <strong>{spec.label}:</strong> {spec.text}
+                    </span>
                   </div>
-                </div>
+                ))}
+              </div>
 
-                {/* Track horizontal scrolleable de las 12 burgers con fotos reales */}
-                <div className="burgers-carousel-track-container" ref={burgerCarouselRef}>
-                  <div className="burgers-carousel-track">
-                    {SITE_CONFIG.allBurgers.map((burger) => {
-                      const basePrice = Object.values(burger.prices)[0];
-                      return (
-                        <article
-                          key={burger.id}
-                          className="burger-carousel-card"
-                          onClick={() => {
-                            trackEvent('open_carta_burgers', {
-                              source: 'carrusel',
-                              burger_name: burger.name,
-                            });
-                            setDrawerFocusBurgerId(burger.id);
-                            setIsBurgerDrawerOpen(true);
-                          }}
-                        >
-                          <div className="carousel-card-img-wrap">
-                            <img
-                              src={burger.image}
-                              alt={burger.name}
-                              loading="lazy"
-                              className="carousel-card-img"
-                            />
-                            {burger.badge && (
-                              <span className="carousel-card-badge">{burger.badge}</span>
-                            )}
-                          </div>
-                          <div className="carousel-card-body">
-                            <div className="carousel-card-head">
-                              <h3 className="carousel-card-title">{burger.name}</h3>
-                              <span className="carousel-card-price">
-                                <span className="price-label">Desde</span>
-                                <span className="price-value">${basePrice.toLocaleString('es-AR')}</span>
-                              </span>
-                            </div>
-                            <p className="carousel-card-desc">
-                              {burger.ingredientsSuffix}
-                            </p>
+              <div className="burgers-delivery-infobar">
+                <div className="burgers-delivery-infobar-left">
+                  <Flame size={16} />
+                  <span>
+                    <strong>Todas incluyen papas fritas</strong> · Elegí tamaño y tocá <strong>+ Agregar</strong> para armar tu pedido
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  className="btn-delivery-open-cart"
+                  onClick={() => {
+                    trackEvent('open_carta_burgers', { source: 'barra_carta' });
+                    setDrawerFocusBurgerId(null);
+                    setIsBurgerDrawerOpen(true);
+                  }}
+                >
+                  <ShoppingBag size={16} />
+                  <span>
+                    {burgerCart.length > 0
+                      ? `Ver mi pedido (${burgerCart.reduce((s, i) => s + i.quantity, 0)})`
+                      : 'Ver carrito / aclarar notas'}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Grilla 2 columnas estilo PedidosYa con las 12 burgers completas */}
+            <div className="burgers-delivery-grid">
+              {SITE_CONFIG.allBurgers.map((burger) => {
+                const sizes = Object.keys(burger.prices);
+                const activeSize = selectedBurgerSizes[burger.id] || sizes[0];
+                const activePrice = burger.prices[activeSize];
+                const itemKey = `${burger.id}_${activeSize}`;
+                const cartItem = burgerCart.find((i) => i.key === itemKey);
+
+                return (
+                  <article key={burger.id} className={`burger-delivery-card ${cartItem ? 'is-in-cart' : ''}`}>
+                    <div className="burger-delivery-info">
+                      <div className="burger-delivery-title-row">
+                        <h3 className="burger-delivery-title">{burger.name}</h3>
+                        {burger.badge && (
+                          <span className="burger-delivery-badge">{burger.badge}</span>
+                        )}
+                      </div>
+
+                      <p className="burger-delivery-desc">
+                        {burger.ingredientsSuffix}
+                      </p>
+
+                      {sizes.length > 1 ? (
+                        <div className="burger-delivery-sizes" role="radiogroup" aria-label={`Tamaño de ${burger.name}`}>
+                          {sizes.map((sz) => (
+                            <button
+                              key={sz}
+                              type="button"
+                              role="radio"
+                              aria-checked={activeSize === sz}
+                              className={`btn-delivery-size ${activeSize === sz ? 'is-active' : ''}`}
+                              onClick={() => handleInlineSizeChange(burger.id, sz)}
+                            >
+                              {sz.charAt(0).toUpperCase() + sz.slice(1)}
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="burger-delivery-single-size">Tamaño único · Con papas</span>
+                      )}
+
+                      <div className="burger-delivery-bottom">
+                        <span className="burger-delivery-price">
+                          ${activePrice.toLocaleString('es-AR')}
+                        </span>
+
+                        {cartItem ? (
+                          <div className="delivery-qty-stepper" aria-label={`Cantidad de ${burger.name} ${activeSize}`}>
                             <button
                               type="button"
-                              className="btn-carousel-card-action"
+                              className="btn-stepper"
+                              onClick={() => updateBurgerInlineQty(itemKey, -1)}
+                              aria-label="Quitar uno"
                             >
-                              <ShoppingBag size={17} />
-                              <span>Pedir / Ver tamaños</span>
-                              <ArrowRight size={15} />
+                              <Minus size={14} />
+                            </button>
+                            <span className="stepper-count">{cartItem.quantity}</span>
+                            <button
+                              type="button"
+                              className="btn-stepper is-plus"
+                              onClick={() => addBurgerInline(burger)}
+                              aria-label="Sumar uno"
+                            >
+                              <Plus size={14} />
                             </button>
                           </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn-delivery-add"
+                            onClick={() => addBurgerInline(burger)}
+                          >
+                            <Plus size={15} />
+                            <span>Agregar</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="burger-delivery-thumb"
+                      onClick={() => {
+                        trackEvent('open_carta_burgers', {
+                          source: 'foto_producto',
+                          burger_name: burger.name,
+                        });
+                        setDrawerFocusBurgerId(burger.id);
+                        setIsBurgerDrawerOpen(true);
+                      }}
+                      aria-label={`Ver detalles de ${burger.name}`}
+                    >
+                      <img
+                        src={burger.image}
+                        alt={burger.name}
+                        loading="lazy"
+                        className="burger-delivery-img"
+                      />
+                    </button>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
