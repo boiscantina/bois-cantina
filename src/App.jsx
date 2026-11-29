@@ -360,8 +360,9 @@ export default function App() {
 
               <h1 className="hero-title">
                 <span className="hero-title-main">
-                  <span className="hero-title-line">Las mejores <em>burgers</em></span>
-                  <span className="hero-title-line">de Mar del Plata</span>
+                  <span className="hero-title-line">¿Con ganas de probar</span>
+                  <span className="hero-title-line">las mejores <em>burgers</em></span>
+                  <span className="hero-title-line">de Mar del Plata?</span>
                 </span>
               </h1>
 
