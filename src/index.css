@@ -6797,3 +6797,26 @@ a {
   border-color: transparent;
   color: #ffffff;
 }
+
+
+/* Centrado en mobile de la intro y pills de la segunda sección (Burgers) */
+@media (max-width: 900px) {
+  .burgers-delivery-intro-col {
+    align-items: center;
+    text-align: center;
+  }
+
+  .burgers-delivery-intro-col .section-eyebrow {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .burgers-delivery-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .burgers-specs-pills {
+    justify-content: center;
+  }
+}
