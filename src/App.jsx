@@ -359,20 +359,11 @@ export default function App() {
               />
 
               <h1 className="hero-title">
-                <span className="hero-title-pretitle">
-                  Cafetería, Cantina &amp; Hamburguesería
-                </span>
                 <span className="hero-title-main">
                   <span className="hero-title-line">Las mejores <em>burgers</em></span>
                   <span className="hero-title-line">de Mar del Plata</span>
                 </span>
               </h1>
-
-              {/* Microtexto de valor para potenciar la conversión antes del CTA principal */}
-              <p className="hero-value-microcopy">
-                <CheckCircle2 size={15} />
-                <span>Armá tu pedido en la web, también atendemos directo por WhatsApp.</span>
-              </p>
 
               {/* CTA Principal (Abre el menú lateral para armar pedido) */}
               <div className="hero-actions">
