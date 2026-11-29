@@ -6831,6 +6831,8 @@ a {
 
 .btn-drawer-continue-step {
   width: 100%;
+  font-family: inherit;
+  text-align: left;
   background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   border: 1.5px solid rgba(187, 247, 208, 0.7);
   color: #ffffff;
