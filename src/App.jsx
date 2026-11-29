@@ -352,12 +352,6 @@ export default function App() {
 
           <div className="container hero-content">
             <div className="hero-direct">
-              <img
-                src={SITE_CONFIG.logos.fullCream}
-                alt="BOIS café & cantina Mar del Plata"
-                className="hero-logo-full"
-              />
-
               <h1 className="hero-title">
                 <span className="hero-title-main">
                   <span className="hero-title-line">¿Te tienta probar</span>
