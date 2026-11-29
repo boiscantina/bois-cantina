@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import {
   X,
-  Home,
   Beef,
   Utensils,
   Star,
@@ -13,11 +12,13 @@ import {
   Instagram,
   ChevronRight,
   ExternalLink,
+  ShoppingBag,
+  Navigation,
 } from 'lucide-react';
 import { SITE_CONFIG, getBoisLiveStatus, getWhatsAppUrl } from './config';
 import { trackEvent, trackWhatsAppLead } from './analytics';
 
-export default function SiteNavDrawer({ isOpen, onClose }) {
+export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
   const liveStatus = getBoisLiveStatus();
   const whatsappUrl = getWhatsAppUrl();
   const igBurgers =
@@ -44,54 +45,48 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
 
   const navItems = [
     {
-      id: 'inicio',
-      title: 'Inicio',
-      subtitle: 'Presentación & café Fruto Negro de Brasil',
-      icon: Home,
-    },
-    {
       id: 'burgers',
       title: 'Hamburguesas',
-      subtitle: '12 opciones smasheadas, crispy y veggies',
+      subtitle: 'Armá tu pedido · 12 opciones con papas',
       icon: Beef,
       badge: '12 Variedades',
     },
     {
       id: 'menu-del-dia',
       title: 'Menú del Día',
-      subtitle: 'Lun a Vie desde las 11 hs · Salón $18.500 / Take Away $13.500',
+      subtitle: 'Lun a Vie desde 11 hs · Salón $18.500 / Take Away $13.500',
       icon: Utensils,
       badge: 'Lun a Vie',
     },
     {
       id: 'resenas',
       title: 'Reseñas en Google',
-      subtitle: `${SITE_CONFIG.googleRating.score}★ en Google (${SITE_CONFIG.googleRating.reviewsCount} reseñas)`,
+      subtitle: `${SITE_CONFIG.googleRating.score}★ (+${SITE_CONFIG.googleRating.reviewsCount} reseñas verificadas)`,
       icon: Star,
       badge: `${SITE_CONFIG.googleRating.score}★`,
     },
     {
       id: 'cumples',
       title: 'Cumpleaños & Grupos',
-      subtitle: 'Deck y promos especiales',
+      subtitle: 'Reservas de mesas, salón & deck',
       icon: PartyPopper,
     },
     {
       id: 'sobre-bois',
       title: 'Sobre BOIS',
-      subtitle: 'Cantina de amigos, comidas & barcito',
+      subtitle: 'Café Fruto Negro, cantina & barcito',
       icon: Coffee,
     },
     {
       id: 'horarios-faq',
       title: 'Horarios & Dudas',
-      subtitle: 'Turnos de atención, delivery y preguntas',
+      subtitle: 'Turnos de salón, delivery y preguntas',
       icon: Clock,
     },
     {
       id: 'ubicacion',
       title: 'Ubicación & Mapa',
-      subtitle: 'Tucumán 2901 (esq. Castelli), Mar del Plata',
+      subtitle: 'Tucumán 2900 (esq. Castelli 2000)',
       icon: MapPin,
     },
   ];
@@ -103,10 +98,8 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else if (targetId === 'inicio') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-    }, 150);
+    }, 140);
   };
 
   if (!isOpen) return null;
@@ -120,20 +113,20 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
       aria-label="Menú de navegación principal"
     >
       <aside
-        className="site-nav-drawer"
+        className="site-nav-drawer site-nav-drawer-dark"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Encabezado del menú */}
+        {/* Encabezado Editorial BOIS */}
         <div className="site-nav-header">
           <div className="site-nav-brand">
             <img
-              src={SITE_CONFIG.logos.monogramBlue}
+              src={SITE_CONFIG.logos.monogramCream}
               alt="BS Monograma BOIS"
               className="site-nav-logo-img"
             />
             <div>
-              <span className="site-nav-title">Navegación</span>
-              <span className="site-nav-sub">BOIS · café, cantina &amp; hamburguesería</span>
+              <span className="site-nav-title">BOIS</span>
+              <span className="site-nav-sub">{SITE_CONFIG.brandSub}</span>
             </div>
           </div>
           <button
@@ -146,15 +139,15 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* Estado en vivo */}
-        <div className="site-nav-status-banner">
-          <span className={`status-dot ${liveStatus.isOpen ? 'is-open' : 'is-closed'}`} />
+        {/* Estado en vivo real */}
+        <div className={`site-nav-status-banner ${liveStatus.isOpen ? 'is-open' : 'is-closed'}`}>
+          <span className="status-dot" />
           <span className="site-nav-status-text">
-            <strong>{liveStatus.isOpen ? 'Abierto ahora' : 'Cerrado ahora'}</strong> · {liveStatus.message}
+            <strong>{liveStatus.isOpen ? 'Abierto ahora' : 'Cerrado ahora'}</strong> · {liveStatus.detail}
           </span>
         </div>
 
-        {/* Lista de Secciones */}
+        {/* Cuerpo scrolleable: Secciones + Mini Mapa */}
         <nav className="site-nav-body" aria-label="Secciones de la página">
           <ul className="site-nav-list">
             {navItems.map((item) => {
@@ -167,7 +160,7 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
                     className="site-nav-link"
                   >
                     <div className="site-nav-link-icon-wrap">
-                      <IconComp size={18} />
+                      <IconComp size={17} />
                     </div>
                     <div className="site-nav-link-info">
                       <div className="site-nav-link-title-row">
@@ -178,64 +171,98 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
                       </div>
                       <span className="site-nav-link-sub">{item.subtitle}</span>
                     </div>
-                    <ChevronRight size={16} className="site-nav-chevron" />
+                    <ChevronRight size={15} className="site-nav-chevron" />
                   </a>
                 </li>
               );
             })}
           </ul>
-        </nav>
 
-        {/* Footer del menú con accesos directos */}
-        <div className="site-nav-footer">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="site-nav-wa-btn"
-            onClick={() => trackWhatsAppLead('nav_drawer')}
-          >
-            <MessageCircle size={18} />
-            <span>Pedidos &amp; Reservas WhatsApp</span>
-          </a>
-
-          <div className="site-nav-socials">
-            <span className="site-nav-socials-label">Seguinos en Instagram:</span>
-            <div className="site-nav-socials-links">
+          {/* Mini Mapa interactivo en escala de grises */}
+          <div className="site-nav-minimap-card">
+            <iframe
+              title="Mini mapa de BOIS en Tucumán 2900 esquina Castelli 2000"
+              src={SITE_CONFIG.introSection.mapEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="site-nav-minimap-iframe"
+            />
+            <div className="site-nav-minimap-bar">
+              <div className="site-nav-minimap-addr">
+                <MapPin size={13} />
+                <span>Tucumán 2900 (esq. Castelli)</span>
+              </div>
               <a
-                href={igBurgers}
+                href={SITE_CONFIG.contact.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="site-nav-social-pill"
-                title="Instagram de Hamburguesas"
-                onClick={() =>
-                  trackEvent('click_instagram', { account: '@boisburgers', location: 'nav_drawer' })
-                }
+                className="site-nav-minimap-cta"
+                onClick={() => trackEvent('click_como_llegar', { location: 'nav_drawer' })}
               >
-                <Instagram size={14} />
-                <span>@boisburgers</span>
-                <ExternalLink size={11} />
-              </a>
-              <a
-                href={igCantina}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="site-nav-social-pill"
-                title="Instagram de Cantina & Café"
-                onClick={() =>
-                  trackEvent('click_instagram', { account: '@boiscantina', location: 'nav_drawer' })
-                }
-              >
-                <Instagram size={14} />
-                <span>@boiscantina</span>
-                <ExternalLink size={11} />
+                <span>Cómo llegar</span>
+                <Navigation size={11} />
               </a>
             </div>
           </div>
+        </nav>
 
-          <div className="site-nav-location-hint">
-            <MapPin size={13} />
-            <span>Tucumán 2901 (esq. Castelli), Mar del Plata</span>
+        {/* Footer del menú con acciones rápidas */}
+        <div className="site-nav-footer">
+          <div className="site-nav-cta-row">
+            {onOpenOrderDrawer && (
+              <button
+                type="button"
+                className="site-nav-order-btn"
+                onClick={() => {
+                  onClose();
+                  setTimeout(() => onOpenOrderDrawer(), 120);
+                }}
+              >
+                <ShoppingBag size={16} />
+                <span>Armar pedido</span>
+              </button>
+            )}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-nav-wa-btn"
+              onClick={() => trackWhatsAppLead('nav_drawer')}
+            >
+              <MessageCircle size={16} />
+              <span>Consultas &amp; Reservas</span>
+            </a>
+          </div>
+
+          <div className="site-nav-socials-links">
+            <a
+              href={igBurgers}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-nav-social-pill"
+              title="Instagram de Hamburguesas"
+              onClick={() =>
+                trackEvent('click_instagram', { account: '@boisburgers', location: 'nav_drawer' })
+              }
+            >
+              <Instagram size={14} />
+              <span>@boisburgers</span>
+              <ExternalLink size={11} />
+            </a>
+            <a
+              href={igCantina}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-nav-social-pill"
+              title="Instagram de Cantina & Café"
+              onClick={() =>
+                trackEvent('click_instagram', { account: '@boiscantina', location: 'nav_drawer' })
+              }
+            >
+              <Instagram size={14} />
+              <span>@boiscantina</span>
+              <ExternalLink size={11} />
+            </a>
           </div>
         </div>
       </aside>

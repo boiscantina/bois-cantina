@@ -6561,3 +6561,239 @@ a {
   color: rgba(252, 251, 228, 0.88);
   font-weight: 500;
 }
+
+
+/* ==========================================================================
+   MENÚ DE NAVEGACIÓN BOIS DARK EDITORIAL + MINI MAPA EN ESCALA DE GRISES
+   ========================================================================== */
+.site-nav-drawer.site-nav-drawer-dark {
+  background: linear-gradient(180deg, #163d53 0%, #0e2838 100%);
+  color: var(--bois-cream);
+  max-width: 390px;
+  border-left: 1px solid rgba(252, 251, 228, 0.14);
+}
+
+.site-nav-drawer-dark .site-nav-header {
+  background: rgba(14, 40, 56, 0.65);
+  border-bottom: 1px solid rgba(252, 251, 228, 0.12);
+  padding: 15px 18px;
+}
+
+.site-nav-drawer-dark .site-nav-logo-img {
+  height: 32px;
+}
+
+.site-nav-drawer-dark .site-nav-title {
+  color: var(--bois-cream);
+  font-size: 1.12rem;
+}
+
+.site-nav-drawer-dark .site-nav-sub {
+  color: var(--bois-sage);
+  font-size: 0.72rem;
+}
+
+.site-nav-drawer-dark .site-nav-close-btn {
+  background: rgba(252, 251, 228, 0.1);
+  border-color: rgba(252, 251, 228, 0.2);
+  color: var(--bois-cream);
+  width: 36px;
+  height: 36px;
+}
+
+.site-nav-drawer-dark .site-nav-close-btn:hover {
+  background: rgba(252, 251, 228, 0.22);
+  color: #ffffff;
+}
+
+.site-nav-drawer-dark .site-nav-status-banner {
+  background: rgba(252, 251, 228, 0.06);
+  border-bottom: 1px solid rgba(252, 251, 228, 0.1);
+  color: rgba(252, 251, 228, 0.85);
+  padding: 9px 18px;
+  font-size: 0.76rem;
+}
+
+.site-nav-drawer-dark .site-nav-status-banner strong {
+  color: #ffffff;
+}
+
+.site-nav-drawer-dark .site-nav-body {
+  padding: 12px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.site-nav-drawer-dark .site-nav-list {
+  gap: 5px;
+}
+
+.site-nav-drawer-dark .site-nav-link {
+  background: rgba(252, 251, 228, 0.04);
+  border: 1px solid rgba(252, 251, 228, 0.08);
+  padding: 9px 12px;
+  gap: 12px;
+}
+
+.site-nav-drawer-dark .site-nav-link:hover {
+  background: rgba(252, 251, 228, 0.11);
+  border-color: rgba(217, 223, 165, 0.45);
+  transform: translateX(3px);
+}
+
+.site-nav-drawer-dark .site-nav-link-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(217, 223, 165, 0.14);
+  color: var(--bois-sage);
+}
+
+.site-nav-drawer-dark .site-nav-link:hover .site-nav-link-icon-wrap {
+  background: var(--bois-sage);
+  color: var(--bois-blue-dark);
+}
+
+.site-nav-drawer-dark .site-nav-link-title {
+  font-family: var(--font-display);
+  color: var(--bois-cream);
+  font-size: 0.94rem;
+}
+
+.site-nav-drawer-dark .site-nav-link-badge {
+  background: var(--bois-sage);
+  color: var(--bois-blue-dark);
+  font-size: 0.64rem;
+  padding: 1px 7px;
+}
+
+.site-nav-drawer-dark .site-nav-link-sub {
+  color: rgba(252, 251, 228, 0.68);
+  font-size: 0.72rem;
+}
+
+.site-nav-drawer-dark .site-nav-chevron {
+  color: rgba(252, 251, 228, 0.45);
+}
+
+.site-nav-drawer-dark .site-nav-link:hover .site-nav-chevron {
+  color: var(--bois-sage);
+}
+
+/* Mini mapa en escala de grises dentro del menú */
+.site-nav-minimap-card {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(252, 251, 228, 0.16);
+  background: rgba(8, 20, 28, 0.65);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.site-nav-minimap-iframe {
+  width: 100%;
+  height: 112px;
+  border: 0;
+  display: block;
+  filter: grayscale(100%) contrast(1.06);
+}
+
+.site-nav-minimap-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  background: rgba(14, 40, 56, 0.92);
+}
+
+.site-nav-minimap-addr {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--bois-cream);
+  min-width: 0;
+}
+
+.site-nav-minimap-addr svg {
+  color: var(--bois-sage);
+  flex-shrink: 0;
+}
+
+.site-nav-minimap-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--bois-blue-dark);
+  background: var(--bois-sage);
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.site-nav-minimap-cta:hover {
+  background: var(--bois-cream);
+}
+
+/* Footer del menú editorial */
+.site-nav-drawer-dark .site-nav-footer {
+  background: rgba(8, 20, 28, 0.55);
+  border-top: 1px solid rgba(252, 251, 228, 0.12);
+  padding: 13px 16px 16px;
+  gap: 9px;
+}
+
+.site-nav-cta-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8px;
+}
+
+.site-nav-order-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--bois-sage);
+  color: var(--bois-blue-dark);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.site-nav-order-btn:hover {
+  background: var(--bois-cream);
+  transform: translateY(-1px);
+}
+
+.site-nav-drawer-dark .site-nav-wa-btn {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.site-nav-drawer-dark .site-nav-social-pill {
+  background: rgba(252, 251, 228, 0.08);
+  border: 1px solid rgba(252, 251, 228, 0.2);
+  color: var(--bois-cream);
+  padding: 7px 10px;
+  font-size: 0.74rem;
+}
+
+.site-nav-drawer-dark .site-nav-social-pill:hover {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  color: #ffffff;
+}

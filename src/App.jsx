@@ -1476,6 +1476,11 @@ export default function App() {
       <SiteNavDrawer
         isOpen={isSiteNavOpen}
         onClose={() => setIsSiteNavOpen(false)}
+        onOpenOrderDrawer={() => {
+          trackEvent('open_carta_burgers', { source: 'nav_drawer' });
+          setDrawerFocusBurgerId(null);
+          setIsBurgerDrawerOpen(true);
+        }}
       />
 
       {/* MENÚ LATERAL DE BURGERS (DRAWER OFF-CANVAS DESDE LA DERECHA) */}
