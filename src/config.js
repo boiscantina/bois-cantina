@@ -461,7 +461,7 @@ export const SITE_CONFIG = {
   // Sobre Nosotros (Debajo de los menús PDF)
   about: {
     eyebrow: "Tucumán esq. Castelli · Mar del Plata",
-    title: "Olvidate de cocinar: resolvemos cada momento de tu día en Mar del Plata.",
+    title: "Especialistas en buenos planes",
     moments: [
       {
         icon: "coffee",
@@ -469,7 +469,7 @@ export const SITE_CONFIG = {
       },
       {
         icon: "utensils",
-        text: "Al mediodía sale menú ejecutivo de lunes a viernes (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de milanesas, quesadillas, sándwiches y smash burgers.",
+        text: "Al mediodía sale menú ejecutivo de lunes a viernes (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de milanesas, quesadillas, wraps, sándwiches, braseados de pollo y carne, y smash burgers.",
       },
       {
         icon: "wine",
