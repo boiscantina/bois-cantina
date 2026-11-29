@@ -6290,3 +6290,20 @@ a {
     left: 6px;
   }
 }
+
+
+/* Créditos de diseño web en el footer */
+.footer-credits-row {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(252, 251, 228, 0.14);
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(252, 251, 228, 0.68);
+  letter-spacing: 0.01em;
+}
+
+.footer-credits-row strong {
+  color: var(--bois-sage);
+  font-weight: 700;
+}

@@ -1381,6 +1381,12 @@ export default function App() {
               </a>
             </div>
           </div>
+
+          <div className="footer-credits-row">
+            <span>
+              Diseño y estrategia web por <strong>VREAL Comunicación y estrategia digital</strong>
+            </span>
+          </div>
         </div>
       </footer>
 

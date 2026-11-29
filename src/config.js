@@ -1,6 +1,6 @@
 // ============================================================================
 // CONFIGURACIÓN EDITABLE DE LA LANDING PAGE (BOIS — CAFÉ & CANTINA · MAR DEL PLATA)
-// Optimizada con Copywriting de Conversión + SEO Local + GEO (4.9★ · +271 reseñas)
+// Optimizada con Copywriting de Conversión + SEO Local + GEO (4.9★ · +289 reseñas)
 // Colores oficiales de marca: Azul BOIS (#1A4861), Salvia (#D9DFA5), Crema (#FCFBE4)
 // ============================================================================
 
@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   // Datos de reputación reales de Google Maps (Social Proof)
   googleRating: {
     score: "4.9",
-    reviewsCount: "271",
+    reviewsCount: "289",
     label: "Calificación en Google Maps",
     writeReviewUrl: "https://g.page/r/CU6jp6tPXN98EBM/review",
     highlights: [
