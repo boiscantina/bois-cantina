@@ -22,3 +22,6 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /
+
+
+Sitemap: https://bois-cantina.vercel.app/sitemap.xml
