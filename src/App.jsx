@@ -290,26 +290,6 @@ export default function App() {
           </a>
 
           <div className="top-bar-actions">
-            {/* Insignia de Reputación 4.9★ siempre visible mientras deslizás el Header */}
-            <a
-              href="#resenas"
-              onClick={scrollToSection('resenas')}
-              className="header-rating-pill"
-              title={`Calificación ${SITE_CONFIG.googleRating.score}★ basada en +${SITE_CONFIG.googleRating.reviewsCount} reseñas en Google Maps`}
-            >
-              <div className="stars-inline hide-mobile" aria-label="5 estrellas">
-                <Star size={13} fill="#F59E0B" color="#F59E0B" />
-                <Star size={13} fill="#F59E0B" color="#F59E0B" />
-                <Star size={13} fill="#F59E0B" color="#F59E0B" />
-                <Star size={13} fill="#F59E0B" color="#F59E0B" />
-                <Star size={13} fill="#F59E0B" color="#F59E0B" />
-              </div>
-              <Star size={13} fill="#F59E0B" color="#F59E0B" className="show-mobile-only" />
-              <strong>{SITE_CONFIG.googleRating.score}</strong>
-              <span className="hide-mobile">({SITE_CONFIG.googleRating.reviewsCount} reseñas)</span>
-              <span className="show-mobile-only">({SITE_CONFIG.googleRating.reviewsCount})</span>
-            </a>
-
             <a
               href={mainWhatsAppUrl}
               target="_blank"
@@ -376,6 +356,24 @@ export default function App() {
                   <ArrowRight size={18} className="arrow-icon" />
                 </button>
               </div>
+
+              {/* Insignia de Reputación 4.9★ debajo del CTA principal */}
+              <a
+                href="#resenas"
+                onClick={scrollToSection('resenas')}
+                className="hero-rating-pill"
+                title={`Calificación ${SITE_CONFIG.googleRating.score}★ basada en +${SITE_CONFIG.googleRating.reviewsCount} reseñas en Google Maps`}
+              >
+                <div className="stars-inline" aria-label="5 estrellas">
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                </div>
+                <strong>{SITE_CONFIG.googleRating.score}</strong>
+                <span>({SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)</span>
+              </a>
             </div>
           </div>
 

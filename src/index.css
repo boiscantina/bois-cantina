@@ -84,9 +84,14 @@ a {
   right: 0;
   width: 100%;
   z-index: 9999;
-  background: rgba(252, 251, 228, 0.96);
+  background: linear-gradient(
+    90deg,
+    rgba(252, 251, 228, 0.97) 0%,
+    rgba(238, 241, 212, 0.96) 52%,
+    rgba(217, 223, 165, 0.96) 100%
+  );
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid rgba(26, 72, 97, 0.14);
 }
 
 .top-bar-inner {
@@ -6512,4 +6517,47 @@ a {
     text-align: center;
     padding-bottom: 58px;
   }
+}
+
+
+/* Pastilla de calificación 4.9★ debajo del CTA principal en el Hero */
+.hero-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 40, 56, 0.62);
+  border: 1px solid rgba(252, 251, 228, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--bois-cream);
+  font-size: 0.84rem;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.hero-rating-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(14, 40, 56, 0.82);
+  border-color: var(--bois-sage);
+}
+
+.hero-rating-pill .stars-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-rating-pill strong {
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hero-rating-pill span {
+  color: rgba(252, 251, 228, 0.88);
+  font-weight: 500;
 }
