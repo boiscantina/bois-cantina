@@ -64,7 +64,7 @@ export const SITE_CONFIG = {
     googleMapsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=Tucum%C3%A1n+2901,+Mar+del+Plata,+Provincia+de+Buenos+Aires,+Argentina",
     defaultWhatsappMessage:
-      "¡Hola BOIS! Vi su web y quiero hacer un pedido / reservar una mesa.",
+      "Hola chicos! 👋 Estaba viendo la web y les quería hacer una consulta / reservar mesa.",
     ctaPrimaryText: "Pedidos & Delivery por WhatsApp",
     ctaHeaderText: "Consultas & Reservas",
     ctaMapsText: "Cómo llegar",
@@ -201,7 +201,7 @@ export const SITE_CONFIG = {
     ],
     ctaText: "Consultar el plato de hoy por WhatsApp",
     ctaPrompt:
-      "¡Hola BOIS! ¿Cuál es el menú del día / menú ejecutivo de hoy?",
+      "Hola chicos! 👋 Vi el menú del día en la web, ¿qué plato sale hoy al mediodía?",
   },
 
   // Las 3 Hamburguesas Destacadas (con fotos 100% reales de BOIS)
@@ -411,7 +411,7 @@ export const SITE_CONFIG = {
       "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con un servicio de café excepcional (usamos café Fruto Negro de Brasil) y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
     ctaText: "Reservar mesa o evento",
     ctaPrompt:
-      "¡Hola BOIS! Quiero consultar disponibilidad para reservar una mesa / festejo grupal 🎉",
+      "Hola chicos! 🎉 Estaba mirando la web y me encantó el lugar. Quería consultar disponibilidad para reservar una mesa / festejo grupal.",
     gallery: [
       {
         type: "image",

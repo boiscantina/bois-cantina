@@ -1227,7 +1227,7 @@ export default function App() {
                     </div>
                   </div>
                   <a
-                    href={mainWhatsAppUrl}
+                    href={getWhatsAppUrl('Hola chicos! 👋 Vi los horarios en la web y les quería consultar por una reserva o pedido.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="schedule-footer-wa-btn"

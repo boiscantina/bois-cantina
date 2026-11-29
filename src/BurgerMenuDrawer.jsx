@@ -191,7 +191,7 @@ export default function BurgerMenuDrawer({
   // Link formateado para WhatsApp con modalidad y dirección
   const buildWhatsAppUrl = () => {
     if (cart.length === 0) return '#';
-    let msg = '¡Hola BOIS! Quiero hacer este pedido desde la web:\n\n';
+    let msg = 'Hola chicos! 🍔 Armé mi pedido desde la web:\n\n';
 
     cart.forEach((item) => {
       const sizeLabel = item.size.charAt(0).toUpperCase() + item.size.slice(1);
@@ -225,7 +225,7 @@ export default function BurgerMenuDrawer({
       msg += `📝 *Nota adicional*: ${generalNote.trim()}\n`;
     }
 
-    msg += `\n¿Me confirman demora? ¡Muchas gracias!`;
+    msg += `\n¿Me confirman cuánto demora? ¡Gracias!`;
 
     const phone = SITE_CONFIG.contact.whatsappPhone || '5492234251674';
     return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
