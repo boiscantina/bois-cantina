@@ -5859,3 +5859,128 @@ a {
     justify-content: center;
   }
 }
+
+
+/* ==========================================================================
+   SLIDER HORIZONTAL DE 3 TARJETAS COMPLETAS ESTILO PEDIDOSYA
+   ========================================================================== */
+.burgers-delivery-infobar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.burgers-delivery-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-delivery-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(252, 251, 228, 0.28);
+  background: rgba(252, 251, 228, 0.12);
+  color: var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-delivery-arrow:hover {
+  background: rgba(252, 251, 228, 0.26);
+  transform: scale(1.05);
+}
+
+.burgers-delivery-slider {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 4px 2px 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 72, 97, 0.25) transparent;
+}
+
+.burgers-delivery-slider::-webkit-scrollbar {
+  height: 6px;
+}
+
+.burgers-delivery-slider::-webkit-scrollbar-thumb {
+  background: rgba(26, 72, 97, 0.24);
+  border-radius: 999px;
+}
+
+.burgers-delivery-slider .burger-delivery-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  width: calc((100% - 36px) / 3);
+  max-width: none;
+  scroll-snap-align: start;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.burgers-delivery-slider .burger-delivery-thumb {
+  position: relative;
+  width: 100%;
+  min-width: 100%;
+  height: 215px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.burger-delivery-badge-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(18, 52, 71, 0.9);
+  color: var(--bois-cream);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(252, 251, 228, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.burgers-delivery-slider .burger-delivery-info {
+  padding: 16px 18px 18px;
+  gap: 9px;
+}
+
+@media (max-width: 960px) {
+  .burgers-delivery-slider .burger-delivery-card {
+    flex: 0 0 calc((100% - 18px) / 2);
+    width: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .burgers-delivery-infobar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .burgers-delivery-slider .burger-delivery-card {
+    flex: 0 0 84%;
+    width: 84%;
+  }
+
+  .burgers-delivery-slider .burger-delivery-thumb {
+    height: 195px;
+  }
+
+  .burgers-delivery-slider .burger-delivery-info {
+    padding: 14px 15px 16px;
+  }
+}

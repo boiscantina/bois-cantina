@@ -442,30 +442,50 @@ export default function App() {
                 <div className="burgers-delivery-infobar-left">
                   <Flame size={16} />
                   <span>
-                    <strong>Todas incluyen papas fritas</strong> · Elegí tamaño y tocá <strong>+ Agregar</strong> para armar tu pedido
+                    <strong>Todas incluyen papas fritas</strong> · Deslizá para ver las {SITE_CONFIG.allBurgers.length} variedades y tocá <strong>+ Agregar</strong>
                   </span>
                 </div>
-                <button
-                  type="button"
-                  className="btn-delivery-open-cart"
-                  onClick={() => {
-                    trackEvent('open_carta_burgers', { source: 'barra_carta' });
-                    setDrawerFocusBurgerId(null);
-                    setIsBurgerDrawerOpen(true);
-                  }}
-                >
-                  <ShoppingBag size={16} />
-                  <span>
-                    {burgerCart.length > 0
-                      ? `Ver mi pedido (${burgerCart.reduce((s, i) => s + i.quantity, 0)})`
-                      : 'Ver carrito / aclarar notas'}
-                  </span>
-                </button>
+                <div className="burgers-delivery-infobar-actions">
+                  <div className="burgers-delivery-arrows" aria-label="Deslizar hamburguesas">
+                    <button
+                      type="button"
+                      onClick={() => scrollBurgerCarousel('left')}
+                      className="btn-delivery-arrow"
+                      aria-label="Ver burgers anteriores"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollBurgerCarousel('right')}
+                      className="btn-delivery-arrow"
+                      aria-label="Ver más burgers"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-delivery-open-cart"
+                    onClick={() => {
+                      trackEvent('open_carta_burgers', { source: 'barra_carta' });
+                      setDrawerFocusBurgerId(null);
+                      setIsBurgerDrawerOpen(true);
+                    }}
+                  >
+                    <ShoppingBag size={16} />
+                    <span>
+                      {burgerCart.length > 0
+                        ? `Ver mi pedido (${burgerCart.reduce((s, i) => s + i.quantity, 0)})`
+                        : 'Ver carta completa'}
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Grilla 2 columnas estilo PedidosYa con las 12 burgers completas */}
-            <div className="burgers-delivery-grid">
+            {/* Carrusel horizontal de 3 tarjetas completas a la vez estilo PedidosYa */}
+            <div className="burgers-delivery-slider" ref={burgerCarouselRef}>
               {SITE_CONFIG.allBurgers.map((burger) => {
                 const sizes = Object.keys(burger.prices);
                 const activeSize = selectedBurgerSizes[burger.id] || sizes[0];
@@ -474,14 +494,36 @@ export default function App() {
                 const cartItem = burgerCart.find((i) => i.key === itemKey);
 
                 return (
-                  <article key={burger.id} className={`burger-delivery-card ${cartItem ? 'is-in-cart' : ''}`}>
+                  <article
+                    key={burger.id}
+                    className={`burger-delivery-card burger-carousel-card ${cartItem ? 'is-in-cart' : ''}`}
+                  >
+                    <button
+                      type="button"
+                      className="burger-delivery-thumb"
+                      onClick={() => {
+                        trackEvent('open_carta_burgers', {
+                          source: 'foto_producto',
+                          burger_name: burger.name,
+                        });
+                        setDrawerFocusBurgerId(burger.id);
+                        setIsBurgerDrawerOpen(true);
+                      }}
+                      aria-label={`Ver detalles de ${burger.name}`}
+                    >
+                      <img
+                        src={burger.image}
+                        alt={burger.name}
+                        loading="lazy"
+                        className="burger-delivery-img"
+                      />
+                      {burger.badge && (
+                        <span className="burger-delivery-badge-overlay">{burger.badge}</span>
+                      )}
+                    </button>
+
                     <div className="burger-delivery-info">
-                      <div className="burger-delivery-title-row">
-                        <h3 className="burger-delivery-title">{burger.name}</h3>
-                        {burger.badge && (
-                          <span className="burger-delivery-badge">{burger.badge}</span>
-                        )}
-                      </div>
+                      <h3 className="burger-delivery-title">{burger.name}</h3>
 
                       <p className="burger-delivery-desc">
                         {burger.ingredientsSuffix}
@@ -543,27 +585,6 @@ export default function App() {
                         )}
                       </div>
                     </div>
-
-                    <button
-                      type="button"
-                      className="burger-delivery-thumb"
-                      onClick={() => {
-                        trackEvent('open_carta_burgers', {
-                          source: 'foto_producto',
-                          burger_name: burger.name,
-                        });
-                        setDrawerFocusBurgerId(burger.id);
-                        setIsBurgerDrawerOpen(true);
-                      }}
-                      aria-label={`Ver detalles de ${burger.name}`}
-                    >
-                      <img
-                        src={burger.image}
-                        alt={burger.name}
-                        loading="lazy"
-                        className="burger-delivery-img"
-                      />
-                    </button>
                   </article>
                 );
               })}
