@@ -6052,3 +6052,241 @@ a {
     right: 6px;
   }
 }
+
+
+/* ==========================================================================
+   HEADER SPLIT DE BURGERS + TARJETA EN VIVO "MI PEDIDO" + FLECHAS SOBRE CARDS
+   ========================================================================== */
+.burgers-delivery-top-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 24px;
+}
+
+.burgers-delivery-intro-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.inline-order-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 10px 26px rgba(18, 52, 71, 0.06);
+}
+
+.inline-order-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inline-order-title {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--bois-blue);
+  margin: 0;
+}
+
+.inline-order-count-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #ecfdf5;
+  color: var(--wa-green-hover);
+  border: 1px solid #bbf7d0;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.inline-order-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 14px 8px 10px;
+}
+
+.inline-order-bag-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.inline-order-empty strong {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--bois-blue-dark);
+}
+
+.inline-order-empty span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.inline-order-filled {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.inline-order-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.inline-order-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+}
+
+.inline-order-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inline-order-item-text strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--bois-blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inline-order-item-text span {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.inline-order-mini-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.inline-order-mini-stepper button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--bois-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.inline-order-mini-stepper button:hover {
+  background: var(--bois-blue);
+  color: #ffffff;
+  border-color: var(--bois-blue);
+}
+
+.inline-order-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-light);
+}
+
+.inline-order-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.inline-order-total-row strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--bois-blue-dark);
+}
+
+.btn-inline-order-checkout {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--wa-green);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 11px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px var(--wa-glow);
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-inline-order-checkout:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-1px);
+}
+
+/* Flecha izquierda sobre las tarjetas (sin latido, limpia y simétrica) */
+.burgers-slider-peek-btn.is-prev {
+  right: auto;
+  left: 10px;
+  animation: none;
+  box-shadow: 0 8px 20px rgba(26, 72, 97, 0.28);
+}
+
+.burgers-slider-peek-btn.is-prev:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+@media (max-width: 900px) {
+  .burgers-delivery-top-split {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .burgers-slider-peek-btn.is-prev {
+    left: 6px;
+  }
+}
