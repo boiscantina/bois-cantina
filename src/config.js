@@ -140,7 +140,7 @@ export const SITE_CONFIG = {
     eyebrow: "HAMBURGUESAS TOPE DE GAMA",
     title: "Si vas a darte el gusto,\nque valga la pena",
     description:
-      "Ingredientes de primera, carne fresca, porciones abundantes y precios que cierran. Atención al detalle y cocina impecable. Nada de comida industrial ni medallones congelados.",
+      "Cocinamos con ingredientes de primera, carne fresca con un blend premium, porciones abundantes y al mejor precio.",
     specs: [
       { icon: "beef", label: "Blend propio", text: "Tapa de asado y roastbeef." },
       { icon: "wheat", label: "El pan", text: "Brioche de papa con cúrcuma." },

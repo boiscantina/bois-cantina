@@ -484,8 +484,9 @@ export default function App() {
               </div>
             </div>
 
-            {/* Carrusel horizontal de 3 tarjetas completas a la vez estilo PedidosYa */}
-            <div className="burgers-delivery-slider" ref={burgerCarouselRef}>
+            {/* Carrusel horizontal de 3 tarjetas completas + asomo de la 4ta con botón lateral pulsante */}
+            <div className="burgers-delivery-slider-wrap">
+              <div className="burgers-delivery-slider" ref={burgerCarouselRef}>
               {SITE_CONFIG.allBurgers.map((burger) => {
                 const sizes = Object.keys(burger.prices);
                 const activeSize = selectedBurgerSizes[burger.id] || sizes[0];
@@ -588,6 +589,16 @@ export default function App() {
                   </article>
                 );
               })}
+              </div>
+              <button
+                type="button"
+                className="burgers-slider-peek-btn"
+                onClick={() => scrollBurgerCarousel('right')}
+                aria-label="Deslizar para ver más hamburguesas"
+                title="Ver más hamburguesas"
+              >
+                <ChevronRight size={22} />
+              </button>
             </div>
           </div>
         </section>

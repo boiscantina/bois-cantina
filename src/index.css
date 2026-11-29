@@ -5984,3 +5984,71 @@ a {
     padding: 14px 15px 16px;
   }
 }
+
+
+/* ==========================================================================
+   ASOMO DE 4TA TARJETA + INDICADOR LATERAL CON ANIMACIÓN DE LATIDO
+   ========================================================================== */
+.burgers-delivery-slider-wrap {
+  position: relative;
+}
+
+.burgers-delivery-slider .burger-delivery-card {
+  flex: 0 0 calc((100% - 54px) / 3.22);
+  width: calc((100% - 54px) / 3.22);
+}
+
+@keyframes peekHeartbeat {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    box-shadow: 0 8px 22px rgba(26, 72, 97, 0.34), 0 0 0 0 rgba(26, 72, 97, 0.42);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.12);
+    box-shadow: 0 12px 28px rgba(26, 72, 97, 0.44), 0 0 0 10px rgba(26, 72, 97, 0);
+  }
+}
+
+.burgers-slider-peek-btn {
+  position: absolute;
+  top: 46%;
+  right: 10px;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--bois-blue);
+  color: var(--bois-cream);
+  border: 2px solid var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: peekHeartbeat 2s infinite ease-in-out;
+  transition: background-color 0.16s ease;
+}
+
+.burgers-slider-peek-btn:hover {
+  background: var(--bois-blue-dark);
+}
+
+@media (max-width: 960px) {
+  .burgers-delivery-slider .burger-delivery-card {
+    flex: 0 0 calc((100% - 36px) / 2.2);
+    width: calc((100% - 36px) / 2.2);
+  }
+}
+
+@media (max-width: 640px) {
+  .burgers-delivery-slider .burger-delivery-card {
+    flex: 0 0 82%;
+    width: 82%;
+  }
+
+  .burgers-slider-peek-btn {
+    width: 40px;
+    height: 40px;
+    right: 6px;
+  }
+}
