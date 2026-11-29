@@ -15,14 +15,17 @@
 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
-    <link rel="apple-touch-icon" href="/favicon.png?v=2" />
+    <link rel="canonical" href="https://bois-cantina.vercel.app/" />
+    <meta name="application-name" content="BOIS Mar del Plata" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=3" />
+    <link rel="shortcut icon" type="image/png" href="/favicon.png?v=3" />
+    <link rel="apple-touch-icon" sizes="256x256" href="/favicon.png?v=3" />
 
     <!-- SEO Local & CTR Optimizado para Google Search / Maps -->
-    <title>BOIS Mar del Plata · Café, Cantina & Hamburguesería | Tucumán esq. Castelli</title>
+    <title>BOIS Mar del Plata · Café, Cantina &amp; Hamburguesería</title>
     <meta
       name="description"
-      content="Calificación 4.9★ (+289 reseñas en Google Maps). Smash Burgers con blend de tapa de asado y roast beef (opciones Sin TACC y veganas), servicio de café excepcional con Café Fruto Negro de Brasil, opciones Fit, Menú Ejecutivo y eventos deportivos en Tucumán esq. Castelli, a 5 cuadras del Paseo Aldrey, Mar del Plata. Pedidos y reservas por WhatsApp al +54 9 2234 25-1674."
+      content="Smash burgers con blend premium, cantina con cócteles y birra bien fría en Tucumán y Castelli, Mar del Plata. Vení al local o pedí online."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="geo.region" content="AR-B" />
@@ -38,14 +41,16 @@
     />
 
     <!-- Open Graph / WhatsApp / Instagram Preview -->
-    <meta property="og:type" content="restaurant" />
+    <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_AR" />
-    <meta property="og:title" content="BOIS — Las Mejores Smash Burgers & Café Cantina de Mar del Plata (4.9★)" />
+    <meta property="og:site_name" content="BOIS Mar del Plata" />
+    <meta property="og:url" content="https://bois-cantina.vercel.app/" />
+    <meta property="og:title" content="BOIS Mar del Plata · Café, Cantina &amp; Hamburguesería" />
     <meta
       property="og:description"
-      content="Tucumán esq. Castelli, a 5 cuadras de Paseo Aldrey. Smash Burgers (con opción Sin TACC y vegana), servicio de café excepcional con Café Fruto Negro de Brasil, Menú Ejecutivo abundante y Cantina con todos los eventos deportivos."
+      content="Smash burgers con blend premium, cantina con cócteles y birra bien fría en Tucumán y Castelli, Mar del Plata. Vení al local o pedí online."
     />
-    <meta property="og:image" content="/logos/bois-azul.png" />
+    <meta property="og:image" content="https://bois-cantina.vercel.app/images/hero-bois.jpg" />
 
     <!-- Google Fonts: Plus Jakarta Sans & Fraunces -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -61,10 +66,21 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://bois-cantina.vercel.app/#website",
+            "url": "https://bois-cantina.vercel.app/",
+            "name": "BOIS",
+            "alternateName": ["BOIS Mar del Plata", "BOIS Café, Cantina & Hamburguesería"],
+            "inLanguage": "es-AR"
+          },
+          {
             "@type": ["Restaurant", "CafeOrCoffeeShop", "BarOrPub"],
-            "@id": "#restaurant",
-            "name": "BOIS Café & Cantina",
-            "alternateName": ["BOIS Burgers", "BOIS Mar del Plata"],
+            "@id": "https://bois-cantina.vercel.app/#restaurant",
+            "url": "https://bois-cantina.vercel.app/",
+            "name": "BOIS",
+            "alternateName": ["BOIS Café, Cantina & Hamburguesería", "BOIS Burgers", "BOIS Mar del Plata"],
+            "logo": "https://bois-cantina.vercel.app/favicon.png",
+            "image": "https://bois-cantina.vercel.app/images/hero-bois.jpg",
             "description": "Hamburguesería artesanal de Smash Burgers (blend de tapa de asado y roast beef en pan de papa brioche con cúrcuma, con opciones Sin TACC y veganas), servicio de café excepcional con café Fruto Negro de Brasil, opciones fit, menú ejecutivo de lunes a viernes y cantina nocturna con transmisión de todos los eventos deportivos en zona Paseo Aldrey, Mar del Plata.",
             "telephone": "+54-9-223-425-1674",
             "priceRange": "$$",
@@ -82,16 +98,16 @@
             ],
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "Tucumán esq. Castelli",
+              "streetAddress": "Castelli 2011 esq. Tucumán",
               "addressLocality": "Mar del Plata",
               "addressRegion": "Provincia de Buenos Aires",
-              "postalCode": "B7600",
+              "postalCode": "B7602HLQ",
               "addressCountry": "AR"
             },
             "geo": {
               "@type": "GeoCoordinates",
-              "latitude": -38.0084,
-              "longitude": -57.5498
+              "latitude": -38.0119645,
+              "longitude": -57.54876
             },
             "openingHoursSpecification": [
               {
