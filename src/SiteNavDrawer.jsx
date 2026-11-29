@@ -46,7 +46,7 @@ export default function SiteNavDrawer({ isOpen, onClose }) {
     {
       id: 'inicio',
       title: 'Inicio',
-      subtitle: 'Presentación & café de especialidad',
+      subtitle: 'Presentación & café Fruto Negro de Brasil',
       icon: Home,
     },
     {

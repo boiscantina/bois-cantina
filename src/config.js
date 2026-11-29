@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
 
   // Copy principal del Hero (optimizado en ritmo y puntuación sin perder ninguna idea)
   taglineBody:
-    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también servimos café Fruto Negro importado de Bolivia y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
+    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también ofrecemos un servicio de café excepcional con café Fruto Negro de Brasil y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
 
   // Micro-etiquetas al pie del Hero (sin repetir lo que ya dice el párrafo)
   heroTags: [
@@ -66,7 +66,7 @@ export const SITE_CONFIG = {
     defaultWhatsappMessage:
       "¡Hola BOIS! Vi su web y quiero hacer un pedido / reservar una mesa.",
     ctaPrimaryText: "Pedidos & Delivery por WhatsApp",
-    ctaHeaderText: "Pedidos & reservas",
+    ctaHeaderText: "Consultas & Reservas",
     ctaMapsText: "Cómo llegar",
     ctaFloatingText: "Pedidos & reservas",
   },
@@ -87,7 +87,7 @@ export const SITE_CONFIG = {
     pillars: [
       {
         id: "cafeteria",
-        chip: "🕗 Desde 08 hs · Café Bolivia",
+        chip: "🕗 Desde 08 hs · Café Fruto Negro de Brasil",
         title: "Cafetería",
         emoji: "☕",
         highlights: [
@@ -137,16 +137,16 @@ export const SITE_CONFIG = {
 
   // Sección: Hamburguesas Tope de Gama (Foco 100% en técnica, insumos y personalización)
   burgersSection: {
-    eyebrow: "HAMBURGUESAS TOPE DE GAMA",
+    eyebrow: "Armá tu pedido desde acá",
     title: "Si vas a darte el gusto,\nque valga la pena",
     description:
       "Cocinamos con ingredientes de primera, carne fresca con un blend premium, porciones abundantes y al mejor precio.",
     specs: [
-      { icon: "beef", label: "Blend propio", text: "Tapa de asado y roastbeef." },
-      { icon: "wheat", label: "El pan", text: "Brioche de papa con cúrcuma." },
-      { icon: "fries", label: "Papas fritas", text: "Siempre ricas y crocantes." },
-      { icon: "leaf", label: "Para todos", text: "Opciones sin TACC y medallón vegano." },
-      { icon: "badge", label: "Beneficios", text: "Promos todos los días." },
+      { icon: "beef", text: "Blend de tapa de asado y roastbeef" },
+      { icon: "wheat", text: "Pan estilo brioché de papa con cúrcuma" },
+      { icon: "fries", text: "Papas fritas ricas y crocantes" },
+      { icon: "leaf", text: "Opciones sin TACC y medallón vegano" },
+      { icon: "badge", text: "Promos todos los días" },
     ],
     ctaText: "Ver menú y pedir ahora",
     ctaPrompt: "¡Hola BOIS! Quiero ver el menú y hacer un pedido de burgers 🍔🍟",
@@ -167,7 +167,7 @@ export const SITE_CONFIG = {
         includes: [
           "Plato casero abundante del día",
           "Bebida incluida",
-          "Café de especialidad incluido",
+          "Café Fruto Negro de Brasil incluido",
         ],
       },
       {
@@ -364,7 +364,7 @@ export const SITE_CONFIG = {
       text: "Cervezas La Paloma y Patagonia, vino Nicasia Red Blend, Aperol Spritz, Cuba Libre, Fernet Branca, Gin Tanqueray, Jack Daniel's y Coca de vidrio.",
     },
     {
-      title: "Café de Bolivia & Opciones Fit",
+      title: "Café Fruto Negro de Brasil & Opciones Fit",
       badge: "10% OFF Gym Mode On",
       text: "Café Fruto Negro, medialunas recién horneadas, tostón con palta y huevo, huevos con panceta, pancake fit y batidos de proteína.",
     },
@@ -408,7 +408,7 @@ export const SITE_CONFIG = {
   reservationTip: {
     title: "¿Festejás tu cumple o venís en grupo?",
     subtitle:
-      "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con café de especialidad y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
+      "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con un servicio de café excepcional (usamos café Fruto Negro de Brasil) y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
     ctaText: "Reservar mesa o evento",
     ctaPrompt:
       "¡Hola BOIS! Quiero consultar disponibilidad para reservar una mesa / festejo grupal 🎉",
@@ -465,7 +465,7 @@ export const SITE_CONFIG = {
     moments: [
       {
         icon: "coffee",
-        text: "Arrancamos con café de especialidad y tentaciones dulces, saladas y/o saludables.",
+        text: "Arrancamos con un servicio de café excepcional — usamos café Fruto Negro de Brasil — y tentaciones dulces, saladas y/o saludables.",
       },
       {
         icon: "utensils",
@@ -520,7 +520,7 @@ export const SITE_CONFIG = {
     },
     {
       q: "¿Qué opciones tienen para desayunar o entrenar (Fit)?",
-      a: "Café Fruto Negro de Bolivia, medialunas, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On).",
+      a: "Un servicio de café excepcional con café Fruto Negro de Brasil, medialunas, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On).",
     },
   ],
 

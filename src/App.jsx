@@ -84,6 +84,7 @@ export default function App() {
   const [expandedReviewIds, setExpandedReviewIds] = useState({});
   const [isSiteNavOpen, setIsSiteNavOpen] = useState(false);
   const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(false);
+  const [isBurgersVisible, setIsBurgersVisible] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [burgerCart, setBurgerCart] = useState([]);
   const [selectedBurgerSizes, setSelectedBurgerSizes] = useState(() => {
@@ -100,6 +101,19 @@ export default function App() {
   const [userLikedReviews, setUserLikedReviews] = useState({});
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
+  const burgersSectionRef = useRef(null);
+
+  // Detectar si el usuario está viendo la sección de burgers para ocultar/mostrar el botón flotante
+  useEffect(() => {
+    const el = burgersSectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsBurgersVisible(entry.isIntersecting),
+      { threshold: 0.12 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleInlineSizeChange = (burgerId, size) => {
     setSelectedBurgerSizes((prev) => ({ ...prev, [burgerId]: size }));
@@ -357,22 +371,24 @@ export default function App() {
               {/* Microtexto de valor para potenciar la conversión antes del CTA principal */}
               <p className="hero-value-microcopy">
                 <CheckCircle2 size={15} />
-                <span>Pedí online o reservá en segundos · Atención directa</span>
+                <span>Armá tu pedido en la web, también atendemos directo por WhatsApp.</span>
               </p>
 
-              {/* CTA Principal (Foco absoluto) */}
+              {/* CTA Principal (Abre el menú lateral para armar pedido) */}
               <div className="hero-actions">
-                <a
-                  href={mainWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
                   className="btn-whatsapp-hero"
-                  onClick={() => trackWhatsAppLead('hero')}
+                  onClick={() => {
+                    trackEvent('open_carta_burgers', { source: 'hero' });
+                    setDrawerFocusBurgerId(null);
+                    setIsBurgerDrawerOpen(true);
+                  }}
                 >
-                  <MessageCircle size={22} className="wa-icon" />
-                  <span>{SITE_CONFIG.contact.ctaPrimaryText}</span>
-                  <ArrowUpRight size={18} className="arrow-icon" />
-                </a>
+                  <ShoppingBag size={21} className="wa-icon" />
+                  <span>Armar mi pedido ahora</span>
+                  <ArrowRight size={18} className="arrow-icon" />
+                </button>
               </div>
             </div>
           </div>
@@ -406,7 +422,12 @@ export default function App() {
         </section>
 
         {/* 2. SECCIÓN BURGERS: FORMATO CATÁLOGO DELIVERY TIPO PEDIDOSYA */}
-        <section id="burgers" className="burgers-section" aria-label="Hamburguesas Tope de Gama">
+        <section
+          id="burgers"
+          ref={burgersSectionRef}
+          className="burgers-section"
+          aria-label="Armá tu pedido desde acá"
+        >
           <div className="container">
             <div className="burgers-delivery-top-split">
               {/* IZQUIERDA: TÍTULO, DESCRIPCIÓN Y DIFERENCIALES */}
@@ -431,9 +452,7 @@ export default function App() {
                       <span className="burger-spec-pill-icon" aria-hidden="true">
                         {renderSpecIcon(spec.icon)}
                       </span>
-                      <span>
-                        <strong>{spec.label}:</strong> {spec.text}
-                      </span>
+                      <span>{spec.text}</span>
                     </div>
                   ))}
                 </div>
@@ -1393,8 +1412,8 @@ export default function App() {
         </a>
       </div>
 
-      {/* PASTILLA FLOTANTE DEL PEDIDO (APARECE CUANDO HAY BURGERS AGREGADAS Y EL MENÚ ESTÁ CERRADO) */}
-      {burgerCart.length > 0 && !isBurgerDrawerOpen && (
+      {/* PASTILLA FLOTANTE DEL PEDIDO (SOLO APARECE CUANDO EL USUARIO SALE DE LA SECCIÓN DE BURGERS) */}
+      {burgerCart.length > 0 && !isBurgerDrawerOpen && !isBurgersVisible && (
         <button
           type="button"
           className="floating-cart-pill"
