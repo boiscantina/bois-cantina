@@ -1384,7 +1384,15 @@ export default function App() {
 
           <div className="footer-credits-row">
             <span>
-              Diseño y estrategia web por <strong>VREAL Comunicación y estrategia digital</strong>
+              Comunicación digital y estrategia web por{' '}
+              <a
+                href="https://api.whatsapp.com/send?phone=5492236369800&text=%C2%A1Hola%20VREAL!%20Vi%20la%20web%20de%20BOIS%20y%20me%20gustar%C3%ADa%20consultar%20por%20comunicaci%C3%B3n%20digital%20y%20estrategia%20web."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-credits-link"
+              >
+                VREAL
+              </a>
             </span>
           </div>
         </div>

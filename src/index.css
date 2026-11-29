@@ -6307,3 +6307,15 @@ a {
   color: var(--bois-sage);
   font-weight: 700;
 }
+
+.footer-credits-link {
+  color: var(--bois-sage);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.footer-credits-link:hover {
+  color: var(--bois-cream);
+}
