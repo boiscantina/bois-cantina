@@ -62,7 +62,7 @@ export const SITE_CONFIG = {
     whatsappPhone: "5492234251674", // +54 9 2234 25-1674 en formato internacional wa.me
     whatsappDisplay: "+54 9 2234 25-1674",
     googleMapsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Tucum%C3%A1n+2901,+Mar+del+Plata,+Provincia+de+Buenos+Aires,+Argentina",
+      "https://www.google.com/maps/place/BOIS/@-38.0119645,-57.54876,17z/data=!3m1!4b1!4m6!3m5!1s0x9584df006451c991:0x7cdf5c4faba7a34e!8m2!3d-38.0119645!4d-57.54876!16s%2Fg%2F11xf7x3r28",
     defaultWhatsappMessage:
       "Hola chicos! 👋 Estaba viendo la web y les quería hacer una consulta / reservar mesa.",
     ctaPrimaryText: "Pedidos & Delivery por WhatsApp",
@@ -77,7 +77,7 @@ export const SITE_CONFIG = {
     title: "Siempre es un buen plan venir a Tucumán & Castelli",
     lead: "El punto de encuentro en zona Paseo Aldrey que resuelve cualquier momento del día. Ideal para venir solo a desconectar o juntarse a comer bien, de la mañana a la noche. Los fines de semana siempre con plancitos & eventos para conocernos mejor.",
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=Tucuman+2901,+Mar+del+Plata,+Argentina&t=&z=16&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=BOIS,+Castelli+2011,+Mar+del+Plata,+Argentina&ll=-38.0119645,-57.54876&z=17&ie=UTF8&iwloc=&output=embed",
     mapAddressLabel: "Tucumán esq. Castelli",
     mapZoneLabel: "A 5 cuadras del Paseo Aldrey · Mar del Plata",
     ctaReservationText: "Reservá tu mesa para hoy",
