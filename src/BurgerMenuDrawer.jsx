@@ -7,11 +7,9 @@ import {
   ShoppingBag,
   MessageCircle,
   ArrowRight,
-  Sparkles,
+  ArrowLeft,
   Flame,
   Check,
-  ChevronDown,
-  ChevronUp,
   Truck,
   Store,
   MapPin,
@@ -48,7 +46,10 @@ export default function BurgerMenuDrawer({
   cart,
   setCart,
   selectedBurgerIdToFocus = null,
+  initialStep = 'catalog',
 }) {
+  // Paso actual dentro del drawer: 'catalog' (elegir burgers) o 'checkout' (confirmar entrega/pago)
+  const [step, setStep] = useState('catalog');
   // Estado para el tamaño seleccionado por cada burger en el catálogo
   const [selectedSizes, setSelectedSizes] = useState({});
   // Modalidad: 'delivery' o 'pickup' (pasar a retirar)
@@ -57,8 +58,6 @@ export default function BurgerMenuDrawer({
   const [deliveryAddress, setDeliveryAddress] = useState('');
   // Forma de pago: 'efectivo' o 'transferencia'
   const [paymentMethod, setPaymentMethod] = useState('efectivo');
-  // Vista: 'catalog' o 'cart' (o mostrar carrito abajo)
-  const [showCartDetails, setShowCartDetails] = useState(false);
   // Nota general (ej. sin TACC, etc.)
   const [generalNote, setGeneralNote] = useState('');
   // Feedback visual momentáneo al agregar
@@ -72,6 +71,24 @@ export default function BurgerMenuDrawer({
     });
     setSelectedSizes(initialSizes);
   }, []);
+
+  // Sincronizar el paso inicial al abrir el drawer
+  useEffect(() => {
+    if (isOpen) {
+      if (initialStep === 'checkout' && cart.length > 0 && !selectedBurgerIdToFocus) {
+        setStep('checkout');
+      } else {
+        setStep('catalog');
+      }
+    }
+  }, [isOpen, initialStep, selectedBurgerIdToFocus]);
+
+  // Si vacían el carrito estando en checkout, volver automáticamente a la carta
+  useEffect(() => {
+    if (step === 'checkout' && cart.length === 0) {
+      setStep('catalog');
+    }
+  }, [cart.length, step]);
 
   // Bloquear scroll de la página cuando el drawer está abierto
   useEffect(() => {
@@ -90,19 +107,17 @@ export default function BurgerMenuDrawer({
     }
   }, [isOpen, onClose]);
 
-  // Si abrieron el drawer para un burger específico, hacer scroll hasta él; si abrieron sin foco y ya hay carrito, desplegar el resumen
+  // Si abrieron el drawer para una burger específica, hacer scroll hasta ella
   useEffect(() => {
-    if (isOpen && selectedBurgerIdToFocus) {
+    if (isOpen && step === 'catalog' && selectedBurgerIdToFocus) {
       setTimeout(() => {
         const el = document.getElementById(`drawer-burger-${selectedBurgerIdToFocus}`);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }, 150);
-    } else if (isOpen && !selectedBurgerIdToFocus && cart.length > 0) {
-      setShowCartDetails(true);
     }
-  }, [isOpen, selectedBurgerIdToFocus, cart.length]);
+  }, [isOpen, step, selectedBurgerIdToFocus]);
 
   const handleSizeChange = (burgerId, size) => {
     setSelectedSizes((prev) => ({
@@ -134,35 +149,37 @@ export default function BurgerMenuDrawer({
       const existingIndex = prev.findIndex((item) => item.key === itemKey);
       if (existingIndex >= 0) {
         const updated = [...prev];
-        updated[existingIndex].quantity += 1;
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + 1,
+        };
         return updated;
-      } else {
-        return [
-          ...prev,
-          {
-            key: itemKey,
-            burgerId: burger.id,
-            name: burger.name,
-            size,
-            price,
-            quantity: 1,
-            image: burger.image,
-            note: '',
-          },
-        ];
       }
+      return [
+        ...prev,
+        {
+          key: itemKey,
+          burgerId: burger.id,
+          name: burger.name,
+          size,
+          price,
+          quantity: 1,
+          image: burger.image,
+          note: '',
+        },
+      ];
     });
 
     // Feedback visual
     setAddedAnimationId(burger.id);
     setTimeout(() => {
       setAddedAnimationId(null);
-    }, 1200);
+    }, 1100);
   };
 
   const updateQuantity = (key, delta) => {
-    setCart((prev) => {
-      return prev
+    setCart((prev) =>
+      prev
         .map((item) => {
           if (item.key === key) {
             const newQty = item.quantity + delta;
@@ -170,8 +187,8 @@ export default function BurgerMenuDrawer({
           }
           return item;
         })
-        .filter(Boolean);
-    });
+        .filter(Boolean)
+    );
   };
 
   const updateItemNote = (key, note) => {
@@ -180,15 +197,11 @@ export default function BurgerMenuDrawer({
     );
   };
 
-  const removeItem = (key) => {
-    setCart((prev) => prev.filter((item) => item.key !== key));
-  };
-
   // Totales
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  // Link formateado para WhatsApp con modalidad y dirección
+  // Link formateado para WhatsApp con modalidad, dirección y forma de pago
   const buildWhatsAppUrl = () => {
     if (cart.length === 0) return '#';
     let msg = 'Hola chicos! 🍔 Armé mi pedido desde la web:\n\n';
@@ -240,17 +253,36 @@ export default function BurgerMenuDrawer({
         onClick={(e) => e.stopPropagation()}
         aria-label="Menú y Carrito de Smash Burgers"
       >
-        {/* CABECERA DEL MENÚ LATERAL */}
+        {/* CABECERA DEL MENÚ LATERAL (SE ADAPTA AL PASO 1 O PASO 2) */}
         <header className="drawer-header">
           <div className="drawer-header-info">
-            <span className="drawer-badge">
-              <Flame size={13} />
-              <span>Carta Oficial · Todas con fritas</span>
-            </span>
-            <h2 className="drawer-title">Armá tu pedido</h2>
-            <p className="drawer-subtitle">
-              Elegí el tamaño de cada burger y envialo directo a WhatsApp
-            </p>
+            {step === 'checkout' ? (
+              <>
+                <button
+                  type="button"
+                  className="btn-drawer-back"
+                  onClick={() => setStep('catalog')}
+                >
+                  <ArrowLeft size={14} />
+                  <span>Seguir agregando burgers</span>
+                </button>
+                <h2 className="drawer-title">Confirmá tu pedido</h2>
+                <p className="drawer-subtitle">
+                  Elegí entrega, forma de pago y envialo por WhatsApp
+                </p>
+              </>
+            ) : (
+              <>
+                <span className="drawer-badge">
+                  <Flame size={13} />
+                  <span>Carta Oficial · Todas con fritas</span>
+                </span>
+                <h2 className="drawer-title">Armá tu pedido</h2>
+                <p className="drawer-subtitle">
+                  Elegí las burgers que quieras y tocá Continuar al terminar
+                </p>
+              </>
+            )}
           </div>
           <button
             type="button"
@@ -262,245 +294,242 @@ export default function BurgerMenuDrawer({
           </button>
         </header>
 
-        {/* CONTENIDO SCROLLEABLE: LISTA DE LAS 12 BURGERS */}
-        <div className="drawer-body">
-          {/* BANNER INFORMATIVO */}
-          <div className="drawer-info-pill">
-            <span className="drawer-info-dot" />
-            <span>
-              Disponible <strong>medallón veggie</strong> y <strong>pan sin TACC</strong>. Aclaralo en tu pedido.
-            </span>
-          </div>
+        {/* PASO 1: CARTA COMPLETA SIN OBSTRUCCIONES */}
+        {step === 'catalog' ? (
+          <>
+            <div className="drawer-body">
+              <div className="drawer-info-pill">
+                <span className="drawer-info-dot" />
+                <span>
+                  Disponible <strong>medallón veggie</strong> y <strong>pan sin TACC</strong>. Aclaralo en el siguiente paso.
+                </span>
+              </div>
 
-          <div className="drawer-burgers-list">
-            {SITE_CONFIG.allBurgers.map((burger) => {
-              const currentSize =
-                selectedSizes[burger.id] ||
-                burger.defaultSize ||
-                Object.keys(burger.prices)[0];
-              const currentPrice = burger.prices[currentSize] || Object.values(burger.prices)[0];
-              const isAdded = addedAnimationId === burger.id;
+              <div className="drawer-burgers-list">
+                {SITE_CONFIG.allBurgers.map((burger) => {
+                  const currentSize =
+                    selectedSizes[burger.id] ||
+                    burger.defaultSize ||
+                    Object.keys(burger.prices)[0];
+                  const currentPrice = burger.prices[currentSize] || Object.values(burger.prices)[0];
+                  const isAdded = addedAnimationId === burger.id;
 
-              return (
-                <article
-                  key={burger.id}
-                  id={`drawer-burger-${burger.id}`}
-                  className="drawer-burger-card"
+                  return (
+                    <article
+                      key={burger.id}
+                      id={`drawer-burger-${burger.id}`}
+                      className="drawer-burger-card"
+                    >
+                      <div className="drawer-burger-img-box">
+                        <img
+                          src={burger.image}
+                          alt={burger.name}
+                          loading="lazy"
+                          className="drawer-burger-img"
+                        />
+                      </div>
+
+                      <div className="drawer-burger-details">
+                        <div className="drawer-burger-top">
+                          <h3 className="drawer-burger-name">{burger.name}</h3>
+                          <span className="drawer-burger-price">
+                            ${currentPrice.toLocaleString('es-AR')}
+                          </span>
+                        </div>
+
+                        <p className="drawer-burger-desc">
+                          {formatBurgerIngredients(burger, currentSize)}
+                        </p>
+
+                        <div className="drawer-size-selector">
+                          <span className="drawer-size-label">Tamaño:</span>
+                          <div className="drawer-size-pills">
+                            {Object.entries(burger.prices).map(([sizeKey, sizePrice]) => {
+                              const isActive = currentSize === sizeKey;
+                              return (
+                                <button
+                                  key={sizeKey}
+                                  type="button"
+                                  className={`drawer-size-pill ${isActive ? 'is-active' : ''}`}
+                                  onClick={() => handleSizeChange(burger.id, sizeKey)}
+                                >
+                                  <span className="size-name">
+                                    {sizeKey.charAt(0).toUpperCase() + sizeKey.slice(1)}
+                                  </span>
+                                  <span className="size-price">
+                                    ${sizePrice.toLocaleString('es-AR')}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          className={`btn-drawer-add ${isAdded ? 'is-added' : ''}`}
+                          onClick={() => addToCart(burger)}
+                        >
+                          {isAdded ? (
+                            <>
+                              <Check size={16} />
+                              <span>¡Agregada al pedido!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus size={16} />
+                              <span>
+                                Agregar {currentSize.charAt(0).toUpperCase() + currentSize.slice(1)} · ${currentPrice.toLocaleString('es-AR')}
+                              </span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* PIE COMPACTO EN PASO 1: NO TAPA LA CARTA */}
+            <footer className="drawer-footer drawer-footer-compact">
+              {cart.length > 0 ? (
+                <button
+                  type="button"
+                  className="btn-drawer-continue-step"
+                  onClick={() => setStep('checkout')}
                 >
-                  <div className="drawer-burger-img-box">
-                    <img
-                      src={burger.image}
-                      alt={burger.name}
-                      loading="lazy"
-                      className="drawer-burger-img"
-                    />
-                  </div>
-
-                  <div className="drawer-burger-details">
-                    <div className="drawer-burger-top">
-                      <h3 className="drawer-burger-name">{burger.name}</h3>
-                      <span className="drawer-burger-price">
-                        ${currentPrice.toLocaleString('es-AR')}
+                  <div className="btn-continue-left">
+                    <span className="btn-continue-count">{totalItems}</span>
+                    <div className="btn-checkout-text">
+                      <span className="checkout-main">Continuar pedido</span>
+                      <span className="checkout-total">
+                        Elegir entrega y pago · ${totalPrice.toLocaleString('es-AR')}
                       </span>
                     </div>
-
-                    <p className="drawer-burger-desc">
-                      {formatBurgerIngredients(burger, currentSize)}
-                    </p>
-
-                    {/* SELECTOR DE TAMAÑO (SIMPLE / DOBLE / TRIPLE) */}
-                    <div className="drawer-size-selector">
-                      <span className="drawer-size-label">Tamaño:</span>
-                      <div className="drawer-size-pills">
-                        {Object.entries(burger.prices).map(([sizeKey, sizePrice]) => {
-                          const isActive = currentSize === sizeKey;
-                          return (
-                            <button
-                              key={sizeKey}
-                              type="button"
-                              className={`drawer-size-pill ${isActive ? 'is-active' : ''}`}
-                              onClick={() => handleSizeChange(burger.id, sizeKey)}
-                            >
-                              <span className="size-name">
-                                {sizeKey.charAt(0).toUpperCase() + sizeKey.slice(1)}
-                              </span>
-                              <span className="size-price">
-                                ${sizePrice.toLocaleString('es-AR')}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* BOTÓN AGREGAR */}
-                    <button
-                      type="button"
-                      className={`btn-drawer-add ${isAdded ? 'is-added' : ''}`}
-                      onClick={() => addToCart(burger)}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check size={16} />
-                          <span>¡Agregada al pedido!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus size={16} />
-                          <span>
-                            Agregar {currentSize.charAt(0).toUpperCase() + currentSize.slice(1)} · ${currentPrice.toLocaleString('es-AR')}
-                          </span>
-                        </>
-                      )}
-                    </button>
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* PIE DEL DRAWER: CARRITO Y FINALIZACIÓN POR WHATSAPP */}
-        <footer className="drawer-footer">
-          {cart.length > 0 ? (
-            <div className="drawer-cart-summary">
-              {/* Desplegable de items en el carrito */}
-              <button
-                type="button"
-                className="drawer-cart-toggle"
-                onClick={() => setShowCartDetails(!showCartDetails)}
-                aria-expanded={showCartDetails}
-              >
-                <div className="drawer-cart-toggle-left">
-                  <ShoppingBag size={18} />
-                  <span>
-                    <strong>{totalItems}</strong> {totalItems === 1 ? 'burger' : 'burgers'} en tu pedido
-                  </span>
-                </div>
-                <div className="drawer-cart-toggle-right">
-                  <span className="drawer-cart-subtotal">
-                    ${totalPrice.toLocaleString('es-AR')}
-                  </span>
-                  {showCartDetails ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
-                </div>
-              </button>
-
-              {/* LISTA DE ITEMS DESPLEGABLE */}
-              {showCartDetails && (
-                <div className="drawer-cart-items-expanded">
-                  <div className="drawer-cart-items-list">
-                    {cart.map((item) => (
-                      <div key={item.key} className="drawer-cart-item">
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="drawer-cart-item-img"
-                        />
-                        <div className="drawer-cart-item-info">
-                          <div className="drawer-cart-item-head">
-                            <span className="cart-item-name">{item.name}</span>
-                            <span className="cart-item-price">
-                              ${(item.price * item.quantity).toLocaleString('es-AR')}
-                            </span>
-                          </div>
-                          <span className="cart-item-size">
-                            Tamaño: {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · Con papas
-                          </span>
-                          <input
-                            type="text"
-                            placeholder="Aclaración (ej: sin cebolla, pan sin TACC...)"
-                            value={item.note || ''}
-                            onChange={(e) => updateItemNote(item.key, e.target.value)}
-                            className="cart-item-note-input"
-                          />
-                        </div>
-
-                        <div className="drawer-cart-item-controls">
-                          <button
-                            type="button"
-                            onClick={() => updateQuantity(item.key, -1)}
-                            className="btn-qty"
-                            aria-label="Restar una unidad"
-                          >
-                            {item.quantity === 1 ? <Trash2 size={14} /> : <Minus size={14} />}
-                          </button>
-                          <span className="qty-number">{item.quantity}</span>
-                          <button
-                            type="button"
-                            onClick={() => updateQuantity(item.key, 1)}
-                            className="btn-qty"
-                            aria-label="Sumar una unidad"
-                          >
-                            <Plus size={14} />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Campo de aclaraciones adicionales */}
-                  <div className="drawer-general-note">
-                    <label htmlFor="general-note" className="general-note-label">
-                      Aclaración adicional para la cocina (opcional):
-                    </label>
-                    <input
-                      id="general-note"
-                      type="text"
-                      placeholder="Ej: sin hielo en la bebida, salsas aparte, etc."
-                      value={generalNote}
-                      onChange={(e) => setGeneralNote(e.target.value)}
-                      className="general-note-input"
-                    />
-                  </div>
+                  <ArrowRight size={20} className="arrow-icon" />
+                </button>
+              ) : (
+                <div className="drawer-empty-cart">
+                  <ShoppingBag size={22} className="empty-icon" />
+                  <span>Tocá <strong>+ Agregar</strong> en la burger que te guste para armar tu pedido.</span>
                 </div>
               )}
+            </footer>
+          </>
+        ) : (
+          /* PASO 2: CONFIRMAR PEDIDO (RESUMEN + DELIVERY/RETIRO + PAGO + WHATSAPP) */
+          <>
+            <div className="drawer-body drawer-checkout-body">
+              {/* 1. Resumen de burgers */}
+              <div className="drawer-checkout-section">
+                <h3 className="drawer-checkout-section-title">
+                  Tu pedido ({totalItems} {totalItems === 1 ? 'burger' : 'burgers'})
+                </h3>
+                <div className="drawer-cart-items-list">
+                  {cart.map((item) => (
+                    <div key={item.key} className="drawer-cart-item">
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="drawer-cart-item-img"
+                      />
+                      <div className="drawer-cart-item-info">
+                        <div className="drawer-cart-item-head">
+                          <span className="cart-item-name">{item.name}</span>
+                          <span className="cart-item-price">
+                            ${(item.price * item.quantity).toLocaleString('es-AR')}
+                          </span>
+                        </div>
+                        <span className="cart-item-size">
+                          Tamaño: {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · Con papas
+                        </span>
+                        <input
+                          type="text"
+                          placeholder="Aclaración (ej: sin cebolla, pan sin TACC...)"
+                          value={item.note || ''}
+                          onChange={(e) => updateItemNote(item.key, e.target.value)}
+                          className="cart-item-note-input"
+                        />
+                      </div>
 
-              {/* SELECTOR MODALIDAD: DELIVERY O PASAR A RETIRAR */}
-              <div className="drawer-order-type-box">
-                <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Modalidad del pedido">
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={orderType === 'delivery'}
-                    className={`drawer-order-type-btn ${orderType === 'delivery' ? 'is-active' : ''}`}
-                    onClick={() => setOrderType('delivery')}
-                  >
-                    <Truck size={15} />
-                    <span>Delivery</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    aria-checked={orderType === 'pickup'}
-                    className={`drawer-order-type-btn ${orderType === 'pickup' ? 'is-active' : ''}`}
-                    onClick={() => setOrderType('pickup')}
-                  >
-                    <Store size={15} />
-                    <span>Pasar a retirar</span>
-                  </button>
+                      <div className="drawer-cart-item-controls">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.key, -1)}
+                          className="btn-qty"
+                          aria-label="Restar una unidad"
+                        >
+                          {item.quantity === 1 ? <Trash2 size={14} /> : <Minus size={14} />}
+                        </button>
+                        <span className="qty-number">{item.quantity}</span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item.key, 1)}
+                          className="btn-qty"
+                          aria-label="Sumar una unidad"
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
+              </div>
 
-                {orderType === 'delivery' ? (
-                  <div className="drawer-address-input-wrapper">
-                    <MapPin size={15} className="drawer-address-icon" />
-                    <input
-                      type="text"
-                      placeholder="Dirección de entrega (calle, nro, piso/depto)..."
-                      value={deliveryAddress}
-                      onChange={(e) => setDeliveryAddress(e.target.value)}
-                      className="drawer-address-input"
-                      aria-label="Dirección de entrega"
-                    />
+              {/* 2. Modalidad: Delivery o Pasar a retirar */}
+              <div className="drawer-checkout-section">
+                <h3 className="drawer-checkout-section-title">¿Cómo lo recibís?</h3>
+                <div className="drawer-order-type-box">
+                  <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Modalidad del pedido">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={orderType === 'delivery'}
+                      className={`drawer-order-type-btn ${orderType === 'delivery' ? 'is-active' : ''}`}
+                      onClick={() => setOrderType('delivery')}
+                    >
+                      <Truck size={15} />
+                      <span>Delivery</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={orderType === 'pickup'}
+                      className={`drawer-order-type-btn ${orderType === 'pickup' ? 'is-active' : ''}`}
+                      onClick={() => setOrderType('pickup')}
+                    >
+                      <Store size={15} />
+                      <span>Pasar a retirar</span>
+                    </button>
                   </div>
-                ) : (
-                  <div className="drawer-pickup-location-info">
-                    <MapPin size={14} className="drawer-pickup-icon" />
-                    <span>Retiro por el local: <strong>Tucumán 2900 (esquina Castelli 2000)</strong></span>
-                  </div>
-                )}
 
-                <div className="drawer-payment-block">
-                  <span className="drawer-payment-label">¿Cómo vas a abonar?</span>
+                  {orderType === 'delivery' ? (
+                    <div className="drawer-address-input-wrapper">
+                      <MapPin size={15} className="drawer-address-icon" />
+                      <input
+                        type="text"
+                        placeholder="Dirección de entrega (calle, nro, piso/depto)..."
+                        value={deliveryAddress}
+                        onChange={(e) => setDeliveryAddress(e.target.value)}
+                        className="drawer-address-input"
+                        aria-label="Dirección de entrega"
+                      />
+                    </div>
+                  ) : (
+                    <div className="drawer-pickup-location-info">
+                      <MapPin size={14} className="drawer-pickup-icon" />
+                      <span>Retiro por el local: <strong>Tucumán 2900 (esquina Castelli 2000)</strong></span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 3. Forma de pago */}
+              <div className="drawer-checkout-section">
+                <h3 className="drawer-checkout-section-title">¿Cómo vas a abonar?</h3>
+                <div className="drawer-order-type-box">
                   <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Forma de pago">
                     <button
                       type="button"
@@ -526,7 +555,24 @@ export default function BurgerMenuDrawer({
                 </div>
               </div>
 
-              {/* BOTÓN FINALIZAR POR WHATSAPP */}
+              {/* 4. Aclaración general */}
+              <div className="drawer-checkout-section">
+                <label htmlFor="general-note" className="drawer-checkout-section-title">
+                  Nota adicional para la cocina (opcional)
+                </label>
+                <input
+                  id="general-note"
+                  type="text"
+                  placeholder="Ej: salsas aparte, sin hielo, timbre roto..."
+                  value={generalNote}
+                  onChange={(e) => setGeneralNote(e.target.value)}
+                  className="general-note-input"
+                />
+              </div>
+            </div>
+
+            {/* PIE EN PASO 2: BOTÓN FINAL ENVIAR A WHATSAPP */}
+            <footer className="drawer-footer drawer-footer-compact">
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
@@ -554,19 +600,14 @@ export default function BurgerMenuDrawer({
               >
                 <MessageCircle size={22} className="wa-icon" />
                 <div className="btn-checkout-text">
-                  <span className="checkout-main">Pedir por WhatsApp</span>
+                  <span className="checkout-main">Enviar pedido por WhatsApp</span>
                   <span className="checkout-total">Total: ${totalPrice.toLocaleString('es-AR')}</span>
                 </div>
                 <ArrowRight size={20} className="arrow-icon" />
               </a>
-            </div>
-          ) : (
-            <div className="drawer-empty-cart">
-              <ShoppingBag size={24} className="empty-icon" />
-              <span>Tocá <strong>+ Agregar</strong> en la burger que te guste para armar tu pedido.</span>
-            </div>
-          )}
-        </footer>
+            </footer>
+          </>
+        )}
       </div>
     </div>
   );

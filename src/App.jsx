@@ -84,6 +84,7 @@ export default function App() {
   const [expandedReviewIds, setExpandedReviewIds] = useState({});
   const [isSiteNavOpen, setIsSiteNavOpen] = useState(false);
   const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(false);
+  const [drawerInitialStep, setDrawerInitialStep] = useState('catalog');
   const [isBurgersVisible, setIsBurgersVisible] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [burgerCart, setBurgerCart] = useState([]);
@@ -348,6 +349,7 @@ export default function App() {
                   onClick={() => {
                     trackEvent('open_carta_burgers', { source: 'hero' });
                     setDrawerFocusBurgerId(null);
+                    setDrawerInitialStep('catalog');
                     setIsBurgerDrawerOpen(true);
                   }}
                 >
@@ -509,6 +511,7 @@ export default function App() {
                         onClick={() => {
                           trackEvent('open_carta_burgers', { source: 'tarjeta_mi_pedido' });
                           setDrawerFocusBurgerId(null);
+                          setDrawerInitialStep('checkout');
                           setIsBurgerDrawerOpen(true);
                         }}
                       >
@@ -1458,7 +1461,11 @@ export default function App() {
         <button
           type="button"
           className="floating-cart-pill"
-          onClick={() => setIsBurgerDrawerOpen(true)}
+          onClick={() => {
+            setDrawerFocusBurgerId(null);
+            setDrawerInitialStep('checkout');
+            setIsBurgerDrawerOpen(true);
+          }}
           aria-label="Ver mi pedido acumulado"
         >
           <div className="floating-cart-badge">
@@ -1479,6 +1486,7 @@ export default function App() {
         onOpenOrderDrawer={() => {
           trackEvent('open_carta_burgers', { source: 'nav_drawer' });
           setDrawerFocusBurgerId(null);
+          setDrawerInitialStep('catalog');
           setIsBurgerDrawerOpen(true);
         }}
       />
@@ -1490,6 +1498,7 @@ export default function App() {
         cart={burgerCart}
         setCart={setBurgerCart}
         selectedBurgerIdToFocus={drawerFocusBurgerId}
+        initialStep={drawerInitialStep}
       />
 
       {/* LIGHTBOX DE GALERÍA DEL LUGAR */}
