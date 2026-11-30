@@ -766,10 +766,10 @@ export default function App() {
                 </div>
 
                 <h2 className="reviews-section-title">
-                  Reseñas de la gente que nos elige
+                  Cuesta encontrar un lugar donde todo salga bien: comida, porciones y onda.
                 </h2>
                 <p className="reviews-section-subtitle">
-                  Lo que dicen los comensales y Local Guides que pasaron por nuestra esquina. Los habituales, los que vienen por primera vez, los que vuelven... más que clientes, son parte de nuestra historia. Gracias por contarnos su experiencia.
+                  O es rico pero te quedás con hambre, o el lugar es lindo pero la comida no acompaña. Mirá lo que dicen los habituales y los que vinieron por primera vez sobre nuestras burgers, las papas y el clima de nuestra esquina.
                 </p>
               </div>
 
