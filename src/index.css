@@ -6810,6 +6810,11 @@ a {
     text-align: center;
   }
 
+  .burgers-split-title,
+  .burgers-split-lead {
+    text-align: center;
+  }
+
   .burgers-delivery-intro-col .section-eyebrow {
     margin-left: auto;
     margin-right: auto;
