@@ -2871,6 +2871,14 @@ a {
   color: var(--bois-cream);
 }
 
+.about-intro {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: rgba(252, 251, 228, 0.92);
+  margin: 0 0 22px;
+  max-width: 760px;
+}
+
 .about-paragraph {
   font-size: clamp(0.98rem, 1.6vw, 1.08rem);
   line-height: 1.6;

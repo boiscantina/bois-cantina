@@ -769,7 +769,7 @@ export default function App() {
                   Buena comida, porciones abundantes y buena onda. Todo en la misma esquina.
                 </h2>
                 <p className="reviews-section-subtitle">
-                  Sabemos lo que suele pasar cuando salís a comer o pedís: o es rico pero chico, o lindo pero sin sabor. Mirá lo que opinan los que ya nos probaron y por qué nos dejaron 4.9 estrellas en Google.
+                  Sabemos lo que vale salir a comer afuera hoy, y lo que frustra cuando es rico pero chico, o lindo pero sin sabor. Por eso intentamos estar en cada detalle para que tu salida valga la pena y te lleves una gran experiencia. Gracias a todos los que eligen nuestra esquina y se toman un minuto para contarlo en Google.
                 </p>
               </div>
 
@@ -1103,6 +1103,9 @@ export default function App() {
                 </div>
 
                 <h2 className="about-title">{SITE_CONFIG.about.title}</h2>
+                {SITE_CONFIG.about.intro && (
+                  <p className="about-intro">{SITE_CONFIG.about.intro}</p>
+                )}
                 <ul className="about-moments-list">
                   {SITE_CONFIG.about.moments.map((moment, idx) => (
                     <li key={idx} className="about-moment-row">

@@ -462,6 +462,8 @@ export const SITE_CONFIG = {
   about: {
     eyebrow: "Tucumán esq. Castelli · Mar del Plata",
     title: "Especialistas en buenos planes",
+    intro:
+      "Nuestro salón es íntimo y cálido (sumado al deck exterior): pensado para venir con amigos, en pareja o en familia, de esos lugares donde realmente se puede charlar sin gritar y disfrutar con atención cercana.",
     moments: [
       {
         icon: "coffee",
