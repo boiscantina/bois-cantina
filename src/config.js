@@ -408,7 +408,7 @@ export const SITE_CONFIG = {
   reservationTip: {
     title: "¿Festejás tu cumple o venís en grupo?",
     subtitle:
-      "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con un servicio de café excepcional (usamos café Fruto Negro de Brasil) y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
+      "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con un servicio de café excepcional y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
     ctaText: "Reservar mesa o evento",
     ctaPrompt:
       "Hola chicos! 🎉 Estaba mirando la web y me encantó el lugar. Quería consultar disponibilidad para reservar una mesa / festejo grupal.",
