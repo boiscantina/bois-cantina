@@ -2759,7 +2759,7 @@ a {
   flex-shrink: 0;
 }
 
-.quick-order-text strong {
+.quick-order-text > div > strong {
   display: block;
   font-family: var(--font-display);
   font-size: var(--section-title-size);
@@ -6930,4 +6930,20 @@ a {
   letter-spacing: 0.05em;
   color: var(--bois-sage);
   margin: 0;
+}
+
+/* Palabras clave destacadas en descripciones (renderRichText) */
+.text-highlight {
+  font-weight: 700;
+  color: var(--bois-blue);
+}
+
+.quick-order-banner .text-highlight,
+.about-card .text-highlight {
+  display: inline;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: 700;
+  color: var(--bois-sage);
 }

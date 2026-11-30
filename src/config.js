@@ -75,7 +75,7 @@ export const SITE_CONFIG = {
   heroBackgroundImage: "/images/hero-bois.jpg",
   introSection: {
     title: "Siempre es un buen plan venir a Tucumán & Castelli",
-    lead: "El punto de encuentro en zona Paseo Aldrey que resuelve cualquier momento del día. Ideal para venir solo a desconectar o juntarse a comer bien, de la mañana a la noche. Los fines de semana siempre con plancitos & eventos para conocernos mejor.",
+    lead: "El punto de encuentro en **zona Paseo Aldrey** que resuelve cualquier momento del día. Ideal para venir solo a desconectar o **juntarse a comer bien**, de la mañana a la noche. Los fines de semana siempre con **plancitos & eventos** para conocernos mejor.",
     mapEmbedUrl:
       "https://maps.google.com/maps?q=BOIS,+Castelli+2011,+Mar+del+Plata,+Argentina&ll=-38.0119645,-57.54876&z=17&ie=UTF8&iwloc=&output=embed",
     mapAddressLabel: "Tucumán esq. Castelli",
@@ -140,7 +140,7 @@ export const SITE_CONFIG = {
     eyebrow: "Armá tu pedido desde acá",
     title: "Si vas a darte el gusto,\nque valga la pena",
     description:
-      "Cocinamos con ingredientes de primera, carne fresca con un blend premium, porciones abundantes y al mejor precio.",
+      "Cocinamos con **ingredientes de primera**, **carne fresca** con un blend premium, **porciones abundantes** y **al mejor precio**.",
     specs: [
       { icon: "beef", text: "Blend de tapa de asado y roastbeef" },
       { icon: "wheat", text: "Pan estilo brioché de papa con cúrcuma" },
@@ -157,7 +157,7 @@ export const SITE_CONFIG = {
     eyebrow: "LUNES A VIERNES · DESDE LAS 11 HS",
     title: "Menú del Día & Menú Ejecutivo",
     description:
-      "Resolvemos tu almuerzo en Mar del Plata con un plato casero distinto cada día: rico, abundante y listo rápido. Ideal para cortar la jornada laboral o comer bien sin cocinar.",
+      "Resolvemos tu almuerzo en Mar del Plata con un **plato casero distinto cada día**: **rico, abundante y listo rápido**. Ideal para cortar la jornada laboral o comer bien sin cocinar.",
     options: [
       {
         id: "salon",
@@ -408,7 +408,7 @@ export const SITE_CONFIG = {
   reservationTip: {
     title: "¿Festejás tu cumple o venís en grupo?",
     subtitle:
-      "Cumpleaños, juntadas con amigos, after office o reuniones de equipo. Armamos tu mesa en nuestro salón o deck para que disfruten de noche con música, coctelería, burgers y tapeos — o en modo cafetería con un servicio de café excepcional y tentaciones. Vos traés la compañía, nosotros resolvemos el resto.",
+      "**Cumpleaños, juntadas con amigos, after office o reuniones de equipo**. Armamos tu mesa en nuestro **salón o deck** para que disfruten de noche con **música, coctelería, burgers y tapeos** — o en modo cafetería con un **servicio de café excepcional** y tentaciones. Vos traés la compañía, **nosotros resolvemos el resto**.",
     ctaText: "Reservar mesa o evento",
     ctaPrompt:
       "Hola chicos! 🎉 Estaba mirando la web y me encantó el lugar. Quería consultar disponibilidad para reservar una mesa / festejo grupal.",
@@ -463,19 +463,19 @@ export const SITE_CONFIG = {
     eyebrow: "Tucumán esq. Castelli · Mar del Plata",
     title: "Especialistas en buenos planes",
     intro:
-      "Nuestro salón es íntimo y cálido (sumado al deck exterior): pensado para venir con amigos, en pareja o en familia, de esos lugares donde realmente se puede charlar sin gritar y disfrutar con atención cercana.",
+      "Nuestro **salón es íntimo y cálido** (sumado al **deck exterior**): pensado para venir con amigos, en pareja o en familia, de esos lugares donde **realmente se puede charlar sin gritar** y disfrutar con **atención cercana**.",
     moments: [
       {
         icon: "coffee",
-        text: "Arrancamos con un servicio de café excepcional — con granos importados de Brasil — y tentaciones dulces, saladas y/o saludables.",
+        text: "Arrancamos con un **servicio de café excepcional** — con **granos importados de Brasil** — y tentaciones **dulces, saladas y/o saludables**.",
       },
       {
         icon: "utensils",
-        text: "Al mediodía sale menú ejecutivo de lunes a viernes (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de milanesas, quesadillas, wraps, sándwiches, braseados de pollo y carne, y smash burgers.",
+        text: "Al mediodía sale **menú ejecutivo de lunes a viernes** (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de **milanesas, quesadillas, wraps, sándwiches, braseados de pollo y carne, y smash burgers**.",
       },
       {
         icon: "wine",
-        text: "De noche, nuestra cantina se pone modo bar con coctelería de autor, música y transmisión de eventos deportivos en vivo.",
+        text: "De noche, nuestra cantina se pone **modo bar** con **coctelería de autor**, **música** y **transmisión de eventos deportivos en vivo**.",
       },
     ],
     features: [

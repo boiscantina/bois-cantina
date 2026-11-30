@@ -59,6 +59,21 @@ function FriesIcon({ size = 18, className = "" }) {
   );
 }
 
+function renderRichText(text) {
+  if (!text || typeof text !== 'string') return text;
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={idx} className="text-highlight">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
 function renderSpecIcon(icon) {
   switch (icon) {
     case 'beef':
@@ -429,7 +444,7 @@ export default function App() {
                   ))}
                 </h2>
                 <p className="section-description burgers-delivery-lead">
-                  {SITE_CONFIG.burgersSection.description}
+                  {renderRichText(SITE_CONFIG.burgersSection.description)}
                 </p>
 
                 <div className="burgers-specs-pills" aria-label="Diferenciales de nuestras hamburguesas">
@@ -670,7 +685,7 @@ export default function App() {
                     {SITE_CONFIG.dailyMenuSection.title}
                   </h2>
                   <p className="section-description daily-menu-desc">
-                    {SITE_CONFIG.dailyMenuSection.description}
+                    {renderRichText(SITE_CONFIG.dailyMenuSection.description)}
                   </p>
                 </div>
 
@@ -769,7 +784,9 @@ export default function App() {
                   Buena comida, porciones abundantes y buena onda. Todo en la misma esquina.
                 </h2>
                 <p className="reviews-section-subtitle">
-                  Sabemos lo que vale salir a comer afuera hoy, y lo que frustra cuando es rico pero chico, o lindo pero sin sabor. Por eso intentamos estar en cada detalle para que tu salida valga la pena y te lleves una gran experiencia. Gracias a todos los que eligen nuestra esquina y se toman un minuto para contarlo en Google.
+                  {renderRichText(
+                    'Sabemos lo que vale **salir a comer afuera hoy**, y lo que frustra cuando es rico pero chico, o lindo pero sin sabor. Por eso intentamos **estar en cada detalle** para que tu salida **valga la pena** y te lleves una gran experiencia. **Gracias** a todos los que eligen nuestra esquina y se toman un minuto para contarlo en Google.'
+                  )}
                 </p>
               </div>
 
@@ -1035,7 +1052,7 @@ export default function App() {
                   />
                   <div>
                     <strong>{SITE_CONFIG.reservationTip.title}</strong>
-                    <span>{SITE_CONFIG.reservationTip.subtitle}</span>
+                    <span>{renderRichText(SITE_CONFIG.reservationTip.subtitle)}</span>
                   </div>
                 </div>
                 <div className="quick-order-buttons">
@@ -1104,7 +1121,7 @@ export default function App() {
 
                 <h2 className="about-title">{SITE_CONFIG.about.title}</h2>
                 {SITE_CONFIG.about.intro && (
-                  <p className="about-intro">{SITE_CONFIG.about.intro}</p>
+                  <p className="about-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
                 )}
                 <ul className="about-moments-list">
                   {SITE_CONFIG.about.moments.map((moment, idx) => (
@@ -1114,7 +1131,7 @@ export default function App() {
                         {moment.icon === 'utensils' && <Utensils size={19} />}
                         {moment.icon === 'wine' && <Wine size={19} />}
                       </span>
-                      <p className="about-paragraph">{moment.text}</p>
+                      <p className="about-paragraph">{renderRichText(moment.text)}</p>
                     </li>
                   ))}
                 </ul>
@@ -1278,7 +1295,7 @@ export default function App() {
                 <MapPin size={14} /> Ubicación
               </span>
               <h2 className="section-title">{SITE_CONFIG.introSection.title}</h2>
-              <p className="section-description">{SITE_CONFIG.introSection.lead}</p>
+              <p className="section-description">{renderRichText(SITE_CONFIG.introSection.lead)}</p>
             </div>
           </div>
 
