@@ -766,10 +766,10 @@ export default function App() {
                 </div>
 
                 <h2 className="reviews-section-title">
-                  Cuesta encontrar un lugar donde todo salga bien: comida, porciones y onda.
+                  Buena comida, porciones abundantes y buena onda. Todo en la misma esquina.
                 </h2>
                 <p className="reviews-section-subtitle">
-                  O es rico pero te quedás con hambre, o el lugar es lindo pero la comida no acompaña. Mirá lo que dicen los habituales y los que vinieron por primera vez sobre nuestras burgers, las papas y el clima de nuestra esquina.
+                  Sabemos lo que suele pasar cuando salís a comer o pedís: o es rico pero chico, o lindo pero sin sabor. Mirá lo que opinan los que ya nos probaron y por qué nos dejaron 4.9 estrellas en Google.
                 </p>
               </div>
 
