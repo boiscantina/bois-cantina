@@ -74,7 +74,7 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
     {
       id: 'sobre-bois',
       title: 'Sobre BOIS',
-      subtitle: 'Café Fruto Negro, cantina & barcito',
+      subtitle: 'Cafetería, cantina & barcito',
       icon: Coffee,
     },
     {

@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
 
   // Copy principal del Hero (optimizado en ritmo y puntuación sin perder ninguna idea)
   taglineBody:
-    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también ofrecemos un servicio de café excepcional con café Fruto Negro de Brasil y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
+    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también ofrecemos un servicio de café excepcional con granos importados de Brasil y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
 
   // Micro-etiquetas al pie del Hero (sin repetir lo que ya dice el párrafo)
   heroTags: [
@@ -87,11 +87,11 @@ export const SITE_CONFIG = {
     pillars: [
       {
         id: "cafeteria",
-        chip: "🕗 Desde 08 hs · Café Fruto Negro de Brasil",
+        chip: "🕗 Desde 08 hs · Cafetería & Desayunos",
         title: "Cafetería",
         emoji: "☕",
         highlights: [
-          { bold: "Café Fruto Negro", text: " para arrancar con ricos " },
+          { bold: "Buen café", text: " para arrancar con ricos " },
           { bold: "desayunos y meriendas", text: ", o como el " },
           { bold: "café post-almuerzo", text: " del menú ejecutivo." },
         ],
@@ -99,7 +99,7 @@ export const SITE_CONFIG = {
         menuUrl: "/menus/menu-bebidas.pdf",
         image:
           "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-        imageTag: "☕ Desayunos, Meriendas & Café Fruto Negro Post-Almuerzo",
+        imageTag: "☕ Desayunos, Meriendas & Café Post-Almuerzo",
       },
       {
         id: "mediodia",
@@ -167,7 +167,7 @@ export const SITE_CONFIG = {
         includes: [
           "Plato casero abundante del día",
           "Bebida incluida",
-          "Café Fruto Negro de Brasil incluido",
+          "Café incluido",
         ],
       },
       {
@@ -364,9 +364,9 @@ export const SITE_CONFIG = {
       text: "Cervezas La Paloma y Patagonia, vino Nicasia Red Blend, Aperol Spritz, Cuba Libre, Fernet Branca, Gin Tanqueray, Jack Daniel's y Coca de vidrio.",
     },
     {
-      title: "Café Fruto Negro de Brasil & Opciones Fit",
+      title: "Cafetería & Opciones Fit",
       badge: "10% OFF Gym Mode On",
-      text: "Café Fruto Negro, medialunas recién horneadas, tostón con palta y huevo, huevos con panceta, pancake fit y batidos de proteína.",
+      text: "Buen café, medialunas recién horneadas, tostón con palta y huevo, huevos con panceta, pancake fit y batidos de proteína.",
     },
   ],
 
@@ -396,7 +396,7 @@ export const SITE_CONFIG = {
       id: "menu-bebidas",
       title: "Cafetería, Fit & Barra",
       subtitle:
-        "Café Fruto Negro, pastelería, desayunos fit/proteicos, cervezas artesanales, vinos y coctelería.",
+        "Buen café, pastelería, desayunos fit/proteicos, cervezas artesanales, vinos y coctelería.",
       schedule: "Mañana, tarde y noche",
       badge: "Café, Fit & Tragos",
       fileUrl: "/menus/menu-bebidas.pdf",
@@ -465,7 +465,7 @@ export const SITE_CONFIG = {
     moments: [
       {
         icon: "coffee",
-        text: "Arrancamos con un servicio de café excepcional — usamos café Fruto Negro de Brasil — y tentaciones dulces, saladas y/o saludables.",
+        text: "Arrancamos con un servicio de café excepcional — con granos importados de Brasil — y tentaciones dulces, saladas y/o saludables.",
       },
       {
         icon: "utensils",
@@ -520,7 +520,7 @@ export const SITE_CONFIG = {
     },
     {
       q: "¿Qué opciones tienen para desayunar o entrenar (Fit)?",
-      a: "Un servicio de café excepcional con café Fruto Negro de Brasil, medialunas, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On).",
+      a: "Un servicio de café excepcional, medialunas, tostón con palta y huevo, pancake fit y batidos de proteína (10% OFF para las personas de Gym Mode On).",
     },
   ],
 
@@ -777,7 +777,7 @@ export const SITE_CONFIG = {
         id: 6,
         image:
           "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80",
-        caption: "Post-entreno o merienda: tostón con palta y huevo, pancake fit, batidos de proteína y café Fruto Negro (10% OFF para las personas de Gym Mode On) ☕🥑",
+        caption: "Post-entreno o merienda: tostón con palta y huevo, pancake fit, batidos de proteína y buen café (10% OFF para las personas de Gym Mode On) ☕🥑",
         likes: "334",
         tag: "@boiscantina · Fit & Café",
         url: "https://www.instagram.com/boiscantina/",
