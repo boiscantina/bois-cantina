@@ -1462,8 +1462,8 @@ export default function App() {
         </div>
       </footer>
 
-      {/* PASTILLA FLOTANTE DEL PEDIDO (SOLO APARECE CUANDO EL USUARIO SALE DE LA SECCIÓN DE BURGERS) */}
-      {burgerCart.length > 0 && !isBurgerDrawerOpen && !isBurgersVisible && (
+      {/* PASTILLA FLOTANTE DEL PEDIDO (APARECE EN MOBILE Y ESCRITORIO AL AGREGAR BURGERS) */}
+      {burgerCart.length > 0 && !isBurgerDrawerOpen && (
         <button
           type="button"
           className="floating-cart-pill"

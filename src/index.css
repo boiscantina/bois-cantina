@@ -6947,3 +6947,103 @@ a {
   font-weight: 700;
   color: var(--bois-sage);
 }
+
+/* Grilla fija de 2 columnas en mobile para todas las burgers (sin carrusel horizontal) */
+@media (max-width: 768px) {
+  .burgers-slider-peek-btn,
+  .burgers-slider-peek-btn.is-prev {
+    display: none !important;
+  }
+
+  .burgers-delivery-slider {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 2px 0 8px;
+  }
+
+  .burgers-delivery-slider .burger-delivery-card,
+  .burgers-delivery-slider .burger-carousel-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: none !important;
+    border-radius: 14px;
+  }
+
+  .burgers-delivery-slider .burger-delivery-thumb {
+    height: 118px;
+    min-width: 0;
+  }
+
+  .burgers-delivery-slider .burger-delivery-badge-overlay {
+    font-size: 0.62rem;
+    padding: 3px 7px;
+    top: 6px;
+    left: 6px;
+  }
+
+  .burgers-delivery-slider .burger-delivery-info {
+    padding: 10px 10px 11px;
+    gap: 6px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .burgers-delivery-slider .burger-delivery-title {
+    font-size: 0.92rem;
+    line-height: 1.18;
+  }
+
+  .burgers-delivery-slider .burger-delivery-desc {
+    font-size: 0.72rem;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .burgers-delivery-slider .burger-delivery-sizes {
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+
+  .burgers-delivery-slider .btn-delivery-size {
+    font-size: 0.64rem;
+    padding: 4px 3px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .burgers-delivery-slider .burger-delivery-single-size {
+    font-size: 0.67rem;
+  }
+
+  .burgers-delivery-slider .burger-delivery-bottom {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .burgers-delivery-slider .burger-delivery-price {
+    font-size: 0.96rem;
+  }
+
+  .burgers-delivery-slider .btn-delivery-add {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 0.78rem;
+  }
+
+  .burgers-delivery-slider .delivery-qty-stepper {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
