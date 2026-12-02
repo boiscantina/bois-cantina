@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
 
   // Copy principal del Hero (optimizado en ritmo y puntuación sin perder ninguna idea)
   taglineBody:
-    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también ofrecemos un servicio de café excepcional con granos importados de Brasil y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
+    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también ofrecemos un servicio de café excepcional con granos importados de Brasil, Colombia y Bolivia, tostado en Mar del Plata, y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
 
   // Micro-etiquetas al pie del Hero (sin repetir lo que ya dice el párrafo)
   heroTags: [
@@ -467,7 +467,7 @@ export const SITE_CONFIG = {
     moments: [
       {
         icon: "coffee",
-        text: "Arrancamos con un **servicio de café excepcional** — con **granos importados de Brasil** — y tentaciones **dulces, saladas y/o saludables**.",
+        text: "Arrancamos con un **servicio de café excepcional** — con **granos importados de Brasil, Colombia y Bolivia, tostado en Mar del Plata** — y tentaciones **dulces, saladas y/o saludables**.",
       },
       {
         icon: "utensils",
