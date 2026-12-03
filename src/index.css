@@ -7122,12 +7122,20 @@ a {
   }
 
   .burgers-delivery-slider .burger-delivery-title {
-    font-size: 0.84rem;
-    line-height: 1.15;
+    font-size: 0.92rem;
+    line-height: 1.16;
   }
 
-  .burgers-delivery-slider .burger-delivery-price {
-    font-size: 0.84rem;
+  .burgers-delivery-slider .btn-delivery-add {
+    font-size: 0.72rem;
+    padding: 7px 6px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  .burgers-delivery-slider .stepper-count {
+    font-size: 0.73rem;
+    white-space: nowrap;
   }
 
   .btn-burger-ingredients {

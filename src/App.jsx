@@ -591,12 +591,7 @@ export default function App() {
 
                     <div className="burger-delivery-info">
                       <div className="burger-delivery-head-row">
-                        <div className="burger-delivery-title-price">
-                          <h3 className="burger-delivery-title">{burger.name}</h3>
-                          <span className="burger-delivery-price">
-                            ${activePrice.toLocaleString('es-AR')}
-                          </span>
-                        </div>
+                        <h3 className="burger-delivery-title">{burger.name}</h3>
                         <button
                           type="button"
                           className="btn-burger-ingredients"
@@ -645,7 +640,9 @@ export default function App() {
                             >
                               <Minus size={14} />
                             </button>
-                            <span className="stepper-count">{cartItem.quantity}</span>
+                            <span className="stepper-count">
+                              {cartItem.quantity} · ${(cartItem.price * cartItem.quantity).toLocaleString('es-AR')}
+                            </span>
                             <button
                               type="button"
                               className="btn-stepper is-plus"
@@ -661,8 +658,8 @@ export default function App() {
                             className="btn-delivery-add"
                             onClick={() => addBurgerInline(burger)}
                           >
-                            <Plus size={15} />
-                            <span>Agregar</span>
+                            <Plus size={14} />
+                            <span>Agregar · ${activePrice.toLocaleString('es-AR')}</span>
                           </button>
                         )}
                       </div>
