@@ -5948,7 +5948,7 @@ a {
   position: relative;
   width: 100%;
   min-width: 100%;
-  height: 215px;
+  height: 255px;
   border-radius: 0;
   border: none;
   border-bottom: 1px solid var(--border-light);
@@ -6974,7 +6974,7 @@ a {
   }
 
   .burgers-delivery-slider .burger-delivery-thumb {
-    height: 118px;
+    height: 152px;
     min-width: 0;
   }
 
@@ -7045,5 +7045,93 @@ a {
   .burgers-delivery-slider .delivery-qty-stepper {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+/* Botón "Ver ingredientes" y fila título + precio en las tarjetas de burgers */
+.burger-delivery-head-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+}
+
+.burger-delivery-title-price {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.burger-delivery-title-price .burger-delivery-title {
+  min-width: 0;
+}
+
+.burger-delivery-title-price .burger-delivery-price {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.burgers-delivery-slider .burger-delivery-bottom {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.burgers-delivery-slider .btn-delivery-add {
+  width: 100%;
+  justify-content: center;
+}
+
+.burgers-delivery-slider .delivery-qty-stepper {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.btn-burger-ingredients {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bois-blue);
+  background: var(--accent-brand-light);
+  border: 1px solid rgba(26, 72, 97, 0.16);
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-burger-ingredients:hover {
+  background: var(--bois-blue);
+  color: var(--bois-cream);
+  border-color: var(--bois-blue);
+}
+
+@media (max-width: 768px) {
+  .burger-delivery-head-row {
+    gap: 5px;
+  }
+
+  .burger-delivery-title-price {
+    gap: 4px;
+    align-items: center;
+  }
+
+  .burgers-delivery-slider .burger-delivery-title {
+    font-size: 0.84rem;
+    line-height: 1.15;
+  }
+
+  .burgers-delivery-slider .burger-delivery-price {
+    font-size: 0.84rem;
+  }
+
+  .btn-burger-ingredients {
+    font-size: 0.68rem;
+    padding: 3px 8px;
   }
 }

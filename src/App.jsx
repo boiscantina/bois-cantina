@@ -573,6 +573,7 @@ export default function App() {
                           burger_name: burger.name,
                         });
                         setDrawerFocusBurgerId(burger.id);
+                        setDrawerInitialStep('catalog');
                         setIsBurgerDrawerOpen(true);
                       }}
                       aria-label={`Ver detalles de ${burger.name}`}
@@ -589,11 +590,30 @@ export default function App() {
                     </button>
 
                     <div className="burger-delivery-info">
-                      <h3 className="burger-delivery-title">{burger.name}</h3>
-
-                      <p className="burger-delivery-desc">
-                        {burger.ingredientsSuffix}
-                      </p>
+                      <div className="burger-delivery-head-row">
+                        <div className="burger-delivery-title-price">
+                          <h3 className="burger-delivery-title">{burger.name}</h3>
+                          <span className="burger-delivery-price">
+                            ${activePrice.toLocaleString('es-AR')}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="btn-burger-ingredients"
+                          onClick={() => {
+                            trackEvent('open_carta_burgers', {
+                              source: 'ver_ingredientes',
+                              burger_name: burger.name,
+                            });
+                            setDrawerFocusBurgerId(burger.id);
+                            setDrawerInitialStep('catalog');
+                            setIsBurgerDrawerOpen(true);
+                          }}
+                        >
+                          <span>Ver ingredientes</span>
+                          <ChevronRight size={13} />
+                        </button>
+                      </div>
 
                       {sizes.length > 1 ? (
                         <div className="burger-delivery-sizes" role="radiogroup" aria-label={`Tamaño de ${burger.name}`}>
@@ -615,10 +635,6 @@ export default function App() {
                       )}
 
                       <div className="burger-delivery-bottom">
-                        <span className="burger-delivery-price">
-                          ${activePrice.toLocaleString('es-AR')}
-                        </span>
-
                         {cartItem ? (
                           <div className="delivery-qty-stepper" aria-label={`Cantidad de ${burger.name} ${activeSize}`}>
                             <button
