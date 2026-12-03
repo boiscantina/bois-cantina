@@ -144,7 +144,7 @@ export const SITE_CONFIG = {
     specs: [
       { icon: "beef", text: "Blend de tapa de asado y roastbeef" },
       { icon: "wheat", text: "Pan estilo brioché de papa con cúrcuma" },
-      { icon: "fries", text: "Papas fritas ricas y crocantes" },
+      { icon: "fries", text: "Todas salen con papas fritas crocantes" },
       { icon: "leaf", text: "Opciones sin TACC y medallón vegano" },
       { icon: "badge", text: "Promos todos los días" },
     ],
