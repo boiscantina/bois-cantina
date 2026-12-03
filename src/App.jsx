@@ -450,15 +450,29 @@ export default function App() {
                   {renderRichText(SITE_CONFIG.burgersSection.description)}
                 </p>
 
-                <div className="burgers-specs-pills" aria-label="Diferenciales de nuestras hamburguesas">
-                  {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
-                    <div key={idx} className={`burger-spec-pill spec-${spec.icon}`}>
-                      <span className="burger-spec-pill-icon" aria-hidden="true">
-                        {renderSpecIcon(spec.icon)}
-                      </span>
-                      <span>{spec.text}</span>
-                    </div>
-                  ))}
+                <div className="burgers-specs-marquee" aria-label="Diferenciales de nuestras hamburguesas">
+                  <div className="burgers-specs-pills">
+                    {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
+                      <div key={`spec-a-${idx}`} className={`burger-spec-pill spec-${spec.icon}`}>
+                        <span className="burger-spec-pill-icon" aria-hidden="true">
+                          {renderSpecIcon(spec.icon)}
+                        </span>
+                        <span>{spec.text}</span>
+                      </div>
+                    ))}
+                    {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
+                      <div
+                        key={`spec-b-${idx}`}
+                        className={`burger-spec-pill is-marquee-dup spec-${spec.icon}`}
+                        aria-hidden="true"
+                      >
+                        <span className="burger-spec-pill-icon" aria-hidden="true">
+                          {renderSpecIcon(spec.icon)}
+                        </span>
+                        <span>{spec.text}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -798,11 +812,11 @@ export default function App() {
                 </div>
 
                 <h2 className="reviews-section-title">
-                  Buena comida, porciones abundantes y buena onda. Todo en la misma esquina.
+                  Gracias a quienes nos eligen y se toman un minuto para dejar una buena reseña
                 </h2>
                 <p className="reviews-section-subtitle">
                   {renderRichText(
-                    'Sabemos lo que vale **salir a comer afuera hoy**, y lo que frustra cuando es rico pero chico, o lindo pero sin sabor. Por eso intentamos **estar en cada detalle** para que tu salida **valga la pena** y te lleves una gran experiencia. **Gracias** a todos los que eligen nuestra esquina y se toman un minuto para contarlo en Google.'
+                    'Salir a comer afuera hoy es una **inversión**, y nadie quiere clavarse. Por eso **cuidamos cada detalle** — en la comida, el ambiente y cómo te recibimos — para que **quieras volver**.'
                   )}
                 </p>
               </div>

@@ -6813,6 +6813,10 @@ a {
 
 /* Centrado en mobile de la intro y pills de la segunda sección (Burgers) */
 @media (max-width: 900px) {
+  .burgers-delivery-top-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .burgers-delivery-intro-col {
     align-items: center;
     text-align: center;
@@ -7154,4 +7158,86 @@ a {
   border-color: #4ade80;
   box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.36), 0 10px 24px rgba(22, 163, 74, 0.24);
   background: rgba(74, 222, 128, 0.08);
+}
+
+/* Cinta compacta (marquee 1 fila en mobile + pills mas compactas en desktop) */
+.burgers-specs-marquee {
+  width: 100%;
+}
+
+.burgers-specs-pills {
+  gap: 6px;
+}
+
+.burger-spec-pill {
+  padding: 5px 11px;
+  font-size: 0.75rem;
+  gap: 6px;
+}
+
+.burger-spec-pill-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.burger-spec-pill.is-marquee-dup {
+  display: none;
+}
+
+@keyframes specsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 4px));
+  }
+}
+
+@media (max-width: 900px) {
+  .burgers-delivery-top-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .burgers-delivery-intro-col {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .burgers-specs-marquee {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    padding: 2px 0;
+  }
+
+  .burgers-specs-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    gap: 8px;
+    animation: specsMarquee 24s linear infinite;
+    will-change: transform;
+  }
+
+  .burgers-specs-marquee:hover .burgers-specs-pills,
+  .burgers-specs-marquee:active .burgers-specs-pills {
+    animation-play-state: paused;
+  }
+
+  .burger-spec-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 5px 11px;
+    font-size: 0.74rem;
+  }
+
+  .burger-spec-pill.is-marquee-dup {
+    display: inline-flex;
+  }
 }
