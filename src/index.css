@@ -7143,3 +7143,15 @@ a {
     padding: 3px 8px;
   }
 }
+
+/* Borde verde suave para destacar la burger seleccionada (en la carta y en el drawer) */
+.burger-delivery-card.is-selected {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2.5px rgba(34, 197, 94, 0.32), 0 12px 26px rgba(22, 163, 74, 0.16);
+}
+
+.drawer-burger-card.is-focused {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.36), 0 10px 24px rgba(22, 163, 74, 0.24);
+  background: rgba(74, 222, 128, 0.08);
+}

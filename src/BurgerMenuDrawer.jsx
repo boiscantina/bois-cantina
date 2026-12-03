@@ -62,6 +62,7 @@ export default function BurgerMenuDrawer({
   const [generalNote, setGeneralNote] = useState('');
   // Feedback visual momentáneo al agregar
   const [addedAnimationId, setAddedAnimationId] = useState(null);
+  const [activeBurgerId, setActiveBurgerId] = useState(null);
 
   // Inicializar tamaños por defecto
   useEffect(() => {
@@ -72,9 +73,10 @@ export default function BurgerMenuDrawer({
     setSelectedSizes(initialSizes);
   }, []);
 
-  // Sincronizar el paso inicial al abrir el drawer
+  // Sincronizar el paso inicial y la burger enfocada al abrir el drawer
   useEffect(() => {
     if (isOpen) {
+      setActiveBurgerId(selectedBurgerIdToFocus || null);
       if (initialStep === 'checkout' && cart.length > 0 && !selectedBurgerIdToFocus) {
         setStep('checkout');
       } else {
@@ -120,6 +122,7 @@ export default function BurgerMenuDrawer({
   }, [isOpen, step, selectedBurgerIdToFocus]);
 
   const handleSizeChange = (burgerId, size) => {
+    setActiveBurgerId(burgerId);
     setSelectedSizes((prev) => ({
       ...prev,
       [burgerId]: size,
@@ -127,6 +130,7 @@ export default function BurgerMenuDrawer({
   };
 
   const addToCart = (burger) => {
+    setActiveBurgerId(burger.id);
     const size = selectedSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
     const price = burger.prices[size];
     const itemKey = `${burger.id}_${size}`;
@@ -318,7 +322,8 @@ export default function BurgerMenuDrawer({
                     <article
                       key={burger.id}
                       id={`drawer-burger-${burger.id}`}
-                      className="drawer-burger-card"
+                      className={`drawer-burger-card ${activeBurgerId === burger.id ? 'is-focused' : ''}`}
+                      onClick={() => setActiveBurgerId(burger.id)}
                     >
                       <div className="drawer-burger-img-box">
                         <img

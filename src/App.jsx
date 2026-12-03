@@ -115,6 +115,7 @@ export default function App() {
     SITE_CONFIG.reviews.reduce((acc, r) => ({ ...acc, [r.id]: r.helpfulCount || 4 }), {})
   );
   const [userLikedReviews, setUserLikedReviews] = useState({});
+  const [activeInlineBurgerId, setActiveInlineBurgerId] = useState(null);
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
   const burgersSectionRef = useRef(null);
@@ -132,10 +133,12 @@ export default function App() {
   }, []);
 
   const handleInlineSizeChange = (burgerId, size) => {
+    setActiveInlineBurgerId(burgerId);
     setSelectedBurgerSizes((prev) => ({ ...prev, [burgerId]: size }));
   };
 
   const addBurgerInline = (burger) => {
+    setActiveInlineBurgerId(burger.id);
     const size = selectedBurgerSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
     const price = burger.prices[size];
     const itemKey = `${burger.id}_${size}`;
@@ -562,7 +565,8 @@ export default function App() {
                 return (
                   <article
                     key={burger.id}
-                    className={`burger-delivery-card burger-carousel-card ${cartItem ? 'is-in-cart' : ''}`}
+                    className={`burger-delivery-card burger-carousel-card ${cartItem ? 'is-in-cart' : ''} ${activeInlineBurgerId === burger.id ? 'is-selected' : ''}`}
+                    onClick={() => setActiveInlineBurgerId(burger.id)}
                   >
                     <button
                       type="button"
