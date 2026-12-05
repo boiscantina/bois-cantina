@@ -7703,3 +7703,36 @@ a {
 .cart-promo-extra-group .cart-item-extras-row {
   margin: 0;
 }
+
+/* Botones de tamaño con ícono ilustrado de burger (Simple / Doble / Triple) */
+.btn-delivery-size.btn-delivery-size-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  min-height: 34px;
+  flex: 1;
+}
+
+.burger-size-svg {
+  display: block;
+  width: 24px;
+  height: 22px;
+  transition: transform 0.15s ease;
+}
+
+.btn-delivery-size-icon.is-active .burger-size-svg {
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .burgers-delivery-slider .btn-delivery-size.btn-delivery-size-icon {
+    padding: 4px 2px;
+    min-height: 32px;
+  }
+
+  .burger-size-svg {
+    width: 22px;
+    height: 20px;
+  }
+}

@@ -59,6 +59,54 @@ function FriesIcon({ size = 18, className = "" }) {
   );
 }
 
+function BurgerSizeIcon({ size }) {
+  const count = size === 'triple' ? 3 : size === 'doble' ? 2 : 1;
+
+  if (count === 1) {
+    return (
+      <svg viewBox="0 0 32 30" width="24" height="22" className="burger-size-svg" aria-hidden="true">
+        <path d="M6 13 C6 7.8 10.4 5.2 16 5.2 C21.6 5.2 26 7.8 26 13 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
+        <circle cx="12" cy="8.8" r="0.9" fill="#FFF7DF" />
+        <circle cx="16.2" cy="7.7" r="0.9" fill="#FFF7DF" />
+        <circle cx="20.2" cy="9.1" r="0.9" fill="#FFF7DF" />
+        <path d="M6 14.3 L11 16.5 L16 14.3 L21 16.5 L26 14.3" fill="none" stroke="#FACC15" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="4.8" y="15.8" width="22.4" height="4.4" rx="2.2" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.3" />
+        <path d="M6.2 21.8 H25.8 V23.8 C25.8 25.4 24.4 26.6 22.8 26.6 H9.2 C7.6 26.6 6.2 25.4 6.2 23.8 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  if (count === 2) {
+    return (
+      <svg viewBox="0 0 32 30" width="24" height="22" className="burger-size-svg" aria-hidden="true">
+        <path d="M6 10.6 C6 5.8 10.4 3.4 16 3.4 C21.6 3.4 26 5.8 26 10.6 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
+        <circle cx="12" cy="6.8" r="0.9" fill="#FFF7DF" />
+        <circle cx="16.2" cy="5.8" r="0.9" fill="#FFF7DF" />
+        <circle cx="20.2" cy="7.1" r="0.9" fill="#FFF7DF" />
+        <rect x="4.8" y="11.8" width="22.4" height="3.7" rx="1.85" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.25" />
+        <path d="M6 16.4 L11 18.2 L16 16.4 L21 18.2 L26 16.4" fill="none" stroke="#FACC15" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="4.8" y="17.6" width="22.4" height="3.7" rx="1.85" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.25" />
+        <path d="M6.2 22.8 H25.8 V24.6 C25.8 26.1 24.4 27.3 22.8 27.3 H9.2 C7.6 27.3 6.2 26.1 6.2 24.6 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg viewBox="0 0 32 30" width="24" height="22" className="burger-size-svg" aria-hidden="true">
+      <path d="M6 8.4 C6 4.2 10.4 2.1 16 2.1 C21.6 2.1 26 4.2 26 8.4 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.45" strokeLinejoin="round" />
+      <circle cx="12" cy="5.2" r="0.85" fill="#FFF7DF" />
+      <circle cx="16.2" cy="4.4" r="0.85" fill="#FFF7DF" />
+      <circle cx="20.2" cy="5.4" r="0.85" fill="#FFF7DF" />
+      <rect x="4.8" y="9.5" width="22.4" height="3.1" rx="1.55" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.15" />
+      <path d="M6 13.3 L11 14.7 L16 13.3 L21 14.7 L26 13.3" fill="none" stroke="#FACC15" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="4.8" y="14.3" width="22.4" height="3.1" rx="1.55" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.15" />
+      <path d="M6 18.1 L11 19.5 L16 18.1 L21 19.5 L26 18.1" fill="none" stroke="#FACC15" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="4.8" y="19.1" width="22.4" height="3.1" rx="1.55" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.15" />
+      <path d="M6.2 23.6 H25.8 V25.3 C25.8 26.7 24.4 27.9 22.8 27.9 H9.2 C7.6 27.9 6.2 26.7 6.2 25.3 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.45" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function renderRichText(text) {
   if (!text || typeof text !== 'string') return text;
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
@@ -798,18 +846,24 @@ export default function App() {
 
                       {sizes.length > 1 ? (
                         <div className="burger-delivery-sizes" role="radiogroup" aria-label={`Tamaño de ${burger.name}`}>
-                          {sizes.map((sz) => (
-                            <button
-                              key={sz}
-                              type="button"
-                              role="radio"
-                              aria-checked={activeSize === sz}
-                              className={`btn-delivery-size ${activeSize === sz ? 'is-active' : ''}`}
-                              onClick={() => handleInlineSizeChange(burger.id, sz)}
-                            >
-                              {sz.charAt(0).toUpperCase() + sz.slice(1)}
-                            </button>
-                          ))}
+                          {sizes.map((sz) => {
+                            const label = sz.charAt(0).toUpperCase() + sz.slice(1);
+                            const pattiesCount = sz === 'triple' ? 3 : sz === 'doble' ? 2 : 1;
+                            return (
+                              <button
+                                key={sz}
+                                type="button"
+                                role="radio"
+                                aria-checked={activeSize === sz}
+                                aria-label={`${label} (${pattiesCount} ${pattiesCount === 1 ? 'medallón' : 'medallones'})`}
+                                title={label}
+                                className={`btn-delivery-size btn-delivery-size-icon ${activeSize === sz ? 'is-active' : ''}`}
+                                onClick={() => handleInlineSizeChange(burger.id, sz)}
+                              >
+                                <BurgerSizeIcon size={sz} />
+                              </button>
+                            );
+                          })}
                         </div>
                       ) : (
                         <span className="burger-delivery-single-size">Tamaño único · Con papas</span>
