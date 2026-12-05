@@ -7724,52 +7724,72 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
+  width: auto;
   height: 28px;
   min-height: 28px;
-  padding: 0;
+  padding: 0 7px;
   flex: none;
   border-radius: 8px;
 }
 
+.burger-size-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
 .burger-size-svg {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   transition: transform 0.14s ease;
 }
 
+.burger-size-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .btn-delivery-size-icon.is-active .burger-size-svg {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 @media (max-width: 768px) {
   .burger-delivery-meta-row {
-    gap: 4px;
+    gap: 3px;
   }
 
   .burger-delivery-meta-row .btn-burger-ingredients {
-    font-size: 0.63rem;
-    padding: 4px 6px;
+    font-size: 0.6rem;
+    padding: 4px 5px;
     gap: 1px;
     white-space: nowrap;
   }
 
   .burger-sizes-inline {
-    gap: 3px;
+    gap: 2px;
   }
 
   .burgers-delivery-slider .btn-delivery-size.btn-delivery-size-icon {
-    width: 24px;
+    width: auto;
     height: 24px;
     min-height: 24px;
-    padding: 0;
+    padding: 0 4px;
     flex: none;
-    border-radius: 7px;
+    border-radius: 6px;
+  }
+
+  .burger-size-icon-wrap {
+    gap: 2px;
   }
 
   .burger-size-svg {
-    width: 15px;
-    height: 15px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .burger-size-num {
+    font-size: 0.63rem;
   }
 }
