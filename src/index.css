@@ -291,11 +291,11 @@ a {
 .hero-section {
   position: relative;
   min-height: calc(100vh - 68px);
-  min-height: calc(100dvh - 68px);
+  min-height: calc(100svh - 68px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(24px, 4vh, 48px) 0 clamp(16px, 3vh, 28px);
+  padding: 36px 0 24px;
   background-image: var(--hero-bg);
   background-size: cover;
   background-position: center 38%;
@@ -3828,12 +3828,11 @@ a {
     padding: 8px 11px;
   }
 
-  /* Hero en celular ocupa la pantalla completa */
+  /* Hero en celular: altura fija svh para evitar zoom/salto al ocultar la barra del navegador */
   .hero-section {
-    padding: clamp(14px, 2.5vh, 24px) 0 clamp(12px, 2vh, 18px);
+    padding: 20px 0 16px;
     min-height: calc(100vh - 62px);
     min-height: calc(100svh - 62px);
-    min-height: calc(100dvh - 62px);
   }
 
   .hero-logo-full {
@@ -7902,4 +7901,77 @@ a {
 .drawer-cart-item-actions-body .cart-item-note-input {
   width: 100%;
   margin: 0;
+}
+
+/* ==========================================================================
+   ANIMACIÓN EDITORIAL ESCALONADA DEL TÍTULO Y BLOQUE CENTRAL DEL HERO
+   ========================================================================== */
+@keyframes heroLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroWordGlow {
+  0%, 100% {
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.65),
+      0 0 14px rgba(217, 223, 165, 0.22);
+  }
+  50% {
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.65),
+      0 0 26px rgba(217, 223, 165, 0.55);
+  }
+}
+
+.hero-direct .hero-title-line {
+  opacity: 0;
+  animation: heroLineReveal 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-direct .hero-title-line:nth-child(1) {
+  animation-delay: 0.06s;
+}
+
+.hero-direct .hero-title-line:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.hero-direct .hero-title-line:nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+.hero-direct .hero-title em {
+  display: inline-block;
+  animation: heroWordGlow 3.6s ease-in-out 1s infinite;
+}
+
+.hero-direct .hero-rating-pill {
+  opacity: 0;
+  animation: heroLineReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.48s forwards;
+}
+
+.hero-direct .hero-actions {
+  opacity: 0;
+  animation: heroLineReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-direct .hero-title-line,
+  .hero-direct .hero-title em,
+  .hero-direct .hero-rating-pill,
+  .hero-direct .hero-actions {
+    opacity: 1;
+    animation: none;
+    transform: none;
+    filter: none;
+  }
 }
