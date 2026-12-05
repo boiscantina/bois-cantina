@@ -7855,8 +7855,8 @@ a {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
+  align-items: stretch;
+  gap: 6px;
 }
 
 .drawer-cart-item-title-block .cart-item-name {
@@ -7869,6 +7869,14 @@ a {
   line-height: 1.25;
 }
 
+.drawer-cart-item-price-qty-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
 .cart-item-variant-inline {
   font-weight: 500;
   font-size: 0.78rem;
@@ -7876,7 +7884,7 @@ a {
 }
 
 .drawer-cart-item-title-block .cart-item-price {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.15;
 }
 

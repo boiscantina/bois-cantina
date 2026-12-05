@@ -637,28 +637,30 @@ export default function BurgerMenuDrawer({
                             <span className="cart-item-name">
                               {item.name} <span className="cart-item-variant-inline">- {sizeDisplay} con papas</span>
                             </span>
-                            <span className="cart-item-price">
-                              ${(item.price * item.quantity).toLocaleString('es-AR')}
-                            </span>
-                          </div>
-                          <div className="drawer-cart-item-controls">
-                            <button
-                              type="button"
-                              onClick={() => updateQuantity(item.key, -1)}
-                              className="btn-qty"
-                              aria-label="Restar una unidad"
-                            >
-                              {item.quantity === 1 ? <Trash2 size={14} /> : <Minus size={14} />}
-                            </button>
-                            <span className="qty-number">{item.quantity}</span>
-                            <button
-                              type="button"
-                              onClick={() => updateQuantity(item.key, 1)}
-                              className="btn-qty"
-                              aria-label="Sumar una unidad"
-                            >
-                              <Plus size={14} />
-                            </button>
+                            <div className="drawer-cart-item-price-qty-row">
+                              <span className="cart-item-price">
+                                ${(item.price * item.quantity).toLocaleString('es-AR')}
+                              </span>
+                              <div className="drawer-cart-item-controls">
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(item.key, -1)}
+                                  className="btn-qty"
+                                  aria-label="Restar una unidad"
+                                >
+                                  {item.quantity === 1 ? <Trash2 size={14} /> : <Minus size={14} />}
+                                </button>
+                                <span className="qty-number">{item.quantity}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(item.key, 1)}
+                                  className="btn-qty"
+                                  aria-label="Sumar una unidad"
+                                >
+                                  <Plus size={14} />
+                                </button>
+                              </div>
+                            </div>
                           </div>
                         </div>
 
