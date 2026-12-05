@@ -7975,3 +7975,75 @@ a {
     filter: none;
   }
 }
+
+/* ==========================================================================
+   HEADER TRANSPARENTE MINIMALISTA SOBRE EL HERO -> SÓLIDO AL DESLIZAR
+   ========================================================================== */
+.page-wrapper {
+  padding-top: 0;
+}
+
+.hero-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 76px;
+}
+
+@media (max-width: 768px) {
+  .page-wrapper {
+    padding-top: 0;
+  }
+
+  .hero-section {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 68px;
+  }
+}
+
+.top-bar {
+  transition:
+    background 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    backdrop-filter 0.28s ease;
+}
+
+.top-bar .brand-logo {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.top-bar.is-over-hero {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.top-bar.is-over-hero .brand-logo {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.top-bar.is-over-hero .btn-header-wa,
+.top-bar.is-over-hero .btn-header-menu-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+  font-weight: 600;
+}
+
+.top-bar.is-over-hero .btn-header-wa:hover,
+.top-bar.is-over-hero .btn-header-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.top-bar.is-scrolled {
+  box-shadow: 0 6px 20px rgba(18, 52, 71, 0.1);
+}

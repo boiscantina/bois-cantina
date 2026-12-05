@@ -151,6 +151,7 @@ export default function App() {
   );
   const [userLikedReviews, setUserLikedReviews] = useState({});
   const [activeInlineBurgerId, setActiveInlineBurgerId] = useState(null);
+  const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
   const burgersSectionRef = useRef(null);
@@ -304,6 +305,15 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsHeaderScrolled(window.scrollY > 56);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const venueGallery = SITE_CONFIG.reservationTip.gallery || [];
 
   useEffect(() => {
@@ -391,8 +401,8 @@ export default function App() {
 
   return (
     <div className="page-wrapper">
-      {/* Top Minimal Header con Logo Oficial BS, Estado en Vivo y Conversión */}
-      <header className="top-bar">
+      {/* Top Minimal Header: transparente minimalista sobre el Hero, sólido al deslizar */}
+      <header className={`top-bar ${isHeaderScrolled ? 'is-scrolled' : 'is-over-hero'}`}>
         <div className="container top-bar-inner">
           <a href="#" className="brand-logo" aria-label={SITE_CONFIG.brandName}>
             <img
