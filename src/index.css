@@ -7287,6 +7287,63 @@ a {
   margin-bottom: 12px;
 }
 
+.cart-extras-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 5px 0 6px;
+}
+
+.btn-drawer-extras-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bois-sage);
+  background: rgba(252, 251, 228, 0.06);
+  border: 1px dashed rgba(217, 223, 165, 0.36);
+  border-radius: 9px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-drawer-extras-toggle.is-compact {
+  font-size: 0.7rem;
+  padding: 5px 9px;
+}
+
+.btn-drawer-extras-toggle:hover {
+  background: rgba(252, 251, 228, 0.12);
+  border-color: rgba(217, 223, 165, 0.65);
+}
+
+.btn-drawer-extras-toggle.has-selected {
+  border-style: solid;
+  border-color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  color: #dcfce7;
+}
+
+.extras-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.extras-toggle-chevron {
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.btn-drawer-extras-toggle.is-open .extras-toggle-chevron {
+  transform: rotate(180deg);
+}
+
 .drawer-extras-tip {
   align-self: flex-start;
   font-family: inherit;
