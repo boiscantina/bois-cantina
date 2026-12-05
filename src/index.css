@@ -7674,3 +7674,32 @@ a {
     font-size: 0.78rem;
   }
 }
+
+/* Extras separados por burger dentro de una promo (Nivel PedidosYa) */
+.cart-promo-extras-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 5px 0 7px;
+  padding: 7px 8px;
+  background: rgba(252, 251, 228, 0.05);
+  border: 1px solid rgba(252, 251, 228, 0.12);
+  border-radius: 9px;
+}
+
+.cart-promo-extra-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cart-promo-extra-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--bois-sage);
+  letter-spacing: 0.02em;
+}
+
+.cart-promo-extra-group .cart-item-extras-row {
+  margin: 0;
+}

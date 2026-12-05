@@ -114,6 +114,8 @@ export default function BurgerMenuDrawer({
           size: '2 dobles',
           basePrice: promo.price,
           extras: [],
+          promoBurgers: promo.burgers || ['Burger #1', 'Burger #2'],
+          promoExtras: [[], []],
           price: promo.price,
           quantity: 1,
           image: promo.images[0],
@@ -227,6 +229,29 @@ export default function BurgerMenuDrawer({
     );
   };
 
+  const togglePromoBurgerExtra = (itemKey, burgerIdx, extra) => {
+    setCart((prev) =>
+      prev.map((item) => {
+        if (item.key !== itemKey) return item;
+        const currentPromoExtras = item.promoExtras ? item.promoExtras.map((arr) => [...arr]) : [[], []];
+        const currentTotalExtras = currentPromoExtras.flat().reduce((s, e) => s + e.price, 0);
+        const basePrice = item.basePrice ?? item.price - currentTotalExtras;
+        const targetList = currentPromoExtras[burgerIdx] || [];
+        const exists = targetList.some((e) => e.id === extra.id);
+        currentPromoExtras[burgerIdx] = exists
+          ? targetList.filter((e) => e.id !== extra.id)
+          : [...targetList, extra];
+        const nextTotalExtras = currentPromoExtras.flat().reduce((s, e) => s + e.price, 0);
+        return {
+          ...item,
+          basePrice,
+          promoExtras: currentPromoExtras,
+          price: basePrice + nextTotalExtras,
+        };
+      })
+    );
+  };
+
   const addToCart = (burger) => {
     setActiveBurgerId(burger.id);
     const size = selectedSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
@@ -320,7 +345,14 @@ export default function BurgerMenuDrawer({
       const sizeLabel = item.size.charAt(0).toUpperCase() + item.size.slice(1);
       const itemIcon = item.isPromo ? '🔥' : '🍔';
       msg += `${itemIcon} ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
-      if (item.extras && item.extras.length > 0) {
+      if (item.isPromo && item.promoExtras) {
+        item.promoExtras.forEach((bExtras, bIdx) => {
+          if (bExtras && bExtras.length > 0) {
+            const bLabel = (item.promoBurgers && item.promoBurgers[bIdx]) || `Burger #${bIdx + 1}`;
+            msg += `   ↳ Extras ${bLabel}: ${bExtras.map((e) => `+ ${e.name} ($${e.price.toLocaleString('es-AR')})`).join(', ')}\n`;
+          }
+        });
+      } else if (item.extras && item.extras.length > 0) {
         msg += `   ↳ Extras: ${item.extras.map((e) => `+ ${e.name} ($${e.price.toLocaleString('es-AR')})`).join(', ')}\n`;
       }
       if (item.note && item.note.trim()) {
@@ -650,24 +682,57 @@ export default function BurgerMenuDrawer({
                           Tamaño: {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · Con papas
                         </span>
                         {allExtras.length > 0 && (
-                          <div className="cart-item-extras-row" aria-label="Sumar extras a esta burger">
-                            {allExtras.map((extra) => {
-                              const isOn = (item.extras || []).some((e) => e.id === extra.id);
-                              return (
-                                <button
-                                  key={extra.id}
-                                  type="button"
-                                  className={`drawer-extra-chip is-compact ${isOn ? 'is-active' : ''}`}
-                                  onClick={() => toggleCartItemExtra(item.key, extra)}
-                                >
-                                  <span>{isOn ? '✓' : '+'} {extra.name}</span>
-                                  <span className="extra-chip-price">
-                                    ${extra.price.toLocaleString('es-AR')}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
+                          item.isPromo ? (
+                            <div className="cart-promo-extras-wrap" aria-label="Sumar extras a cada burger de la promo">
+                              {(item.promoBurgers || ['Burger #1', 'Burger #2']).map((burgerLabel, bIdx) => {
+                                const bExtras = (item.promoExtras && item.promoExtras[bIdx]) || [];
+                                return (
+                                  <div key={bIdx} className="cart-promo-extra-group">
+                                    <span className="cart-promo-extra-label">
+                                      Extras {burgerLabel}:
+                                    </span>
+                                    <div className="cart-item-extras-row">
+                                      {allExtras.map((extra) => {
+                                        const isOn = bExtras.some((e) => e.id === extra.id);
+                                        return (
+                                          <button
+                                            key={extra.id}
+                                            type="button"
+                                            className={`drawer-extra-chip is-compact ${isOn ? 'is-active' : ''}`}
+                                            onClick={() => togglePromoBurgerExtra(item.key, bIdx, extra)}
+                                          >
+                                            <span>{isOn ? '✓' : '+'} {extra.name}</span>
+                                            <span className="extra-chip-price">
+                                              ${extra.price.toLocaleString('es-AR')}
+                                            </span>
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className="cart-item-extras-row" aria-label="Sumar extras a esta burger">
+                              {allExtras.map((extra) => {
+                                const isOn = (item.extras || []).some((e) => e.id === extra.id);
+                                return (
+                                  <button
+                                    key={extra.id}
+                                    type="button"
+                                    className={`drawer-extra-chip is-compact ${isOn ? 'is-active' : ''}`}
+                                    onClick={() => toggleCartItemExtra(item.key, extra)}
+                                  >
+                                    <span>{isOn ? '✓' : '+'} {extra.name}</span>
+                                    <span className="extra-chip-price">
+                                      ${extra.price.toLocaleString('es-AR')}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )
                         )}
                         <input
                           type="text"

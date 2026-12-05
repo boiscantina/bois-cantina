@@ -239,6 +239,8 @@ export default function App() {
           size: '2 dobles',
           basePrice: promo.price,
           extras: [],
+          promoBurgers: promo.burgers || ['Burger #1', 'Burger #2'],
+          promoExtras: [[], []],
           price: promo.price,
           quantity: 1,
           image: promo.images[0],
@@ -566,10 +568,21 @@ export default function App() {
                               {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · $
                               {(item.price * item.quantity).toLocaleString('es-AR')}
                             </span>
-                            {item.extras && item.extras.length > 0 && (
-                              <span className="inline-order-item-extras">
-                                + {item.extras.map((e) => e.name).join(', ')}
-                              </span>
+                            {item.isPromo && item.promoExtras ? (
+                              item.promoExtras.map((bExtras, bIdx) =>
+                                bExtras.length > 0 ? (
+                                  <span key={bIdx} className="inline-order-item-extras">
+                                    {(item.promoBurgers && item.promoBurgers[bIdx]) || `Burger #${bIdx + 1}`}: +{' '}
+                                    {bExtras.map((e) => e.name).join(', ')}
+                                  </span>
+                                ) : null
+                              )
+                            ) : (
+                              item.extras && item.extras.length > 0 && (
+                                <span className="inline-order-item-extras">
+                                  + {item.extras.map((e) => e.name).join(', ')}
+                                </span>
+                              )
                             )}
                           </div>
                           <div className="inline-order-mini-stepper">
