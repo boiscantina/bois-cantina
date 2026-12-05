@@ -7854,16 +7854,30 @@ a {
   flex: 1;
   min-width: 0;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.drawer-cart-item-title-block .cart-item-name {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  line-height: 1.25;
 }
 
 .cart-item-variant-inline {
   font-weight: 500;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: rgba(252, 251, 228, 0.78);
+}
+
+.drawer-cart-item-title-block .cart-item-price {
+  font-size: 0.92rem;
+  line-height: 1.15;
 }
 
 .drawer-cart-item-actions-body {
