@@ -390,7 +390,7 @@ export default function App() {
                   }}
                 >
                   <ShoppingBag size={21} className="wa-icon" />
-                  <span>Armar mi pedido ahora</span>
+                  <span>Ver la carta y pedir</span>
                   <ArrowRight size={18} className="arrow-icon" />
                 </button>
               </div>
