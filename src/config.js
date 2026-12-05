@@ -393,7 +393,7 @@ export const SITE_CONFIG = {
       id: "crossover",
       name: "Crossover",
       ingredientsSuffix: "abundante cebolla crispy dorada, bacon crocante, queso cheddar y salsa Chick-fil-A.",
-      badge: "★ Extra crocante",
+      badge: "★ Cebolla crispy",
       image: "/images/burgers/crossover.jpg",
       prices: { simple: 16500, doble: 19500, triple: 23500 },
       defaultSize: "doble",
