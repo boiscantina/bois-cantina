@@ -460,14 +460,14 @@ a {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.05rem, 4.5vw, 3.1rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.45rem, 5vw, 3.55rem);
+  line-height: 1.09;
+  letter-spacing: -0.025em;
   color: var(--bois-cream);
   text-shadow:
     0 2px 6px rgba(0, 0, 0, 0.65),
     0 8px 28px rgba(0, 0, 0, 0.6);
-  margin-bottom: 14px;
+  margin-bottom: 30px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -523,11 +523,11 @@ a {
 
 .hero-actions {
   width: 100%;
-  max-width: 520px;
+  max-width: 420px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 /* CTA Principal: Foco visual absoluto con verde corporativo vivo */
@@ -3847,19 +3847,23 @@ a {
   }
 
   .hero-bottom-bar {
-    gap: 8px;
-    margin-top: 22px;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin-top: 20px;
   }
 
   .hero-open-pill,
   .location-badge {
-    flex: 1 1 50%;
-    font-size: 0.7rem;
+    flex: none;
+    width: auto;
+    max-width: 100%;
+    font-size: 0.72rem;
     line-height: 1.25;
-    padding: 7px 9px;
-    border-radius: 14px;
+    padding: 7px 13px;
+    border-radius: var(--radius-pill);
     justify-content: center;
-    text-align: left;
+    text-align: center;
   }
 
   .header-rating-pill {
@@ -3869,8 +3873,9 @@ a {
   }
 
   .hero-title {
-    font-size: 1.68rem;
-    margin-bottom: 10px;
+    font-size: clamp(2.08rem, 8.2vw, 2.5rem);
+    line-height: 1.1;
+    margin-bottom: 26px;
   }
 
   .hero-subtitle {
