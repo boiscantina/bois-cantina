@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   // Datos de reputación reales de Google Maps (Social Proof)
   googleRating: {
     score: "4.9",
-    reviewsCount: "289",
+    reviewsCount: "294",
     label: "Calificación en Google Maps",
     writeReviewUrl: "https://g.page/r/CU6jp6tPXN98EBM/review",
     highlights: [
@@ -154,7 +154,7 @@ export const SITE_CONFIG = {
 
   // Sección: Menú del Día / Menú Ejecutivo (SEO Local + GEO + Conversión Mediodía)
   dailyMenuSection: {
-    eyebrow: "LUNES A VIERNES · DESDE LAS 11 HS",
+    eyebrow: "LUNES A SÁBADOS · DESDE LAS 11 HS",
     title: "Menú del Día & Menú Ejecutivo",
     description:
       "Resolvemos tu almuerzo en Mar del Plata con un **plato casero distinto cada día**: **rico, abundante y listo rápido**. Ideal para cortar la jornada laboral o comer bien sin cocinar.",
@@ -499,7 +499,7 @@ export const SITE_CONFIG = {
       title: "Menú Ejecutivo (Mediodía)",
       subtitle:
         "Un nuevo plato casero cada día, rico y abundante con bebida incluida (salón, take away o delivery).",
-      schedule: "Lunes a viernes al mediodía",
+      schedule: "Lunes a sábados al mediodía",
       badge: "Con bebida incluida",
       fileUrl: "/menus/menu-mediodia.pdf",
       fileName: "BOIS-Menu-Ejecutivo.pdf",
@@ -583,7 +583,7 @@ export const SITE_CONFIG = {
       },
       {
         icon: "utensils",
-        text: "Al mediodía sale **menú ejecutivo de lunes a viernes** (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de **milanesas, quesadillas, wraps, sándwiches, braseados de pollo y carne, y smash burgers**.",
+        text: "Al mediodía sale **menú ejecutivo de lunes a sábados** (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de **milanesas, quesadillas, wraps, sándwiches, braseados de pollo y carne, y smash burgers**.",
       },
       {
         icon: "wine",
@@ -630,7 +630,7 @@ export const SITE_CONFIG = {
     },
     {
       q: "¿Qué incluye el menú del día / menú ejecutivo y cuánto sale?",
-      a: "De lunes a viernes desde las 11 hs sacamos un plato casero distinto, rico y abundante. En salón sale $18.500 (incluye plato del día, bebida y café) y en modalidad Take Away sale $13.500 (incluye plato del día y bebida). También podés pedirlo por delivery desde las 12 hs escribiéndonos por WhatsApp.",
+      a: "De lunes a sábados desde las 11 hs sacamos un plato casero distinto, rico y abundante. En salón sale $18.500 (incluye plato del día, bebida y café) y en modalidad Take Away sale $13.500 (incluye plato del día y bebida). También podés pedirlo por delivery desde las 12 hs escribiéndonos por WhatsApp.",
     },
     {
       q: "¿Qué opciones tienen para desayunar o entrenar (Fit)?",
@@ -882,7 +882,7 @@ export const SITE_CONFIG = {
         id: 5,
         image:
           "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
-        caption: "De lunes a viernes un nuevo menú ejecutivo rico y súper abundante con bebida incluida 🍽️",
+        caption: "De lunes a sábados un nuevo menú ejecutivo rico y súper abundante con bebida incluida 🍽️",
         likes: "365",
         tag: "@boiscantina · Ejecutivo",
         url: "https://www.instagram.com/boiscantina/",
