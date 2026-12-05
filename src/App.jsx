@@ -62,34 +62,35 @@ function FriesIcon({ size = 18, className = "" }) {
 function BurgerSizeIcon({ size }) {
   const count = size === 'triple' ? 3 : size === 'doble' ? 2 : 1;
 
+  if (count === 1) {
+    return (
+      <svg viewBox="0 0 28 28" width="22" height="22" className="burger-size-svg" aria-hidden="true">
+        <path d="M5.5 17.5 C5.5 14.2 9.2 12.4 14 12.4 C18.8 12.4 22.5 14.2 22.5 17.5 Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+        <rect x="3.5" y="19.5" width="21" height="3.2" rx="1.6" fill="currentColor" />
+        <path d="M5.5 24.5 H22.5 V25.3 C22.5 26.2 21.7 26.9 20.8 26.9 H7.2 C6.3 26.9 5.5 26.2 5.5 25.3 Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  if (count === 2) {
+    return (
+      <svg viewBox="0 0 28 28" width="22" height="22" className="burger-size-svg" aria-hidden="true">
+        <path d="M5.5 12.4 C5.5 9.1 9.2 7.3 14 7.3 C18.8 7.3 22.5 9.1 22.5 12.4 Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+        <rect x="3.5" y="14.4" width="21" height="3.2" rx="1.6" fill="currentColor" />
+        <rect x="3.5" y="19.5" width="21" height="3.2" rx="1.6" fill="currentColor" />
+        <path d="M5.5 24.5 H22.5 V25.3 C22.5 26.2 21.7 26.9 20.8 26.9 H7.2 C6.3 26.9 5.5 26.2 5.5 25.3 Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
   return (
-    <span className="burger-size-icon-wrap" aria-hidden="true">
-      {count === 1 && (
-        <svg viewBox="0 0 22 22" width="16" height="16" className="burger-size-svg">
-          <path d="M3.5 13 C3.5 9.8 6.8 8 11 8 C15.2 8 18.5 9.8 18.5 13 Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <rect x="2.5" y="14.6" width="17" height="2.6" rx="1.3" fill="currentColor" />
-          <path d="M3.5 18.7 H18.5 V19.4 C18.5 20.2 17.8 20.8 17 20.8 H5 C4.2 20.8 3.5 20.2 3.5 19.4 Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-      )}
-      {count === 2 && (
-        <svg viewBox="0 0 22 22" width="16" height="16" className="burger-size-svg">
-          <path d="M3.5 9.4 C3.5 6.4 6.8 4.8 11 4.8 C15.2 4.8 18.5 6.4 18.5 9.4 Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-          <rect x="2.5" y="10.9" width="17" height="2.5" rx="1.25" fill="currentColor" />
-          <rect x="2.5" y="14.7" width="17" height="2.5" rx="1.25" fill="currentColor" />
-          <path d="M3.5 18.7 H18.5 V19.4 C18.5 20.2 17.8 20.8 17 20.8 H5 C4.2 20.8 3.5 20.2 3.5 19.4 Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        </svg>
-      )}
-      {count === 3 && (
-        <svg viewBox="0 0 22 22" width="16" height="16" className="burger-size-svg">
-          <path d="M3.5 6 C3.5 3.3 6.8 1.8 11 1.8 C15.2 1.8 18.5 3.3 18.5 6 Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
-          <rect x="2.5" y="7.4" width="17" height="2.4" rx="1.2" fill="currentColor" />
-          <rect x="2.5" y="11.1" width="17" height="2.4" rx="1.2" fill="currentColor" />
-          <rect x="2.5" y="14.8" width="17" height="2.4" rx="1.2" fill="currentColor" />
-          <path d="M3.5 18.7 H18.5 V19.4 C18.5 20.2 17.8 20.8 17 20.8 H5 C4.2 20.8 3.5 20.2 3.5 19.4 Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
-        </svg>
-      )}
-      <span className="burger-size-num">{count}</span>
-    </span>
+    <svg viewBox="0 0 28 28" width="22" height="22" className="burger-size-svg" aria-hidden="true">
+      <path d="M5.5 7.3 C5.5 4 9.2 2.2 14 2.2 C18.8 2.2 22.5 4 22.5 7.3 Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+      <rect x="3.5" y="9.3" width="21" height="3.2" rx="1.6" fill="currentColor" />
+      <rect x="3.5" y="14.4" width="21" height="3.2" rx="1.6" fill="currentColor" />
+      <rect x="3.5" y="19.5" width="21" height="3.2" rx="1.6" fill="currentColor" />
+      <path d="M5.5 24.5 H22.5 V25.3 C22.5 26.2 21.7 26.9 20.8 26.9 H7.2 C6.3 26.9 5.5 26.2 5.5 25.3 Z" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
+    </svg>
   );
 }
 

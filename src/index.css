@@ -7724,31 +7724,19 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: auto;
-  height: 28px;
-  min-height: 28px;
-  padding: 0 7px;
+  width: 32px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
   flex: none;
   border-radius: 8px;
 }
 
-.burger-size-icon-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-}
-
 .burger-size-svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
   transition: transform 0.14s ease;
-}
-
-.burger-size-num {
-  font-size: 0.72rem;
-  font-weight: 800;
-  line-height: 1;
 }
 
 .btn-delivery-size-icon.is-active .burger-size-svg {
@@ -7768,28 +7756,20 @@ a {
   }
 
   .burger-sizes-inline {
-    gap: 2px;
+    gap: 3px;
   }
 
   .burgers-delivery-slider .btn-delivery-size.btn-delivery-size-icon {
-    width: auto;
-    height: 24px;
-    min-height: 24px;
-    padding: 0 4px;
+    width: 26px;
+    height: 26px;
+    min-height: 26px;
+    padding: 0;
     flex: none;
-    border-radius: 6px;
-  }
-
-  .burger-size-icon-wrap {
-    gap: 2px;
+    border-radius: 7px;
   }
 
   .burger-size-svg {
-    width: 13px;
-    height: 13px;
-  }
-
-  .burger-size-num {
-    font-size: 0.63rem;
+    width: 20px;
+    height: 20px;
   }
 }
