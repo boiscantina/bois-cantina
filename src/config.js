@@ -249,6 +249,88 @@ export const SITE_CONFIG = {
     { id: "medallon", name: "Medallón", price: 4000 },
   ],
 
+  // Promos exclusivas por día de la semana (0 = Domingo ... 6 = Sábado) — 2 Dobles con papas por $35.000
+  dailyBurgerPromos: {
+    1: [
+      {
+        id: "promo-2-cheeseburger",
+        name: "2 Cheeseburger",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 37000,
+        images: ["/images/burgers/cheeseburger.jpg", "/images/burgers/cheeseburger.jpg"],
+      },
+    ],
+    2: [
+      {
+        id: "promo-2-onion-bs",
+        name: "2 Onion BS",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 37000,
+        images: ["/images/burgers/onion-bs.jpg", "/images/burgers/onion-bs.jpg"],
+      },
+    ],
+    3: [
+      {
+        id: "promo-onion-cheeseburger",
+        name: "Onion BS + Cheeseburger",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 37000,
+        images: ["/images/burgers/onion-bs.jpg", "/images/burgers/cheeseburger.jpg"],
+      },
+    ],
+    4: [
+      {
+        id: "promo-onion-bacon-bbq",
+        name: "Onion BS + Bacon BBQ",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 37500,
+        images: ["/images/burgers/onion-bs.jpg", "/images/burgers/bacon-bbq.jpg"],
+      },
+    ],
+    5: [
+      {
+        id: "promo-2-bacon-bbq",
+        name: "2 Bacon BBQ",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 38000,
+        images: ["/images/burgers/bacon-bbq.jpg", "/images/burgers/bacon-bbq.jpg"],
+      },
+    ],
+    6: [
+      {
+        id: "promo-bacon-jam-bbq",
+        name: "Bacon Jam + Bacon BBQ",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 38000,
+        images: ["/images/burgers/bacon-jam.jpg", "/images/burgers/bacon-bbq.jpg"],
+      },
+      {
+        id: "promo-bacon-jam-onion",
+        name: "Bacon Jam + Onion BS",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 37500,
+        images: ["/images/burgers/bacon-jam.jpg", "/images/burgers/onion-bs.jpg"],
+      },
+    ],
+    0: [
+      {
+        id: "promo-bacon-bbq-cheeseburger",
+        name: "Bacon BBQ + Cheeseburger",
+        subtitle: "2 Dobles con papas fritas",
+        price: 35000,
+        regularPrice: 37500,
+        images: ["/images/burgers/bacon-bbq.jpg", "/images/burgers/cheeseburger.jpg"],
+      },
+    ],
+  },
+
   // Catálogo Completo Oficial de las Smash Burgers para el Menú Lateral de Pedidos
   allBurgers: [
     {

@@ -66,6 +66,69 @@ export default function BurgerMenuDrawer({
   const [selectedExtras, setSelectedExtras] = useState({});
   const allExtras = SITE_CONFIG.burgerExtras || [];
 
+  // Promo exclusiva del día en Argentina
+  const argDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const todayArgDayIndex = (() => {
+    try {
+      const arStr = new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' });
+      return new Date(arStr).getDay();
+    } catch {
+      return new Date().getDay();
+    }
+  })();
+  const todayDayLabel = argDayNames[todayArgDayIndex];
+  const todayPromos = (SITE_CONFIG.dailyBurgerPromos && SITE_CONFIG.dailyBurgerPromos[todayArgDayIndex]) || [];
+
+  const addPromoToCart = (promo) => {
+    const itemKey = promo.id;
+    trackEvent('add_to_cart', {
+      currency: 'ARS',
+      value: promo.price,
+      items: [
+        {
+          item_id: promo.id,
+          item_name: `Promo: ${promo.name}`,
+          item_variant: promo.subtitle,
+          price: promo.price,
+          quantity: 1,
+        },
+      ],
+    });
+
+    setCart((prev) => {
+      const existingIndex = prev.findIndex((item) => item.key === itemKey);
+      if (existingIndex >= 0) {
+        const updated = [...prev];
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + 1,
+        };
+        return updated;
+      }
+      return [
+        ...prev,
+        {
+          key: itemKey,
+          burgerId: promo.id,
+          name: `Promo: ${promo.name}`,
+          size: '2 dobles',
+          basePrice: promo.price,
+          extras: [],
+          price: promo.price,
+          quantity: 1,
+          image: promo.images[0],
+          note: '',
+          isPromo: true,
+        },
+      ];
+    });
+
+    setAddedAnimationId(promo.id);
+    setTimeout(() => {
+      setAddedAnimationId(null);
+    }, 1100);
+  };
+
   // Inicializar tamaños por defecto
   useEffect(() => {
     const initialSizes = {};
@@ -255,7 +318,8 @@ export default function BurgerMenuDrawer({
 
     cart.forEach((item) => {
       const sizeLabel = item.size.charAt(0).toUpperCase() + item.size.slice(1);
-      msg += `🍔 ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
+      const itemIcon = item.isPromo ? '🔥' : '🍔';
+      msg += `${itemIcon} ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
       if (item.extras && item.extras.length > 0) {
         msg += `   ↳ Extras: ${item.extras.map((e) => `+ ${e.name} ($${e.price.toLocaleString('es-AR')})`).join(', ')}\n`;
       }
@@ -354,6 +418,48 @@ export default function BurgerMenuDrawer({
                   Disponible <strong>medallón veggie</strong> y <strong>pan sin TACC</strong>. Aclaralo en el siguiente paso.
                 </span>
               </div>
+
+              {todayPromos.length > 0 && (
+                <div className="drawer-daily-promo-box">
+                  <div className="drawer-daily-promo-head">
+                    <span>🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}</span>
+                    <small>2 Dobles con papas</small>
+                  </div>
+                  {todayPromos.map((promo) => {
+                    const isPromoAdded = addedAnimationId === promo.id;
+                    return (
+                      <div key={promo.id} className="drawer-daily-promo-row">
+                        <div className="drawer-daily-promo-text">
+                          <strong>{promo.name}</strong>
+                          <span>
+                            {promo.regularPrice && (
+                              <s>${promo.regularPrice.toLocaleString('es-AR')}</s>
+                            )}{' '}
+                            <b>${promo.price.toLocaleString('es-AR')}</b>
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className={`btn-drawer-promo-add ${isPromoAdded ? 'is-added' : ''}`}
+                          onClick={() => addPromoToCart(promo)}
+                        >
+                          {isPromoAdded ? (
+                            <>
+                              <Check size={14} />
+                              <span>¡Sumada!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus size={14} />
+                              <span>Agregar</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
               <div className="drawer-burgers-list">
                 {SITE_CONFIG.allBurgers.map((burger) => {

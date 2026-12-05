@@ -194,6 +194,61 @@ export default function App() {
     );
   };
 
+  // Promo del día automática según el día de la semana en Argentina
+  const argDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+  const todayArgDayIndex = (() => {
+    try {
+      const arStr = new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' });
+      return new Date(arStr).getDay();
+    } catch {
+      return new Date().getDay();
+    }
+  })();
+  const todayDayLabel = argDayNames[todayArgDayIndex];
+  const todayPromos = (SITE_CONFIG.dailyBurgerPromos && SITE_CONFIG.dailyBurgerPromos[todayArgDayIndex]) || [];
+
+  const addPromoInline = (promo) => {
+    const itemKey = promo.id;
+    trackEvent('add_to_cart', {
+      currency: 'ARS',
+      value: promo.price,
+      items: [
+        {
+          item_id: promo.id,
+          item_name: `Promo: ${promo.name}`,
+          item_variant: promo.subtitle,
+          price: promo.price,
+          quantity: 1,
+        },
+      ],
+    });
+
+    setBurgerCart((prev) => {
+      const idx = prev.findIndex((i) => i.key === itemKey);
+      if (idx >= 0) {
+        const updated = [...prev];
+        updated[idx] = { ...updated[idx], quantity: updated[idx].quantity + 1 };
+        return updated;
+      }
+      return [
+        ...prev,
+        {
+          key: itemKey,
+          burgerId: promo.id,
+          name: `Promo: ${promo.name}`,
+          size: '2 dobles',
+          basePrice: promo.price,
+          extras: [],
+          price: promo.price,
+          quantity: 1,
+          image: promo.images[0],
+          note: '',
+          isPromo: true,
+        },
+      ];
+    });
+  };
+
   const scrollBurgerCarousel = (direction) => {
     if (burgerCarouselRef.current) {
       const card = burgerCarouselRef.current.querySelector('.burger-carousel-card');
@@ -562,6 +617,97 @@ export default function App() {
                 )}
               </aside>
             </div>
+
+            {/* PROMO EXCLUSIVA DEL DÍA (CAMBIA AUTOMÁTICAMENTE CADA DÍA EN ARGENTINA) */}
+            {todayPromos.length > 0 && (
+              <div className="daily-promo-banner-wrap" aria-label={`Promo exclusiva de hoy ${todayDayLabel}`}>
+                <div className="daily-promo-header-row">
+                  <span className="daily-promo-pill">
+                    🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}
+                  </span>
+                  <span className="daily-promo-caption">
+                    Cambia todos los días · 2 Dobles con papas incluidas
+                  </span>
+                </div>
+
+                <div className={`daily-promo-cards-grid ${todayPromos.length > 1 ? 'has-two' : ''}`}>
+                  {todayPromos.map((promo) => {
+                    const promoInCart = burgerCart.find((i) => i.key === promo.id);
+                    const savings = promo.regularPrice ? promo.regularPrice - promo.price : 0;
+
+                    return (
+                      <article
+                        key={promo.id}
+                        className={`daily-promo-card ${promoInCart ? 'is-in-cart' : ''}`}
+                      >
+                        <div className="daily-promo-thumbs" aria-hidden="true">
+                          <img src={promo.images[0]} alt="" loading="lazy" className="daily-promo-thumb-img" />
+                          <img src={promo.images[1]} alt="" loading="lazy" className="daily-promo-thumb-img is-second" />
+                        </div>
+
+                        <div className="daily-promo-info">
+                          <div className="daily-promo-title-row">
+                            <h3 className="daily-promo-title">{promo.name}</h3>
+                            {savings > 0 && (
+                              <span className="daily-promo-save-badge">
+                                Ahorrás ${savings.toLocaleString('es-AR')}
+                              </span>
+                            )}
+                          </div>
+                          <p className="daily-promo-sub">{promo.subtitle}</p>
+                        </div>
+
+                        <div className="daily-promo-cta">
+                          <div className="daily-promo-prices">
+                            {promo.regularPrice && (
+                              <span className="daily-promo-old-price">
+                                ${promo.regularPrice.toLocaleString('es-AR')}
+                              </span>
+                            )}
+                            <strong className="daily-promo-now-price">
+                              ${promo.price.toLocaleString('es-AR')}
+                            </strong>
+                          </div>
+
+                          {promoInCart ? (
+                            <div className="delivery-qty-stepper daily-promo-stepper">
+                              <button
+                                type="button"
+                                className="btn-stepper"
+                                onClick={() => updateBurgerInlineQty(promo.id, -1)}
+                                aria-label="Quitar promo"
+                              >
+                                <Minus size={14} />
+                              </button>
+                              <span className="stepper-count">
+                                {promoInCart.quantity} · ${(promoInCart.price * promoInCart.quantity).toLocaleString('es-AR')}
+                              </span>
+                              <button
+                                type="button"
+                                className="btn-stepper is-plus"
+                                onClick={() => addPromoInline(promo)}
+                                aria-label="Sumar otra promo"
+                              >
+                                <Plus size={14} />
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn-daily-promo-add"
+                              onClick={() => addPromoInline(promo)}
+                            >
+                              <Plus size={15} />
+                              <span>Agregar Promo</span>
+                            </button>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Carrusel horizontal de 3 tarjetas completas + asomo de la 4ta con flechas sobre las tarjetas */}
             <div className="burgers-delivery-slider-wrap">
