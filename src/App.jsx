@@ -64,45 +64,32 @@ function BurgerSizeIcon({ size }) {
 
   if (count === 1) {
     return (
-      <svg viewBox="0 0 32 30" width="24" height="22" className="burger-size-svg" aria-hidden="true">
-        <path d="M6 13 C6 7.8 10.4 5.2 16 5.2 C21.6 5.2 26 7.8 26 13 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
-        <circle cx="12" cy="8.8" r="0.9" fill="#FFF7DF" />
-        <circle cx="16.2" cy="7.7" r="0.9" fill="#FFF7DF" />
-        <circle cx="20.2" cy="9.1" r="0.9" fill="#FFF7DF" />
-        <path d="M6 14.3 L11 16.5 L16 14.3 L21 16.5 L26 14.3" fill="none" stroke="#FACC15" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="4.8" y="15.8" width="22.4" height="4.4" rx="2.2" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.3" />
-        <path d="M6.2 21.8 H25.8 V23.8 C25.8 25.4 24.4 26.6 22.8 26.6 H9.2 C7.6 26.6 6.2 25.4 6.2 23.8 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" width="18" height="18" className="burger-size-svg" aria-hidden="true">
+        <path d="M4.5 10.5 C4.5 6.8 7.8 4.8 12 4.8 C16.2 4.8 19.5 6.8 19.5 10.5 Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+        <rect x="3.5" y="12.6" width="17" height="3.2" rx="1.6" fill="currentColor" />
+        <path d="M4.5 17.8 H19.5 V18.8 C19.5 19.8 18.7 20.5 17.7 20.5 H6.3 C5.3 20.5 4.5 19.8 4.5 18.8 Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
       </svg>
     );
   }
 
   if (count === 2) {
     return (
-      <svg viewBox="0 0 32 30" width="24" height="22" className="burger-size-svg" aria-hidden="true">
-        <path d="M6 10.6 C6 5.8 10.4 3.4 16 3.4 C21.6 3.4 26 5.8 26 10.6 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
-        <circle cx="12" cy="6.8" r="0.9" fill="#FFF7DF" />
-        <circle cx="16.2" cy="5.8" r="0.9" fill="#FFF7DF" />
-        <circle cx="20.2" cy="7.1" r="0.9" fill="#FFF7DF" />
-        <rect x="4.8" y="11.8" width="22.4" height="3.7" rx="1.85" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.25" />
-        <path d="M6 16.4 L11 18.2 L16 16.4 L21 18.2 L26 16.4" fill="none" stroke="#FACC15" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="4.8" y="17.6" width="22.4" height="3.7" rx="1.85" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.25" />
-        <path d="M6.2 22.8 H25.8 V24.6 C25.8 26.1 24.4 27.3 22.8 27.3 H9.2 C7.6 27.3 6.2 26.1 6.2 24.6 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.5" strokeLinejoin="round" />
+      <svg viewBox="0 0 24 24" width="18" height="18" className="burger-size-svg" aria-hidden="true">
+        <path d="M4.5 8.4 C4.5 5.1 7.8 3.3 12 3.3 C16.2 3.3 19.5 5.1 19.5 8.4 Z" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" />
+        <rect x="3.5" y="10.2" width="17" height="2.7" rx="1.35" fill="currentColor" />
+        <rect x="3.5" y="14.3" width="17" height="2.7" rx="1.35" fill="currentColor" />
+        <path d="M4.5 18.8 H19.5 V19.6 C19.5 20.5 18.7 21.2 17.7 21.2 H6.3 C5.3 21.2 4.5 20.5 4.5 19.6 Z" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinejoin="round" />
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 32 30" width="24" height="22" className="burger-size-svg" aria-hidden="true">
-      <path d="M6 8.4 C6 4.2 10.4 2.1 16 2.1 C21.6 2.1 26 4.2 26 8.4 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.45" strokeLinejoin="round" />
-      <circle cx="12" cy="5.2" r="0.85" fill="#FFF7DF" />
-      <circle cx="16.2" cy="4.4" r="0.85" fill="#FFF7DF" />
-      <circle cx="20.2" cy="5.4" r="0.85" fill="#FFF7DF" />
-      <rect x="4.8" y="9.5" width="22.4" height="3.1" rx="1.55" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.15" />
-      <path d="M6 13.3 L11 14.7 L16 13.3 L21 14.7 L26 13.3" fill="none" stroke="#FACC15" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="4.8" y="14.3" width="22.4" height="3.1" rx="1.55" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.15" />
-      <path d="M6 18.1 L11 19.5 L16 18.1 L21 19.5 L26 18.1" fill="none" stroke="#FACC15" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="4.8" y="19.1" width="22.4" height="3.1" rx="1.55" fill="#6B3419" stroke="#3E1B0A" strokeWidth="1.15" />
-      <path d="M6.2 23.6 H25.8 V25.3 C25.8 26.7 24.4 27.9 22.8 27.9 H9.2 C7.6 27.9 6.2 26.7 6.2 25.3 Z" fill="#E8A94B" stroke="#7C4A15" strokeWidth="1.45" strokeLinejoin="round" />
+    <svg viewBox="0 0 24 24" width="18" height="18" className="burger-size-svg" aria-hidden="true">
+      <path d="M4.5 6.8 C4.5 3.9 7.8 2.3 12 2.3 C16.2 2.3 19.5 3.9 19.5 6.8 Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
+      <rect x="3.5" y="8.4" width="17" height="2.2" rx="1.1" fill="currentColor" />
+      <rect x="3.5" y="11.9" width="17" height="2.2" rx="1.1" fill="currentColor" />
+      <rect x="3.5" y="15.4" width="17" height="2.2" rx="1.1" fill="currentColor" />
+      <path d="M4.5 19.2 H19.5 V19.9 C19.5 20.8 18.7 21.5 17.7 21.5 H6.3 C5.3 21.5 4.5 20.8 4.5 19.9 Z" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -824,12 +811,14 @@ export default function App() {
                     </button>
 
                     <div className="burger-delivery-info">
-                      <div className="burger-delivery-head-row">
-                        <h3 className="burger-delivery-title">{burger.name}</h3>
+                      <h3 className="burger-delivery-title">{burger.name}</h3>
+
+                      <div className="burger-delivery-meta-row">
                         <button
                           type="button"
                           className="btn-burger-ingredients"
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation();
                             trackEvent('open_carta_burgers', {
                               source: 'ver_ingredientes',
                               burger_name: burger.name,
@@ -839,35 +828,40 @@ export default function App() {
                             setIsBurgerDrawerOpen(true);
                           }}
                         >
-                          <span>Ver ingredientes</span>
-                          <ChevronRight size={13} />
+                          <span>
+                            <span className="hide-mobile">Ver </span>ingredientes
+                          </span>
+                          <ChevronRight size={12} />
                         </button>
-                      </div>
 
-                      {sizes.length > 1 ? (
-                        <div className="burger-delivery-sizes" role="radiogroup" aria-label={`Tamaño de ${burger.name}`}>
-                          {sizes.map((sz) => {
-                            const label = sz.charAt(0).toUpperCase() + sz.slice(1);
-                            const pattiesCount = sz === 'triple' ? 3 : sz === 'doble' ? 2 : 1;
-                            return (
-                              <button
-                                key={sz}
-                                type="button"
-                                role="radio"
-                                aria-checked={activeSize === sz}
-                                aria-label={`${label} (${pattiesCount} ${pattiesCount === 1 ? 'medallón' : 'medallones'})`}
-                                title={label}
-                                className={`btn-delivery-size btn-delivery-size-icon ${activeSize === sz ? 'is-active' : ''}`}
-                                onClick={() => handleInlineSizeChange(burger.id, sz)}
-                              >
-                                <BurgerSizeIcon size={sz} />
-                              </button>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        <span className="burger-delivery-single-size">Tamaño único · Con papas</span>
-                      )}
+                        {sizes.length > 1 ? (
+                          <div className="burger-delivery-sizes burger-sizes-inline" role="radiogroup" aria-label={`Tamaño de ${burger.name}`}>
+                            {sizes.map((sz) => {
+                              const label = sz.charAt(0).toUpperCase() + sz.slice(1);
+                              const pattiesCount = sz === 'triple' ? 3 : sz === 'doble' ? 2 : 1;
+                              return (
+                                <button
+                                  key={sz}
+                                  type="button"
+                                  role="radio"
+                                  aria-checked={activeSize === sz}
+                                  aria-label={`${label} (${pattiesCount} ${pattiesCount === 1 ? 'medallón' : 'medallones'})`}
+                                  title={label}
+                                  className={`btn-delivery-size btn-delivery-size-icon ${activeSize === sz ? 'is-active' : ''}`}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleInlineSizeChange(burger.id, sz);
+                                  }}
+                                >
+                                  <BurgerSizeIcon size={sz} />
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <span className="burger-delivery-single-size">Único</span>
+                        )}
+                      </div>
 
                       <div className="burger-delivery-bottom">
                         {cartItem ? (
