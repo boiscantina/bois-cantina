@@ -20,10 +20,13 @@ import {
 import { SITE_CONFIG } from './config';
 import { trackEvent } from './analytics';
 
-// Helper para armar la descripción dinámica según la cantidad de medallones seleccionada
+// Helper para armar la descripción dinámica poniendo los medallones al final
 function formatBurgerIngredients(burger, size = 'doble') {
+  const cleanBase = (burger.ingredientsSuffix || '').trim().replace(/\.$/, '');
+  const capitalized = cleanBase.charAt(0).toUpperCase() + cleanBase.slice(1);
+
   if (burger.id === 'rookie') {
-    return `1 medallón de pollo crispy crocante, ${burger.ingredientsSuffix}`;
+    return `${capitalized} · 1 medallón de pollo crispy crocante.`;
   }
 
   const numWord =
@@ -35,10 +38,10 @@ function formatBurgerIngredients(burger, size = 'doble') {
 
   if (burger.id === 'onion-bs') {
     const verb = size === 'simple' ? 'smasheado' : 'smasheados';
-    return `${numWord} ${verb} con cebolla a la plancha (estilo Oklahoma) y queso cheddar fundido.`;
+    return `Cebolla a la plancha (estilo Oklahoma) y queso cheddar fundido · ${numWord} ${verb}.`;
   }
 
-  return `${numWord}, ${burger.ingredientsSuffix}`;
+  return `${capitalized} · ${numWord}.`;
 }
 
 export default function BurgerMenuDrawer({
