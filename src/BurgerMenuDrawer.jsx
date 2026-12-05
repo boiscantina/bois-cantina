@@ -755,7 +755,11 @@ export default function BurgerMenuDrawer({
 
                           <input
                             type="text"
-                            placeholder="Aclaración (ej: sin cebolla, pan sin TACC...)"
+                            placeholder={
+                              item.burgerId === 'bacon-bbq'
+                                ? 'Aclaración (ej: sin salsa barbacoa, pan sin TACC...)'
+                                : 'Aclaración (ej: sin cebolla, pan sin TACC...)'
+                            }
                             value={item.note || ''}
                             onChange={(e) => updateItemNote(item.key, e.target.value)}
                             className="cart-item-note-input"
@@ -842,21 +846,6 @@ export default function BurgerMenuDrawer({
                     </button>
                   </div>
                 </div>
-              </div>
-
-              {/* 4. Aclaración general */}
-              <div className="drawer-checkout-section">
-                <label htmlFor="general-note" className="drawer-checkout-section-title">
-                  Nota adicional para la cocina (opcional)
-                </label>
-                <input
-                  id="general-note"
-                  type="text"
-                  placeholder="Ej: salsas aparte, sin hielo, timbre roto..."
-                  value={generalNote}
-                  onChange={(e) => setGeneralNote(e.target.value)}
-                  className="general-note-input"
-                />
               </div>
             </div>
 
