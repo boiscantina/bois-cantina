@@ -359,6 +359,24 @@ export default function App() {
                 </span>
               </h1>
 
+              {/* Insignia de Reputación 4.9★ entre el título y el CTA principal */}
+              <a
+                href="#resenas"
+                onClick={scrollToSection('resenas')}
+                className="hero-rating-pill"
+                title={`Calificación ${SITE_CONFIG.googleRating.score}★ basada en +${SITE_CONFIG.googleRating.reviewsCount} reseñas en Google Maps`}
+              >
+                <div className="stars-inline" aria-label="5 estrellas">
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
+                </div>
+                <strong>{SITE_CONFIG.googleRating.score}</strong>
+                <span>({SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)</span>
+              </a>
+
               {/* CTA Principal (Abre el menú lateral para armar pedido) */}
               <div className="hero-actions">
                 <button
@@ -376,24 +394,6 @@ export default function App() {
                   <ArrowRight size={18} className="arrow-icon" />
                 </button>
               </div>
-
-              {/* Insignia de Reputación 4.9★ debajo del CTA principal */}
-              <a
-                href="#resenas"
-                onClick={scrollToSection('resenas')}
-                className="hero-rating-pill"
-                title={`Calificación ${SITE_CONFIG.googleRating.score}★ basada en +${SITE_CONFIG.googleRating.reviewsCount} reseñas en Google Maps`}
-              >
-                <div className="stars-inline" aria-label="5 estrellas">
-                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                  <Star size={14} fill="#F59E0B" color="#F59E0B" />
-                </div>
-                <strong>{SITE_CONFIG.googleRating.score}</strong>
-                <span>({SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)</span>
-              </a>
             </div>
           </div>
 
