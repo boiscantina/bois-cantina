@@ -349,6 +349,15 @@ export const SITE_CONFIG = {
       prices: { simple: 17000, doble: 21000, triple: 23000 },
       defaultSize: "doble",
     },
+    {
+      id: "tasty-bites",
+      name: "Tasty Bites",
+      ingredientsSuffix: "queso cheddar fundido, lechuga fresca, tomate y salsa cremosa ahumada.",
+      badge: "Cremosa & Ahumada",
+      image: "/images/burgers/tasty-bites.jpg",
+      prices: { simple: 17000, doble: 21000, triple: 23000 },
+      defaultSize: "doble",
+    },
   ],
 
   // 3 Pilares Gastronómicos complementarios (compactos y fáciles de escanear)
