@@ -44,6 +44,21 @@ function formatBurgerIngredients(burger, size = 'doble') {
   return `${capitalized} · ${numWord}.`;
 }
 
+// Placeholder inteligente de aclaración según los ingredientes reales de cada burger
+function getBurgerNotePlaceholder(item, matchingBurger) {
+  if (item.isPromo) {
+    return 'Aclaración (ej: sin cebolla, sin pepino, pan sin TACC...)';
+  }
+  const ing = (matchingBurger?.ingredientsSuffix || '').toLowerCase();
+  const hints = [];
+  if (ing.includes('barbacoa')) hints.push('sin salsa barbacoa');
+  if (ing.includes('pepino') || ing.includes('pepinillo')) hints.push('sin pepino');
+  if (ing.includes('cebolla')) hints.push('sin cebolla');
+  hints.push('pan sin TACC');
+  if (hints.length === 1) hints.push('medallón veggie');
+  return `Aclaración (ej: ${hints.slice(0, 3).join(', ')}...)`;
+}
+
 export default function BurgerMenuDrawer({
   isOpen,
   onClose,
@@ -755,11 +770,7 @@ export default function BurgerMenuDrawer({
 
                           <input
                             type="text"
-                            placeholder={
-                              item.burgerId === 'bacon-bbq'
-                                ? 'Aclaración (ej: sin salsa barbacoa, pan sin TACC...)'
-                                : 'Aclaración (ej: sin cebolla, pan sin TACC...)'
-                            }
+                            placeholder={getBurgerNotePlaceholder(item, matchingBurger)}
                             value={item.note || ''}
                             onChange={(e) => updateItemNote(item.key, e.target.value)}
                             className="cart-item-note-input"
