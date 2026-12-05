@@ -171,6 +171,8 @@ export default function App() {
           burgerId: burger.id,
           name: burger.name,
           size,
+          basePrice: price,
+          extras: [],
           price,
           quantity: 1,
           image: burger.image,
@@ -509,6 +511,11 @@ export default function App() {
                               {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · $
                               {(item.price * item.quantity).toLocaleString('es-AR')}
                             </span>
+                            {item.extras && item.extras.length > 0 && (
+                              <span className="inline-order-item-extras">
+                                + {item.extras.map((e) => e.name).join(', ')}
+                              </span>
+                            )}
                           </div>
                           <div className="inline-order-mini-stepper">
                             <button
@@ -603,7 +610,9 @@ export default function App() {
                         className="burger-delivery-img"
                       />
                       {burger.badge && (
-                        <span className="burger-delivery-badge-overlay">{burger.badge}</span>
+                        <span className={`burger-delivery-badge-overlay ${burger.isNew ? 'is-new-badge' : ''}`}>
+                          {burger.badge}
+                        </span>
                       )}
                     </button>
 

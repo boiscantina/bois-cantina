@@ -63,6 +63,8 @@ export default function BurgerMenuDrawer({
   // Feedback visual momentáneo al agregar
   const [addedAnimationId, setAddedAnimationId] = useState(null);
   const [activeBurgerId, setActiveBurgerId] = useState(null);
+  const [selectedExtras, setSelectedExtras] = useState({});
+  const allExtras = SITE_CONFIG.burgerExtras || [];
 
   // Inicializar tamaños por defecto
   useEffect(() => {
@@ -129,11 +131,50 @@ export default function BurgerMenuDrawer({
     }));
   };
 
+  const toggleBurgerExtra = (burgerId, extraId) => {
+    setActiveBurgerId(burgerId);
+    setSelectedExtras((prev) => {
+      const current = prev[burgerId] || [];
+      const exists = current.includes(extraId);
+      return {
+        ...prev,
+        [burgerId]: exists ? current.filter((id) => id !== extraId) : [...current, extraId],
+      };
+    });
+  };
+
+  const toggleCartItemExtra = (itemKey, extra) => {
+    setCart((prev) =>
+      prev.map((item) => {
+        if (item.key !== itemKey) return item;
+        const currentExtras = item.extras || [];
+        const basePrice = item.basePrice ?? item.price - currentExtras.reduce((s, e) => s + e.price, 0);
+        const exists = currentExtras.some((e) => e.id === extra.id);
+        const nextExtras = exists
+          ? currentExtras.filter((e) => e.id !== extra.id)
+          : [...currentExtras, extra];
+        const nextExtrasTotal = nextExtras.reduce((s, e) => s + e.price, 0);
+        return {
+          ...item,
+          basePrice,
+          extras: nextExtras,
+          price: basePrice + nextExtrasTotal,
+        };
+      })
+    );
+  };
+
   const addToCart = (burger) => {
     setActiveBurgerId(burger.id);
     const size = selectedSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
-    const price = burger.prices[size];
-    const itemKey = `${burger.id}_${size}`;
+    const basePrice = burger.prices[size];
+    const chosenExtraIds = [...(selectedExtras[burger.id] || [])].sort();
+    const chosenExtras = allExtras.filter((e) => chosenExtraIds.includes(e.id));
+    const extrasTotal = chosenExtras.reduce((s, e) => s + e.price, 0);
+    const price = basePrice + extrasTotal;
+    const itemKey = chosenExtraIds.length > 0
+      ? `${burger.id}_${size}_${chosenExtraIds.join('-')}`
+      : `${burger.id}_${size}`;
 
     trackEvent('add_to_cart', {
       currency: 'ARS',
@@ -166,6 +207,8 @@ export default function BurgerMenuDrawer({
           burgerId: burger.id,
           name: burger.name,
           size,
+          basePrice,
+          extras: chosenExtras,
           price,
           quantity: 1,
           image: burger.image,
@@ -213,6 +256,9 @@ export default function BurgerMenuDrawer({
     cart.forEach((item) => {
       const sizeLabel = item.size.charAt(0).toUpperCase() + item.size.slice(1);
       msg += `🍔 ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
+      if (item.extras && item.extras.length > 0) {
+        msg += `   ↳ Extras: ${item.extras.map((e) => `+ ${e.name} ($${e.price.toLocaleString('es-AR')})`).join(', ')}\n`;
+      }
       if (item.note && item.note.trim()) {
         msg += `   ↳ Aclaración: ${item.note.trim()}\n`;
       }
@@ -315,7 +361,12 @@ export default function BurgerMenuDrawer({
                     selectedSizes[burger.id] ||
                     burger.defaultSize ||
                     Object.keys(burger.prices)[0];
-                  const currentPrice = burger.prices[currentSize] || Object.values(burger.prices)[0];
+                  const basePrice = burger.prices[currentSize] || Object.values(burger.prices)[0];
+                  const burgerExtraIds = selectedExtras[burger.id] || [];
+                  const extrasTotal = allExtras
+                    .filter((e) => burgerExtraIds.includes(e.id))
+                    .reduce((s, e) => s + e.price, 0);
+                  const currentPrice = basePrice + extrasTotal;
                   const isAdded = addedAnimationId === burger.id;
 
                   return (
@@ -332,6 +383,9 @@ export default function BurgerMenuDrawer({
                           loading="lazy"
                           className="drawer-burger-img"
                         />
+                        {burger.isNew && (
+                          <span className="drawer-new-badge">★ NUEVA</span>
+                        )}
                       </div>
 
                       <div className="drawer-burger-details">
@@ -369,6 +423,45 @@ export default function BurgerMenuDrawer({
                             })}
                           </div>
                         </div>
+
+                        {allExtras.length > 0 && (
+                          <div className="drawer-extras-wrap">
+                            <span className="drawer-size-label">Extras opcionales:</span>
+                            {burger.recommendedExtraTip && (
+                              <button
+                                type="button"
+                                className={`drawer-extras-tip ${burgerExtraIds.includes(burger.recommendedExtra) ? 'is-active' : ''}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  toggleBurgerExtra(burger.id, burger.recommendedExtra);
+                                }}
+                              >
+                                ★ {burger.recommendedExtraTip}
+                              </button>
+                            )}
+                            <div className="drawer-extras-grid">
+                              {allExtras.map((extra) => {
+                                const isOn = burgerExtraIds.includes(extra.id);
+                                return (
+                                  <button
+                                    key={extra.id}
+                                    type="button"
+                                    className={`drawer-extra-chip ${isOn ? 'is-active' : ''}`}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      toggleBurgerExtra(burger.id, extra.id);
+                                    }}
+                                  >
+                                    <span>{isOn ? '✓' : '+'} {extra.name}</span>
+                                    <span className="extra-chip-price">
+                                      ${extra.price.toLocaleString('es-AR')}
+                                    </span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
 
                         <button
                           type="button"
@@ -450,6 +543,26 @@ export default function BurgerMenuDrawer({
                         <span className="cart-item-size">
                           Tamaño: {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · Con papas
                         </span>
+                        {allExtras.length > 0 && (
+                          <div className="cart-item-extras-row" aria-label="Sumar extras a esta burger">
+                            {allExtras.map((extra) => {
+                              const isOn = (item.extras || []).some((e) => e.id === extra.id);
+                              return (
+                                <button
+                                  key={extra.id}
+                                  type="button"
+                                  className={`drawer-extra-chip is-compact ${isOn ? 'is-active' : ''}`}
+                                  onClick={() => toggleCartItemExtra(item.key, extra)}
+                                >
+                                  <span>{isOn ? '✓' : '+'} {extra.name}</span>
+                                  <span className="extra-chip-price">
+                                    ${extra.price.toLocaleString('es-AR')}
+                                  </span>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                         <input
                           type="text"
                           placeholder="Aclaración (ej: sin cebolla, pan sin TACC...)"

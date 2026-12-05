@@ -7247,3 +7247,117 @@ a {
     display: inline-flex;
   }
 }
+
+/* Etiqueta destacada ★ NUEVA + Selector de Extras en Carta y Carrito */
+.burger-delivery-badge-overlay.is-new-badge {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(187, 247, 208, 0.85);
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.45);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.drawer-burger-img-box {
+  position: relative;
+}
+
+.drawer-new-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 3px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(187, 247, 208, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.drawer-extras-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.drawer-extras-tip {
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 8px;
+  padding: 4px 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.drawer-extras-tip:hover,
+.drawer-extras-tip.is-active {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+  color: #dcfce7;
+}
+
+.drawer-extras-grid,
+.cart-item-extras-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cart-item-extras-row {
+  margin: 4px 0 6px;
+}
+
+.drawer-extra-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(252, 251, 228, 0.88);
+  background: rgba(252, 251, 228, 0.07);
+  border: 1px solid rgba(252, 251, 228, 0.18);
+  border-radius: var(--radius-pill);
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.drawer-extra-chip.is-compact {
+  font-size: 0.66rem;
+  padding: 3px 7px;
+}
+
+.drawer-extra-chip:hover {
+  background: rgba(252, 251, 228, 0.14);
+  border-color: rgba(252, 251, 228, 0.36);
+}
+
+.drawer-extra-chip.is-active {
+  background: rgba(34, 197, 94, 0.22);
+  border-color: #4ade80;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.extra-chip-price {
+  opacity: 0.78;
+  font-weight: 700;
+}
+
+.inline-order-item-extras {
+  display: block;
+  font-size: 0.72rem;
+  color: #15803d;
+  font-weight: 600;
+}

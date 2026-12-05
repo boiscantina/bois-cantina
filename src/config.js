@@ -239,8 +239,30 @@ export const SITE_CONFIG = {
     },
   ],
 
-  // Catálogo Completo Oficial de las 12 Smash Burgers para el Menú Lateral de Pedidos
+  // Extras disponibles para sumar a cualquier burger
+  burgerExtras: [
+    { id: "bacon", name: "Bacon", price: 1000 },
+    { id: "cheddar", name: "Cheddar", price: 1000 },
+    { id: "huevo", name: "Huevo", price: 1000 },
+    { id: "crispy", name: "Crispy", price: 1000 },
+    { id: "tomate", name: "Tomate", price: 500 },
+    { id: "medallon", name: "Medallón", price: 4000 },
+  ],
+
+  // Catálogo Completo Oficial de las Smash Burgers para el Menú Lateral de Pedidos
   allBurgers: [
+    {
+      id: "tasty-bites",
+      name: "Tasty Bites",
+      ingredientsSuffix: "queso cheddar fundido, lechuga fresca, tomate y salsa cremosa ahumada.",
+      badge: "★ NUEVA",
+      isNew: true,
+      recommendedExtra: "bacon",
+      recommendedExtraTip: "Recomendamos sumar extra Bacon (+$1.000)",
+      image: "/images/burgers/tasty-bites.jpg",
+      prices: { simple: 17000, doble: 21000, triple: 23000 },
+      defaultSize: "doble",
+    },
     {
       id: "cheeseburger",
       name: "Cheeseburger",
@@ -346,15 +368,6 @@ export const SITE_CONFIG = {
       ingredientsSuffix: "provoleta, chimi, morrones asados, huevo a la plancha, alioli y berenjenas al escabeche.",
       badge: "Provoleta & Chimi",
       image: "/images/burgers/burger-de-la-semana.jpg",
-      prices: { simple: 17000, doble: 21000, triple: 23000 },
-      defaultSize: "doble",
-    },
-    {
-      id: "tasty-bites",
-      name: "Tasty Bites",
-      ingredientsSuffix: "queso cheddar fundido, lechuga fresca, tomate y salsa cremosa ahumada.",
-      badge: "Cremosa & Ahumada",
-      image: "/images/burgers/tasty-bites.jpg",
       prices: { simple: 17000, doble: 21000, triple: 23000 },
       defaultSize: "doble",
     },
