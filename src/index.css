@@ -7833,3 +7833,51 @@ a {
     height: 20px;
   }
 }
+
+/* Paso 2 (Confirmá tu pedido): tarjeta apilada en 2 filas limpias */
+.drawer-cart-item.drawer-cart-item-stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px;
+}
+
+.drawer-cart-item-top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.drawer-cart-item-title-block {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cart-item-variant-inline {
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: rgba(252, 251, 228, 0.78);
+}
+
+.drawer-cart-item-actions-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.drawer-cart-item-actions-body .cart-extras-accordion {
+  margin: 0;
+}
+
+.drawer-cart-item-actions-body .cart-item-note-input {
+  width: 100%;
+  margin: 0;
+}
