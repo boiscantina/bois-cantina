@@ -579,101 +579,6 @@ export default function App() {
                   </div>
                 </div>
               </div>
-
-              {/* DERECHA: TARJETA EN VIVO "MI PEDIDO" ESTILO PEDIDOSYA */}
-              <aside className="inline-order-card" aria-label="Estado de tu pedido">
-                <div className="inline-order-card-head">
-                  <h3 className="inline-order-title">Mi pedido</h3>
-                  {burgerCart.length > 0 && (
-                    <span className="inline-order-count-pill">
-                      {burgerCart.reduce((s, i) => s + i.quantity, 0)}{' '}
-                      {burgerCart.reduce((s, i) => s + i.quantity, 0) === 1 ? 'burger' : 'burgers'}
-                    </span>
-                  )}
-                </div>
-
-                {burgerCart.length === 0 ? (
-                  <div className="inline-order-empty">
-                    <div className="inline-order-bag-badge" aria-hidden="true">
-                      <ShoppingBag size={30} />
-                    </div>
-                    <strong>Tu pedido está vacío</strong>
-                    <span>Todas incluyen papas · Tocá + Agregar abajo</span>
-                  </div>
-                ) : (
-                  <div className="inline-order-filled">
-                    <ul className="inline-order-items-list">
-                      {burgerCart.map((item) => (
-                        <li key={item.key} className="inline-order-item-row">
-                          <div className="inline-order-item-text">
-                            <strong>
-                              {item.quantity}x {item.name}
-                            </strong>
-                            <span>
-                              {item.size.charAt(0).toUpperCase() + item.size.slice(1)} · $
-                              {(item.price * item.quantity).toLocaleString('es-AR')}
-                            </span>
-                            {item.isPromo && item.promoExtras ? (
-                              item.promoExtras.map((bExtras, bIdx) =>
-                                bExtras.length > 0 ? (
-                                  <span key={bIdx} className="inline-order-item-extras">
-                                    {(item.promoBurgers && item.promoBurgers[bIdx]) || `Burger #${bIdx + 1}`}: +{' '}
-                                    {bExtras.map((e) => e.name).join(', ')}
-                                  </span>
-                                ) : null
-                              )
-                            ) : (
-                              item.extras && item.extras.length > 0 && (
-                                <span className="inline-order-item-extras">
-                                  + {item.extras.map((e) => e.name).join(', ')}
-                                </span>
-                              )
-                            )}
-                          </div>
-                          <div className="inline-order-mini-stepper">
-                            <button
-                              type="button"
-                              onClick={() => updateBurgerInlineQty(item.key, -1)}
-                              aria-label={`Quitar una ${item.name}`}
-                            >
-                              <Minus size={12} />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => updateBurgerInlineQty(item.key, 1)}
-                              aria-label={`Sumar una ${item.name}`}
-                            >
-                              <Plus size={12} />
-                            </button>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="inline-order-footer">
-                      <div className="inline-order-total-row">
-                        <span>Total</span>
-                        <strong>
-                          ${burgerCart.reduce((s, i) => s + i.price * i.quantity, 0).toLocaleString('es-AR')}
-                        </strong>
-                      </div>
-                      <button
-                        type="button"
-                        className="btn-inline-order-checkout"
-                        onClick={() => {
-                          trackEvent('open_carta_burgers', { source: 'tarjeta_mi_pedido' });
-                          setDrawerFocusBurgerId(null);
-                          setDrawerInitialStep('checkout');
-                          setIsBurgerDrawerOpen(true);
-                        }}
-                      >
-                        <span>Finalizar pedido</span>
-                        <ArrowRight size={16} />
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </aside>
             </div>
 
             {/* PROMO EXCLUSIVA DEL DÍA (CAMBIA AUTOMÁTICAMENTE CADA DÍA EN ARGENTINA) */}
@@ -1719,25 +1624,29 @@ export default function App() {
         </div>
       </footer>
 
-      {/* PASTILLA FLOTANTE DEL PEDIDO (APARECE EN MOBILE Y ESCRITORIO AL AGREGAR BURGERS) */}
-      {burgerCart.length > 0 && !isBurgerDrawerOpen && (
+      {/* PASTILLA FLOTANTE DEL PEDIDO (VACÍA AL DESLIZAR O ACTIVA AL AGREGAR BURGERS) */}
+      {!isBurgerDrawerOpen && (burgerCart.length > 0 || isHeaderScrolled) && (
         <button
           type="button"
-          className="floating-cart-pill"
+          className={`floating-cart-pill ${burgerCart.length === 0 ? 'is-empty' : ''}`}
           onClick={() => {
             setDrawerFocusBurgerId(null);
-            setDrawerInitialStep('checkout');
+            setDrawerInitialStep(burgerCart.length > 0 ? 'checkout' : 'catalog');
             setIsBurgerDrawerOpen(true);
           }}
-          aria-label="Ver mi pedido acumulado"
+          aria-label={burgerCart.length > 0 ? 'Ver mi pedido acumulado' : 'Mi pedido (vacío)'}
         >
           <div className="floating-cart-badge">
             <ShoppingBag size={18} />
             <span>{burgerCart.reduce((s, i) => s + i.quantity, 0)}</span>
           </div>
-          <span className="floating-cart-text">Ver mi pedido</span>
+          <span className="floating-cart-text">
+            {burgerCart.length > 0 ? 'Ver mi pedido' : 'Mi pedido'}
+          </span>
           <span className="floating-cart-price">
-            ${burgerCart.reduce((s, i) => s + i.price * i.quantity, 0).toLocaleString('es-AR')}
+            {burgerCart.length > 0
+              ? `$${burgerCart.reduce((s, i) => s + i.price * i.quantity, 0).toLocaleString('es-AR')}`
+              : 'Vacío'}
           </span>
         </button>
       )}

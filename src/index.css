@@ -8047,3 +8047,31 @@ a {
 .top-bar.is-scrolled {
   box-shadow: 0 6px 20px rgba(18, 52, 71, 0.1);
 }
+
+/* Header de sección Burgers en 1 sola columna limpia (sin caja fija "Mi pedido") */
+.burgers-delivery-top-split {
+  grid-template-columns: 1fr;
+  margin-bottom: 22px;
+}
+
+.burgers-delivery-lead {
+  max-width: 680px;
+}
+
+/* Estado vacío sutil de la pastilla flotante "Mi pedido" */
+.floating-cart-pill.is-empty {
+  background: linear-gradient(135deg, var(--bois-blue) 0%, var(--bois-blue-deep) 100%);
+  border-color: rgba(217, 223, 165, 0.45);
+  box-shadow: 0 10px 26px rgba(14, 40, 56, 0.34);
+}
+
+.floating-cart-pill.is-empty:hover {
+  border-color: var(--bois-sage);
+  box-shadow: 0 14px 32px rgba(14, 40, 56, 0.45);
+}
+
+.floating-cart-pill.is-empty .floating-cart-price {
+  background: rgba(252, 251, 228, 0.12);
+  color: var(--bois-sage);
+  font-weight: 700;
+}
