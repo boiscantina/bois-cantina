@@ -959,24 +959,21 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3. PRUEBA SOCIAL ELEVADA: GOOGLE MAPS REVIEWS (4.9★ · +271 OPINIONES) */}
-        <section id="resenas" className="reviews-section" aria-label="Reseñas reales en Google Maps">
+        {/* 3. PRUEBA SOCIAL EDITORIAL: GOOGLE MAPS REVIEWS (4.9★ · +294 OPINIONES) */}
+        <section id="resenas" className="reviews-section reviews-section-editorial" aria-label="Reseñas reales en Google Maps">
           <div className="container">
-            {/* Header Principal con Insignia Oficial de Google y Calificación 4.9 */}
-            <div className="reviews-header-layout">
+            {/* Header Principal Limpio + Bloque 4.9★ */}
+            <div className="reviews-header-layout reviews-header-editorial">
               <div className="reviews-header-main">
                 <div className="reviews-eyebrow-row">
                   <span className="google-badge-pill">
-                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" className="google-icon-svg">
+                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" className="google-icon-svg">
                       <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                       <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                       <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                       <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                     </svg>
-                    <span>Google Reviews Verificadas</span>
-                  </span>
-                  <span className="google-verified-live-tag">
-                    <span className="live-dot" /> 100% Auténticas
+                    <span>Google Maps</span>
                   </span>
                 </div>
 
@@ -988,21 +985,28 @@ export default function App() {
                     'Salir a comer afuera hoy es una **inversión**, y nadie quiere clavarse. Por eso **cuidamos cada detalle** — en la comida, el ambiente y cómo te recibimos — para que **quieras volver**.'
                   )}
                 </p>
+
+                {/* 3 micro-etiquetas de consenso de las reseñas reales */}
+                <div className="reviews-consensus-chips" aria-label="Lo que más destacan las reseñas">
+                  <span className="reviews-consensus-chip">🍔 Burgers &amp; papas crocantes</span>
+                  <span className="reviews-consensus-chip">✨ Atención cercana</span>
+                  <span className="reviews-consensus-chip">🎶 Salón íntimo</span>
+                </div>
               </div>
 
-              {/* Tarjeta de Calificación 4.9★ con CTAs directos */}
-              <div className="reviews-score-hero-card">
+              {/* Bloque Editorial 4.9★ con acciones limpias */}
+              <div className="reviews-score-hero-card reviews-score-editorial">
                 <div className="reviews-score-top">
                   <div className="reviews-score-number-wrap">
                     <span className="reviews-big-score">{SITE_CONFIG.googleRating.score}</span>
                     <div className="reviews-stars-vertical">
                       <div className="stars-row-google" aria-label="5 de 5 estrellas">
                         {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} size={17} fill="#FBBC04" color="#FBBC04" />
+                          <Star key={i} size={16} fill="#FBBC04" color="#FBBC04" />
                         ))}
                       </div>
                       <span className="reviews-count-caption">
-                        <strong>+{SITE_CONFIG.googleRating.reviewsCount} opiniones</strong> en Google Maps
+                        <strong>+{SITE_CONFIG.googleRating.reviewsCount} reseñas</strong> en Google
                       </span>
                     </div>
                   </div>
@@ -1036,194 +1040,126 @@ export default function App() {
               </div>
             </div>
 
-            {/* Barra de Controles: Toggle Carrusel/Cuadrícula + Contador + Flechas */}
-            <div className="reviews-view-controls">
-              <div className="reviews-mode-toggle" role="tablist" aria-label="Modo de visualización">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={!showAllReviews}
-                  className={`btn-mode-tab ${!showAllReviews ? 'is-active' : ''}`}
-                  onClick={() => setShowAllReviews(false)}
-                >
-                  Destacadas
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={showAllReviews}
-                  className={`btn-mode-tab ${showAllReviews ? 'is-active' : ''}`}
-                  onClick={() => setShowAllReviews(true)}
-                >
-                  Ver en Cuadrícula
-                </button>
-              </div>
+            {/* Carrusel Editorial con flechas discretas en PC y swipe natural en celular */}
+            <div className="reviews-editorial-slider-wrap">
+              <button
+                type="button"
+                className="btn-review-nav-float is-prev"
+                onClick={() => slideReviews(-1)}
+                disabled={activeReviewIdx === 0}
+                aria-label="Reseña anterior"
+              >
+                <ChevronLeft size={19} />
+              </button>
 
-              {!showAllReviews && (
-                <div className="reviews-nav-cluster">
-                  <span className="reviews-counter-pill">
-                    <strong>{String(activeReviewIdx + 1).padStart(2, '0')}</strong> / {String(allReviews.length).padStart(2, '0')}
-                  </span>
+              <div
+                ref={reviewsTrackRef}
+                onScroll={handleReviewsScroll}
+                className="reviews-carousel-view reviews-editorial-track"
+              >
+                {allReviews.map((rev) => {
+                  const isLong = rev.text.length > 210;
+                  const isExpanded = !!expandedReviewIds[rev.id];
 
-                  <div className="reviews-slider-arrows" aria-label="Navegar reseñas">
-                    <button
-                      type="button"
-                      className="btn-review-nav"
-                      onClick={() => slideReviews(-1)}
-                      disabled={activeReviewIdx === 0}
-                      aria-label="Reseña anterior"
+                  return (
+                    <article
+                      key={rev.id}
+                      className="review-card-modern review-card-editorial"
                     >
-                      <ChevronLeft size={19} />
-                    </button>
-                    <button
-                      type="button"
-                      className="btn-review-nav"
-                      onClick={() => slideReviews(1)}
-                      disabled={activeReviewIdx === allReviews.length - 1}
-                      aria-label="Siguiente reseña"
-                    >
-                      <ChevronRight size={19} />
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Contenedor: Carrusel deslizable o Cuadrícula */}
-            <div
-              ref={reviewsTrackRef}
-              onScroll={!showAllReviews ? handleReviewsScroll : undefined}
-              className={showAllReviews ? 'reviews-grid-view' : 'reviews-carousel-view'}
-            >
-              {allReviews.map((rev, idx) => {
-                const isLong = rev.text.length > 200;
-                const isExpanded = showAllReviews || !!expandedReviewIds[rev.id];
-                const isActive = !showAllReviews && idx === activeReviewIdx;
-                const isLiked = !!userLikedReviews[rev.id];
-                const count = helpfulCounts[rev.id] || rev.helpfulCount || 4;
-
-                return (
-                  <article
-                    key={rev.id}
-                    className={`review-card-modern ${isActive ? 'is-focused' : ''}`}
-                  >
-                    {/* Header de la Tarjeta (Foto Real, Datos de Local Guide, Menú ⋮ y Google G) */}
-                    <div className="review-card-head">
-                      <div className="review-author-block">
-                        <div className="review-avatar-frame">
-                          {rev.avatarImg ? (
-                            <img
-                              src={rev.avatarImg}
-                              alt={`Foto de perfil de ${rev.author} en Google Maps`}
-                              className="review-avatar-img"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <div
-                              className="review-avatar-fallback"
-                              style={{
-                                backgroundColor: rev.avatarBg || '#1A4861',
-                                color: rev.avatarColor || '#FCFBE4',
-                              }}
-                            >
-                              {rev.initials}
-                            </div>
-                          )}
-
-                          {rev.isLocalGuide && (
-                            <span className="local-guide-pin-badge" title="Local Guide de Google Maps">
-                              ★
-                            </span>
-                          )}
+                      {/* Arriba: 5 Estrellas + Tag destacado sutil */}
+                      <div className="review-editorial-top">
+                        <div className="review-stars-google" aria-label="5 de 5 estrellas">
+                          {Array.from({ length: rev.rating }).map((_, sIdx) => (
+                            <Star key={sIdx} size={14} fill="#FBBC04" color="#FBBC04" />
+                          ))}
                         </div>
-
-                        <div className="review-meta-text">
-                          <strong className="review-author-title">{rev.author}</strong>
-                          <span className="review-author-subtitle">
-                            {rev.subtitle}
-                          </span>
-                        </div>
+                        {rev.tag && (
+                          <span className="review-editorial-tag">{rev.tag}</span>
+                        )}
                       </div>
 
-                      <div className="review-head-icons">
-                        <div className="review-google-badge" title="Reseña verificada en Google Maps">
-                          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                      {/* Centro: Cita limpia y súper legible */}
+                      <div className="review-text-container">
+                        {rev.paragraphs && rev.paragraphs.length > 1 ? (
+                          <div className={`review-quote-paragraphs ${!isExpanded && isLong ? 'is-clamped' : ''}`}>
+                            {rev.paragraphs.map((p, pIdx) => (
+                              <p key={pIdx} className="review-p-line">{p}</p>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className={`review-quote-body ${!isExpanded && isLong ? 'is-clamped' : ''}`}>
+                            “{rev.text}”
+                          </p>
+                        )}
+
+                        {isLong && (
+                          <button
+                            type="button"
+                            className="btn-read-more-clean"
+                            onClick={() => toggleReviewText(rev.id)}
+                          >
+                            {isExpanded ? 'Leer menos' : 'Leer más'}
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Pie: Autor + Mini Google G */}
+                      <div className="review-editorial-footer">
+                        <div className="review-author-block">
+                          <div className="review-avatar-frame">
+                            {rev.avatarImg ? (
+                              <img
+                                src={rev.avatarImg}
+                                alt={`Foto de perfil de ${rev.author}`}
+                                className="review-avatar-img"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div
+                                className="review-avatar-fallback"
+                                style={{
+                                  backgroundColor: rev.avatarBg || '#1A4861',
+                                  color: rev.avatarColor || '#FCFBE4',
+                                }}
+                              >
+                                {rev.initials}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="review-meta-text">
+                            <strong className="review-author-title">{rev.author}</strong>
+                            <span className="review-author-subtitle">{rev.subtitle}</span>
+                          </div>
+                        </div>
+
+                        <div className="review-google-badge" title="Reseña en Google Maps">
+                          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
                             <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
                           </svg>
                         </div>
-                        <span className="review-dots-action" aria-hidden="true">⋮</span>
                       </div>
-                    </div>
+                    </article>
+                  );
+                })}
+              </div>
 
-                    {/* Fila de Calificación: 5 Estrellas Google */}
-                    <div className="review-rating-bar">
-                      <div className="review-stars-google" aria-label="5 de 5 estrellas">
-                        {Array.from({ length: rev.rating }).map((_, sIdx) => (
-                          <Star key={sIdx} size={15} fill="#FBBC04" color="#FBBC04" />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Píldora de Frase Destacada */}
-                    {rev.tag && (
-                      <div className="review-tag-wrapper">
-                        <span className="review-quote-tag">{rev.tag}</span>
-                      </div>
-                    )}
-
-                    {/* Cuerpo de la reseña con formato limpio y legible */}
-                    <div className="review-text-container">
-                      {rev.paragraphs && rev.paragraphs.length > 1 ? (
-                        <div className={`review-quote-paragraphs ${!isExpanded && isLong ? 'is-clamped' : ''}`}>
-                          {rev.paragraphs.map((p, pIdx) => (
-                            <p key={pIdx} className="review-p-line">{p}</p>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className={`review-quote-body ${!isExpanded && isLong ? 'is-clamped' : ''}`}>
-                          “{rev.text}”
-                        </p>
-                      )}
-
-                      {isLong && !showAllReviews && (
-                        <button
-                          type="button"
-                          className="btn-read-more-clean"
-                          onClick={() => toggleReviewText(rev.id)}
-                        >
-                          {isExpanded ? 'Mostrar menos' : 'Más'}
-                        </button>
-                      )}
-                    </div>
-
-                    {/* Footer de la tarjeta: Verificado + Botón Interactivo de "Útil" */}
-                    <div className="review-card-verified-footer">
-                      <span className="verified-badge-pill">
-                        <CheckCircle2 size={13} />
-                        <span>Publicado en Google</span>
-                      </span>
-
-                      <button
-                        type="button"
-                        className={`btn-helpful-vote ${isLiked ? 'is-liked' : ''}`}
-                        onClick={() => toggleHelpful(rev.id)}
-                        title="Votar reseña como útil"
-                        aria-pressed={isLiked}
-                      >
-                        <ThumbsUp size={12} className="vote-thumb-icon" />
-                        <span>Útil · {count}</span>
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
+              <button
+                type="button"
+                className="btn-review-nav-float is-next"
+                onClick={() => slideReviews(1)}
+                disabled={activeReviewIdx === allReviews.length - 1}
+                aria-label="Siguiente reseña"
+              >
+                <ChevronRight size={19} />
+              </button>
             </div>
 
-            {/* Paginación con Dots Interactivos para el modo Carrusel */}
-            {!showAllReviews && (
+            {/* Dots minimalistas + enlace sutil a Google Maps */}
+            <div className="reviews-editorial-bottom">
               <div className="reviews-carousel-dots" aria-label="Seleccionar reseña">
                 {allReviews.map((rev, idx) => (
                   <button
@@ -1235,7 +1171,17 @@ export default function App() {
                   />
                 ))}
               </div>
-            )}
+              <a
+                href={SITE_CONFIG.contact.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="reviews-all-maps-link"
+                onClick={() => trackEvent('click_ver_en_maps')}
+              >
+                <span>Leer todas las reseñas en Google Maps</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
           </div>
         </section>
 
