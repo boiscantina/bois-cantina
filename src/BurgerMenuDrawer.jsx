@@ -7,6 +7,7 @@ import {
   ShoppingBag,
   MessageCircle,
   ArrowRight,
+  ArrowUpRight,
   ArrowLeft,
   Flame,
   Check,
@@ -984,6 +985,7 @@ export default function BurgerMenuDrawer({
                 >
                   <MessageCircle size={18} />
                   <span>Enviar pedido a BOIS</span>
+                  <ArrowUpRight size={16} />
                 </a>
               </div>
             </footer>
