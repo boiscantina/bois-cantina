@@ -8626,3 +8626,26 @@ a {
   border: 1px solid rgba(252, 251, 228, 0.13);
   border-radius: 14px;
 }
+
+/* Botón minimalista "Seguir agregando burgers" en zona del pulgar (pie del Paso 2) */
+.btn-drawer-back-minimal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(252, 251, 228, 0.68);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.btn-drawer-back-minimal:hover {
+  color: var(--bois-sage);
+}

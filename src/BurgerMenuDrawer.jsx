@@ -402,14 +402,6 @@ export default function BurgerMenuDrawer({
           <div className="drawer-header-info">
             {step === 'checkout' ? (
               <>
-                <button
-                  type="button"
-                  className="btn-drawer-back"
-                  onClick={() => setStep('catalog')}
-                >
-                  <ArrowLeft size={14} />
-                  <span>Seguir agregando burgers</span>
-                </button>
                 <h2 className="drawer-title">Confirmá tu pedido</h2>
                 <p className="drawer-subtitle">
                   Elegí entrega, forma de pago y envialo por WhatsApp
@@ -977,6 +969,15 @@ export default function BurgerMenuDrawer({
                   <span>Enviar por WhatsApp</span>
                 </a>
               </div>
+
+              <button
+                type="button"
+                className="btn-drawer-back-minimal"
+                onClick={() => setStep('catalog')}
+              >
+                <ArrowLeft size={13} />
+                <span>Seguir agregando burgers</span>
+              </button>
             </footer>
           </>
         )}
