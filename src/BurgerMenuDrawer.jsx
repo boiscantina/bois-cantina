@@ -668,10 +668,87 @@ export default function BurgerMenuDrawer({
             </footer>
           </>
         ) : (
-          /* PASO 2: CONFIRMAR PEDIDO (RESUMEN + DELIVERY/RETIRO + PAGO + WHATSAPP) */
+          /* PASO 2: CONFIRMAR PEDIDO (DELIVERY/RETIRO + PAGO + RESUMEN + WHATSAPP) */
           <>
             <div className="drawer-body drawer-checkout-body">
-              {/* 1. Resumen de burgers */}
+              {/* 1. Modalidad: Delivery o Pasar a retirar */}
+              <div className="drawer-checkout-section">
+                <h3 className="drawer-checkout-section-title">¿Cómo lo recibís?</h3>
+                <div className="drawer-order-type-box">
+                  <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Modalidad del pedido">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={orderType === 'delivery'}
+                      className={`drawer-order-type-btn ${orderType === 'delivery' ? 'is-active' : ''}`}
+                      onClick={() => setOrderType('delivery')}
+                    >
+                      <Truck size={15} />
+                      <span>Delivery</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={orderType === 'pickup'}
+                      className={`drawer-order-type-btn ${orderType === 'pickup' ? 'is-active' : ''}`}
+                      onClick={() => setOrderType('pickup')}
+                    >
+                      <Store size={15} />
+                      <span>Pasar a retirar</span>
+                    </button>
+                  </div>
+
+                  {orderType === 'delivery' ? (
+                    <div className="drawer-address-input-wrapper">
+                      <MapPin size={15} className="drawer-address-icon" />
+                      <input
+                        type="text"
+                        placeholder="Dirección de entrega (calle, nro, piso/depto)..."
+                        value={deliveryAddress}
+                        onChange={(e) => setDeliveryAddress(e.target.value)}
+                        className="drawer-address-input"
+                        aria-label="Dirección de entrega"
+                      />
+                    </div>
+                  ) : (
+                    <div className="drawer-pickup-location-info">
+                      <MapPin size={14} className="drawer-pickup-icon" />
+                      <span>Retiro por el local: <strong>Tucumán 2900 (esquina Castelli 2000)</strong></span>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* 2. Forma de pago */}
+              <div className="drawer-checkout-section">
+                <h3 className="drawer-checkout-section-title">¿Cómo vas a abonar?</h3>
+                <div className="drawer-order-type-box">
+                  <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Forma de pago">
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={paymentMethod === 'efectivo'}
+                      className={`drawer-order-type-btn ${paymentMethod === 'efectivo' ? 'is-active' : ''}`}
+                      onClick={() => setPaymentMethod('efectivo')}
+                    >
+                      <Banknote size={15} />
+                      <span>Efectivo</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="radio"
+                      aria-checked={paymentMethod === 'transferencia'}
+                      className={`drawer-order-type-btn ${paymentMethod === 'transferencia' ? 'is-active' : ''}`}
+                      onClick={() => setPaymentMethod('transferencia')}
+                    >
+                      <Landmark size={15} />
+                      <span>Transferencia</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. Resumen de burgers */}
               <div className="drawer-checkout-section">
                 <div className="drawer-checkout-section-head">
                   <h3 className="drawer-checkout-section-title">
@@ -865,83 +942,6 @@ export default function BurgerMenuDrawer({
                     </button>
                   </div>
                 )}
-              </div>
-
-              {/* 2. Modalidad: Delivery o Pasar a retirar */}
-              <div className="drawer-checkout-section">
-                <h3 className="drawer-checkout-section-title">¿Cómo lo recibís?</h3>
-                <div className="drawer-order-type-box">
-                  <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Modalidad del pedido">
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={orderType === 'delivery'}
-                      className={`drawer-order-type-btn ${orderType === 'delivery' ? 'is-active' : ''}`}
-                      onClick={() => setOrderType('delivery')}
-                    >
-                      <Truck size={15} />
-                      <span>Delivery</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={orderType === 'pickup'}
-                      className={`drawer-order-type-btn ${orderType === 'pickup' ? 'is-active' : ''}`}
-                      onClick={() => setOrderType('pickup')}
-                    >
-                      <Store size={15} />
-                      <span>Pasar a retirar</span>
-                    </button>
-                  </div>
-
-                  {orderType === 'delivery' ? (
-                    <div className="drawer-address-input-wrapper">
-                      <MapPin size={15} className="drawer-address-icon" />
-                      <input
-                        type="text"
-                        placeholder="Dirección de entrega (calle, nro, piso/depto)..."
-                        value={deliveryAddress}
-                        onChange={(e) => setDeliveryAddress(e.target.value)}
-                        className="drawer-address-input"
-                        aria-label="Dirección de entrega"
-                      />
-                    </div>
-                  ) : (
-                    <div className="drawer-pickup-location-info">
-                      <MapPin size={14} className="drawer-pickup-icon" />
-                      <span>Retiro por el local: <strong>Tucumán 2900 (esquina Castelli 2000)</strong></span>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* 3. Forma de pago */}
-              <div className="drawer-checkout-section">
-                <h3 className="drawer-checkout-section-title">¿Cómo vas a abonar?</h3>
-                <div className="drawer-order-type-box">
-                  <div className="drawer-order-type-tabs" role="radiogroup" aria-label="Forma de pago">
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={paymentMethod === 'efectivo'}
-                      className={`drawer-order-type-btn ${paymentMethod === 'efectivo' ? 'is-active' : ''}`}
-                      onClick={() => setPaymentMethod('efectivo')}
-                    >
-                      <Banknote size={15} />
-                      <span>Efectivo</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="radio"
-                      aria-checked={paymentMethod === 'transferencia'}
-                      className={`drawer-order-type-btn ${paymentMethod === 'transferencia' ? 'is-active' : ''}`}
-                      onClick={() => setPaymentMethod('transferencia')}
-                    >
-                      <Landmark size={15} />
-                      <span>Transferencia</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
 
