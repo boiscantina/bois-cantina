@@ -9256,10 +9256,10 @@ a {
   }
 }
 
-/* Margen lateral editorial generoso en escritorio (evita que las bandas full-width se peguen a los bordes) */
+/* Columna central editorial estilo Apple (~940px útiles) con márgenes laterales generosos en escritorio */
 @media (min-width: 769px) {
   .container {
-    max-width: 1120px;
+    max-width: 960px;
     padding-left: 36px;
     padding-right: 36px;
   }
@@ -9267,8 +9267,8 @@ a {
 
 @media (min-width: 1100px) {
   .container {
-    max-width: 1140px;
-    padding-left: 56px;
-    padding-right: 56px;
+    max-width: 1020px;
+    padding-left: 40px;
+    padding-right: 40px;
   }
 }
