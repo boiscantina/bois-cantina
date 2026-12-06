@@ -340,8 +340,10 @@ export default function BurgerMenuDrawer({
     );
   };
 
-  // Totales
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+  // Totales (1 promo cuenta como 2 burgers reales)
+  const totalBurgers = cart.reduce((sum, item) => sum + item.quantity * (item.isPromo ? 2 : 1), 0);
+  const totalItems = totalBurgers;
+  const hasPromoInCart = cart.some((item) => item.isPromo);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   // Link formateado para WhatsApp con modalidad, dirección y forma de pago
@@ -649,29 +651,33 @@ export default function BurgerMenuDrawer({
               </div>
             </div>
 
-            {/* PIE COMPACTO EN PASO 1: NO TAPA LA CARTA */}
+            {/* PIE COMPACTO EN PASO 1: RESUMEN A LA IZQUIERDA + BOTÓN CONTINUAR A LA DERECHA */}
             <footer className="drawer-footer drawer-footer-compact">
               {cart.length > 0 ? (
-                <button
-                  type="button"
-                  className="btn-drawer-continue-step"
-                  onClick={() => setStep('checkout')}
-                >
-                  <div className="btn-continue-left">
-                    <span className="btn-continue-count">{totalItems}</span>
-                    <div className="btn-checkout-text">
-                      <span className="checkout-main">Continuar pedido</span>
-                      <span className="checkout-total">
-                        Elegir entrega y pago · ${totalPrice.toLocaleString('es-AR')}
-                      </span>
-                    </div>
+                <div className="drawer-footer-split-bar">
+                  <div className="drawer-footer-summary">
+                    <span className="drawer-footer-count-line">
+                      🍔 {totalBurgers} {totalBurgers === 1 ? 'burger' : 'burgers'}
+                      {hasPromoInCart && <em className="drawer-footer-promo-tag">· con promo</em>}
+                    </span>
+                    <strong className="drawer-footer-total-price">
+                      ${totalPrice.toLocaleString('es-AR')}
+                    </strong>
                   </div>
-                  <ArrowRight size={20} className="arrow-icon" />
-                </button>
+
+                  <button
+                    type="button"
+                    className="btn-drawer-continue-pill"
+                    onClick={() => setStep('checkout')}
+                  >
+                    <span>Continuar</span>
+                    <ArrowRight size={18} />
+                  </button>
+                </div>
               ) : (
                 <div className="drawer-empty-cart">
                   <ShoppingBag size={22} className="empty-icon" />
-                  <span>Tocá <strong>+ Agregar</strong> en la burger que te guste para armar tu pedido.</span>
+                  <span>Tocá <strong>+ Agregar al pedido</strong> en la burger que te guste.</span>
                 </div>
               )}
             </footer>

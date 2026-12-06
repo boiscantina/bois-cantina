@@ -1670,9 +1670,9 @@ export default function App() {
         </div>
       )}
 
-      {/* PASTILLA FLOTANTE DEL PEDIDO CON PERSONALIDAD VIVA */}
+      {/* PASTILLA FLOTANTE DEL PEDIDO CON PERSONALIDAD VIVA (1 PROMO = 2 BURGERS) */}
       {!isBurgerDrawerOpen && (burgerCart.length > 0 || isHeaderScrolled) && (() => {
-        const totalQty = burgerCart.reduce((s, i) => s + i.quantity, 0);
+        const totalQty = burgerCart.reduce((s, i) => s + i.quantity * (i.isPromo ? 2 : 1), 0);
         const totalAmt = burgerCart.reduce((s, i) => s + i.price * i.quantity, 0);
         const pillMessage =
           totalQty === 0

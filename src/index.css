@@ -8482,3 +8482,69 @@ a {
   font-weight: 800;
   color: #ffffff;
 }
+
+/* Barra dividida de pie en Paso 1: Resumen (burgers + total) | Botón Continuar */
+.drawer-footer-split-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+}
+
+.drawer-footer-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drawer-footer-count-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--bois-sage);
+  white-space: nowrap;
+}
+
+.drawer-footer-promo-tag {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #bbf7d0;
+}
+
+.drawer-footer-total-price {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.btn-drawer-continue-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border: 1.5px solid rgba(187, 247, 208, 0.75);
+  border-radius: 12px;
+  padding: 12px 22px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.42);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-drawer-continue-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(22, 163, 74, 0.55);
+}
