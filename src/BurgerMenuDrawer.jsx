@@ -393,13 +393,17 @@ export default function BurgerMenuDrawer({
   const stepperBar = (
     <div className="drawer-stepper-bar" aria-label="Progreso del pedido">
       <div className="drawer-stepper-labels">
+        <span className="drawer-step-pill is-done is-static">
+          <span className="drawer-step-num">✓</span>
+          <span>Tentarte</span>
+        </span>
         <button
           type="button"
           className={`drawer-step-pill ${step === 'catalog' ? 'is-current' : 'is-done'}`}
           onClick={() => setStep('catalog')}
         >
-          <span className="drawer-step-num">{step === 'checkout' ? '✓' : '1'}</span>
-          <span>Elegí tus burgers</span>
+          <span className="drawer-step-num">{step === 'checkout' ? '✓' : '2'}</span>
+          <span>Elegí</span>
         </button>
         <button
           type="button"
@@ -409,8 +413,8 @@ export default function BurgerMenuDrawer({
           }}
           disabled={cart.length === 0}
         >
-          <span className="drawer-step-num">2</span>
-          <span>Pedido &amp; Entrega</span>
+          <span className="drawer-step-num">3</span>
+          <span>Confirmá</span>
         </button>
       </div>
       <div className="drawer-stepper-track" aria-hidden="true">
