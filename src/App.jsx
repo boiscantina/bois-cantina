@@ -1256,7 +1256,7 @@ export default function App() {
               <div className="about-text-col">
                 <div className="about-brand-badge">
                   <img
-                    src={SITE_CONFIG.logos.fullCream}
+                    src={SITE_CONFIG.logos.fullBlue}
                     alt="BOIS café & cantina"
                     className="about-logo-cream"
                   />

@@ -9130,3 +9130,128 @@ a {
     padding: 22px 18px 18px;
   }
 }
+
+/* ==========================================================================
+   SISTEMA EDITORIAL DE BANDAS FULL-WIDTH ALTERNADAS (SIN CAJAS DENTRO DE CAJAS)
+   Hero -> Crema -> Blanco -> Crema -> Azul BOIS -> Salvia/Crema -> Blanco -> Crema/Mapa -> Footer
+   ========================================================================== */
+
+/* 1. Menú del Día: Banda Blanca full-width (sin caja contenedora) */
+.daily-menu-section {
+  background: #ffffff;
+  border-top: 1px solid rgba(26, 72, 97, 0.08);
+  border-bottom: 1px solid rgba(26, 72, 97, 0.08);
+}
+
+.daily-menu-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* 2. Reseñas: Banda Crema limpia (contrasta con tarjetas blancas) */
+.reviews-section.reviews-section-editorial {
+  background: var(--bg-page);
+  border: none;
+}
+
+/* 3. Cumpleaños & Grupos: Banda Azul BOIS full-width de borde a borde */
+.quick-order-section {
+  background: linear-gradient(160deg, var(--bois-blue) 0%, var(--bois-blue-deep) 100%);
+}
+
+.quick-order-banner {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* 4. Sobre BOIS: Banda Salvia/Crema editorial con texto en Azul BOIS (rompe el doble azul) */
+.about-section {
+  background: linear-gradient(180deg, #eff2dc 0%, var(--bg-page) 100%);
+}
+
+.about-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.about-eyebrow {
+  background: rgba(26, 72, 97, 0.09);
+  color: var(--bois-blue);
+  border-color: rgba(26, 72, 97, 0.16);
+}
+
+.about-title {
+  color: var(--bois-blue);
+}
+
+.about-intro {
+  color: var(--text-secondary);
+}
+
+.about-paragraph {
+  color: var(--text-secondary);
+}
+
+.about-card .text-highlight {
+  color: var(--bois-blue);
+}
+
+.about-moment-icon {
+  background: #ffffff;
+  color: var(--bois-blue);
+  border: 1px solid rgba(26, 72, 97, 0.14);
+  box-shadow: 0 4px 12px rgba(18, 52, 71, 0.06);
+}
+
+/* 5. Horarios & Dudas rápidas: Banda Blanca full-width (sin doble caja contenedora) */
+.schedule-faq-section {
+  background: #ffffff;
+  border-top: 1px solid rgba(26, 72, 97, 0.08);
+  border-bottom: 1px solid rgba(26, 72, 97, 0.08);
+}
+
+.schedule-faq-grid {
+  gap: 52px;
+}
+
+.schedule-box,
+.faq-box {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.faq-box {
+  padding-top: 44px;
+  border-top: 1px solid rgba(26, 72, 97, 0.1);
+}
+
+@media (max-width: 768px) {
+  .daily-menu-card,
+  .quick-order-banner,
+  .about-card,
+  .schedule-box,
+  .faq-box {
+    padding: 0;
+  }
+
+  .schedule-faq-grid {
+    gap: 38px;
+  }
+
+  .faq-box {
+    padding-top: 34px;
+  }
+}
