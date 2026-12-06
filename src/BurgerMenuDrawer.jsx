@@ -432,9 +432,6 @@ export default function BurgerMenuDrawer({
                   <span>Carta Oficial · Todas con fritas</span>
                 </span>
                 <h2 className="drawer-title">Armá tu pedido</h2>
-                <p className="drawer-subtitle">
-                  Elegí las burgers que quieras y tocá Continuar al terminar
-                </p>
               </>
             )}
           </div>
@@ -480,10 +477,10 @@ export default function BurgerMenuDrawer({
         {step === 'catalog' ? (
           <>
             <div className="drawer-body">
-              <div className="drawer-info-pill">
+              <div className="drawer-info-pill drawer-info-pill-slim">
                 <span className="drawer-info-dot" />
                 <span>
-                  Disponible <strong>medallón veggie</strong> y <strong>pan sin TACC</strong>. Aclaralo en el siguiente paso.
+                  <strong>Medallón veggie</strong> y <strong>pan sin TACC</strong> disponibles (aclaralo al confirmar).
                 </span>
               </div>
 
@@ -535,7 +532,8 @@ export default function BurgerMenuDrawer({
                     selectedSizes[burger.id] ||
                     burger.defaultSize ||
                     Object.keys(burger.prices)[0];
-                  const currentPrice = burger.prices[currentSize] || Object.values(burger.prices)[0];
+                  const itemKey = `${burger.id}_${currentSize}`;
+                  const cartItem = cart.find((i) => i.key === itemKey);
                   const isAdded = addedAnimationId === burger.id;
 
                   return (
@@ -545,7 +543,7 @@ export default function BurgerMenuDrawer({
                       className={`drawer-burger-card drawer-burger-card-2tier ${activeBurgerId === burger.id ? 'is-focused' : ''}`}
                       onClick={() => setActiveBurgerId(burger.id)}
                     >
-                      {/* NIVEL 1: Foto + Nombre, Precio e Ingredientes en 2 columnas */}
+                      {/* NIVEL 1: Foto + Nombre e Ingredientes en 2 columnas */}
                       <div className="drawer-burger-top-tier">
                         <div className="drawer-burger-img-box">
                           <img
@@ -570,49 +568,80 @@ export default function BurgerMenuDrawer({
                         </div>
                       </div>
 
-                      {/* NIVEL 2: Tamaño en 1 sola fila + Botón Agregar a ancho completo */}
+                      {/* NIVEL 2: Tamaños en 1 sola fila + Botón Agregar o Stepper en vivo */}
                       <div className="drawer-burger-bottom-tier">
-                        <div className="drawer-size-selector">
-                          <span className="drawer-size-label">Tamaño:</span>
-                          <div className="drawer-size-pills drawer-size-pills-row">
-                            {Object.entries(burger.prices).map(([sizeKey, sizePrice]) => {
-                              const isActive = currentSize === sizeKey;
-                              return (
-                                <button
-                                  key={sizeKey}
-                                  type="button"
-                                  className={`drawer-size-pill ${isActive ? 'is-active' : ''}`}
-                                  onClick={() => handleSizeChange(burger.id, sizeKey)}
-                                >
-                                  <span className="size-name">
-                                    {sizeKey.charAt(0).toUpperCase() + sizeKey.slice(1)}
-                                  </span>
-                                  <span className="size-price">
-                                    ${sizePrice.toLocaleString('es-AR')}
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
+                        <div className="drawer-size-pills drawer-size-pills-row">
+                          {Object.entries(burger.prices).map(([sizeKey, sizePrice]) => {
+                            const isActive = currentSize === sizeKey;
+                            return (
+                              <button
+                                key={sizeKey}
+                                type="button"
+                                className={`drawer-size-pill ${isActive ? 'is-active' : ''}`}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleSizeChange(burger.id, sizeKey);
+                                }}
+                              >
+                                <span className="size-name">
+                                  {sizeKey.charAt(0).toUpperCase() + sizeKey.slice(1)}
+                                </span>
+                                <span className="size-price">
+                                  ${sizePrice.toLocaleString('es-AR')}
+                                </span>
+                              </button>
+                            );
+                          })}
                         </div>
 
-                        <button
-                          type="button"
-                          className={`btn-drawer-add ${isAdded ? 'is-added' : ''}`}
-                          onClick={() => addToCart(burger)}
-                        >
-                          {isAdded ? (
-                            <>
-                              <Check size={16} />
-                              <span>¡Agregada al pedido!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus size={16} />
-                              <span>Agregar al pedido</span>
-                            </>
-                          )}
-                        </button>
+                        {cartItem ? (
+                          <div
+                            className="drawer-card-qty-stepper"
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`Cantidad de ${burger.name} ${currentSize}`}
+                          >
+                            <button
+                              type="button"
+                              className="btn-drawer-stepper"
+                              onClick={() => updateQuantity(cartItem.key, -1)}
+                              aria-label="Quitar una unidad"
+                            >
+                              {cartItem.quantity === 1 ? <Trash2 size={15} /> : <Minus size={15} />}
+                            </button>
+                            <span className="drawer-stepper-status">
+                              <strong>{cartItem.quantity}</strong> en tu pedido
+                            </span>
+                            <button
+                              type="button"
+                              className="btn-drawer-stepper is-plus"
+                              onClick={() => addToCart(burger)}
+                              aria-label="Sumar otra unidad"
+                            >
+                              <Plus size={15} />
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            className={`btn-drawer-add ${isAdded ? 'is-added' : ''}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addToCart(burger);
+                            }}
+                          >
+                            {isAdded ? (
+                              <>
+                                <Check size={16} />
+                                <span>¡Agregada al pedido!</span>
+                              </>
+                            ) : (
+                              <>
+                                <Plus size={16} />
+                                <span>Agregar al pedido</span>
+                              </>
+                            )}
+                          </button>
+                        )}
                       </div>
                     </article>
                   );
