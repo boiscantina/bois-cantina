@@ -8782,3 +8782,104 @@ a {
     gap: 22px;
   }
 }
+
+/* Aire editorial unificado en el resto de secciones y en el menú hamburguesa */
+.daily-menu-card {
+  padding: 36px 34px;
+  gap: 28px;
+}
+
+.daily-menu-top {
+  gap: 26px;
+}
+
+.quick-order-banner {
+  padding: 36px 34px;
+  gap: 28px;
+}
+
+.about-card {
+  padding: 40px 36px;
+}
+
+.about-intro {
+  margin-bottom: 26px;
+}
+
+.about-moments-list {
+  gap: 18px;
+}
+
+.schedule-faq-grid {
+  gap: 28px;
+}
+
+.schedule-box,
+.faq-box {
+  padding: 32px 28px;
+}
+
+.faq-list {
+  gap: 10px;
+}
+
+.site-footer.site-footer-editorial {
+  padding: 64px 0 32px;
+}
+
+.footer-editorial-grid {
+  gap: 40px;
+}
+
+.footer-legal-bar {
+  margin-top: 42px;
+  padding-top: 22px;
+}
+
+/* Aire editorial dentro del Menú Hamburguesa (SiteNavDrawer) */
+.site-nav-drawer.site-nav-drawer-dark .site-nav-header {
+  padding: 18px 20px 14px;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-body {
+  padding: 16px 18px 20px;
+  gap: 18px;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-list {
+  gap: 5px;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-item {
+  padding: 10px 12px;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-footer {
+  padding: 14px 18px 18px;
+  gap: 11px;
+}
+
+@media (max-width: 768px) {
+  .daily-menu-card,
+  .quick-order-banner {
+    padding: 26px 20px;
+    gap: 22px;
+  }
+
+  .about-card {
+    padding: 28px 20px;
+  }
+
+  .schedule-box,
+  .faq-box {
+    padding: 24px 18px;
+  }
+
+  .site-footer.site-footer-editorial {
+    padding: 48px 0 26px;
+  }
+
+  .footer-editorial-grid {
+    gap: 28px;
+  }
+}
