@@ -66,6 +66,7 @@ export default function BurgerMenuDrawer({
   setCart,
   selectedBurgerIdToFocus = null,
   initialStep = 'catalog',
+  onItemAdded = null,
 }) {
   // Paso actual dentro del drawer: 'catalog' (elegir burgers) o 'checkout' (confirmar entrega/pago)
   const [step, setStep] = useState('catalog');
@@ -145,6 +146,7 @@ export default function BurgerMenuDrawer({
     });
 
     setAddedAnimationId(promo.id);
+    if (onItemAdded) onItemAdded(`¡Sumaste Promo ${promo.name}!`);
     setTimeout(() => {
       setAddedAnimationId(null);
     }, 1100);
@@ -309,6 +311,10 @@ export default function BurgerMenuDrawer({
 
     // Feedback visual
     setAddedAnimationId(burger.id);
+    if (onItemAdded) {
+      const sizeLabel = size.charAt(0).toUpperCase() + size.slice(1);
+      onItemAdded(`¡Sumaste ${burger.name} ${sizeLabel}!`);
+    }
     setTimeout(() => {
       setAddedAnimationId(null);
     }, 1100);
@@ -441,6 +447,34 @@ export default function BurgerMenuDrawer({
             <X size={20} />
           </button>
         </header>
+
+        {/* INDICADOR DE PROGRESO VISUAL (PASO 1 DE 2 -> PASO 2 DE 2) */}
+        <div className="drawer-stepper-bar" aria-label="Progreso del pedido">
+          <div className="drawer-stepper-labels">
+            <button
+              type="button"
+              className={`drawer-step-pill ${step === 'catalog' ? 'is-current' : 'is-done'}`}
+              onClick={() => setStep('catalog')}
+            >
+              <span className="drawer-step-num">{step === 'checkout' ? '✓' : '1'}</span>
+              <span>Elegí tus burgers</span>
+            </button>
+            <button
+              type="button"
+              className={`drawer-step-pill ${step === 'checkout' ? 'is-current' : ''}`}
+              onClick={() => {
+                if (cart.length > 0) setStep('checkout');
+              }}
+              disabled={cart.length === 0}
+            >
+              <span className="drawer-step-num">2</span>
+              <span>Entrega y WhatsApp</span>
+            </button>
+          </div>
+          <div className="drawer-stepper-track" aria-hidden="true">
+            <div className={`drawer-stepper-fill ${step === 'checkout' ? 'is-step-2' : 'is-step-1'}`} />
+          </div>
+        </div>
 
         {/* PASO 1: CARTA COMPLETA SIN OBSTRUCCIONES */}
         {step === 'catalog' ? (
@@ -781,6 +815,26 @@ export default function BurgerMenuDrawer({
                     );
                   })}
                 </div>
+
+                {/* TIP INTELIGENTE DE AHORRO CON LA PROMO DE HOY (SI LLEVA 1 BURGER Y SIN PROMO) */}
+                {totalItems === 1 && !cart.some((i) => i.isPromo) && todayPromos.length > 0 && (
+                  <div className="checkout-promo-upsell">
+                    <div className="checkout-promo-upsell-text">
+                      <span className="checkout-promo-upsell-kicker">🔥 ¿Sabías? Promo de hoy {todayDayLabel}</span>
+                      <strong>
+                        {todayPromos[0].name} (2 dobles con papas) por ${todayPromos[0].price.toLocaleString('es-AR')}
+                      </strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-checkout-upsell-add"
+                      onClick={() => addPromoToCart(todayPromos[0])}
+                    >
+                      <Plus size={13} />
+                      <span>Sumar promo</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* 2. Modalidad: Delivery o Pasar a retirar */}

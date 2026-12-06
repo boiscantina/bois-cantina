@@ -152,6 +152,10 @@ export default function App() {
   const [userLikedReviews, setUserLikedReviews] = useState({});
   const [activeInlineBurgerId, setActiveInlineBurgerId] = useState(null);
   const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
+  const [cartToast, setCartToast] = useState(null);
+  const [cartPulse, setCartPulse] = useState(false);
+  const toastTimerRef = useRef(null);
+  const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
   const burgersSectionRef = useRef(null);
@@ -168,6 +172,15 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  const showCartToast = (label) => {
+    setCartToast({ id: Date.now(), label });
+    setCartPulse(true);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setCartToast(null), 2100);
+    pulseTimerRef.current = setTimeout(() => setCartPulse(false), 450);
+  };
+
   const handleInlineSizeChange = (burgerId, size) => {
     setActiveInlineBurgerId(burgerId);
     setSelectedBurgerSizes((prev) => ({ ...prev, [burgerId]: size }));
@@ -178,6 +191,8 @@ export default function App() {
     const size = selectedBurgerSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
     const price = burger.prices[size];
     const itemKey = `${burger.id}_${size}`;
+    const sizeLabel = size.charAt(0).toUpperCase() + size.slice(1);
+    showCartToast(`¡Sumaste ${burger.name} ${sizeLabel}!`);
 
     trackEvent('add_to_cart', {
       currency: 'ARS',
@@ -230,21 +245,30 @@ export default function App() {
     );
   };
 
-  // Promo del día automática según el día de la semana en Argentina
+  // Contexto horario y Promo del día automática según la hora real en Mar del Plata / Argentina
   const argDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-  const todayArgDayIndex = (() => {
+  const argClock = (() => {
     try {
       const arStr = new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' });
-      return new Date(arStr).getDay();
+      const d = new Date(arStr);
+      return { day: d.getDay(), totalMins: d.getHours() * 60 + d.getMinutes() };
     } catch {
-      return new Date().getDay();
+      const d = new Date();
+      return { day: d.getDay(), totalMins: d.getHours() * 60 + d.getMinutes() };
     }
   })();
+  const todayArgDayIndex = argClock.day;
   const todayDayLabel = argDayNames[todayArgDayIndex];
   const todayPromos = (SITE_CONFIG.dailyBurgerPromos && SITE_CONFIG.dailyBurgerPromos[todayArgDayIndex]) || [];
+  const isDailyMenuServingNow =
+    argClock.day >= 1 && argClock.day <= 6 && argClock.totalMins >= 660 && argClock.totalMins < 930;
+  const isDeliveryLiveNow =
+    (argClock.day >= 1 && argClock.day <= 6 && argClock.totalMins >= 720 && argClock.totalMins < 930) ||
+    (argClock.totalMins >= 1140 && argClock.totalMins < 1410);
 
   const addPromoInline = (promo) => {
     const itemKey = promo.id;
+    showCartToast(`¡Sumaste Promo ${promo.name}!`);
     trackEvent('add_to_cart', {
       currency: 'ARS',
       value: promo.price,
@@ -540,9 +564,16 @@ export default function App() {
             <div className="burgers-delivery-top-split">
               {/* IZQUIERDA: TÍTULO, DESCRIPCIÓN Y DIFERENCIALES */}
               <div className="burgers-delivery-intro-col">
-                <span className="section-eyebrow">
-                  <Sparkles size={14} /> {SITE_CONFIG.burgersSection.eyebrow}
-                </span>
+                <div className="section-eyebrow-live-row">
+                  <span className="section-eyebrow">
+                    <Sparkles size={14} /> {SITE_CONFIG.burgersSection.eyebrow}
+                  </span>
+                  {isDeliveryLiveNow && (
+                    <span className="section-live-context-pill is-hot">
+                      🔥 La plancha está prendida · Delivery activo
+                    </span>
+                  )}
+                </div>
                 <h2 className="section-title burgers-split-title">
                   {SITE_CONFIG.burgersSection.title.split('\n').map((line, i) => (
                     <span key={i} className="hero-title-line">
@@ -840,9 +871,16 @@ export default function App() {
             <div className="daily-menu-card">
               <div className="daily-menu-top">
                 <div className="daily-menu-intro">
-                  <span className="section-eyebrow">
-                    <Clock size={14} /> {SITE_CONFIG.dailyMenuSection.eyebrow}
-                  </span>
+                  <div className="section-eyebrow-live-row">
+                    <span className="section-eyebrow">
+                      <Clock size={14} /> {SITE_CONFIG.dailyMenuSection.eyebrow}
+                    </span>
+                    {isDailyMenuServingNow && (
+                      <span className="section-live-context-pill is-serving">
+                        <span className="live-dot" /> Sirviendo ahora
+                      </span>
+                    )}
+                  </div>
                   <h2 className="section-title daily-menu-title">
                     {SITE_CONFIG.dailyMenuSection.title}
                   </h2>
@@ -1624,32 +1662,49 @@ export default function App() {
         </div>
       </footer>
 
-      {/* PASTILLA FLOTANTE DEL PEDIDO (VACÍA AL DESLIZAR O ACTIVA AL AGREGAR BURGERS) */}
-      {!isBurgerDrawerOpen && (burgerCart.length > 0 || isHeaderScrolled) && (
-        <button
-          type="button"
-          className={`floating-cart-pill ${burgerCart.length === 0 ? 'is-empty' : ''}`}
-          onClick={() => {
-            setDrawerFocusBurgerId(null);
-            setDrawerInitialStep(burgerCart.length > 0 ? 'checkout' : 'catalog');
-            setIsBurgerDrawerOpen(true);
-          }}
-          aria-label={burgerCart.length > 0 ? 'Ver mi pedido acumulado' : 'Mi pedido (vacío)'}
-        >
-          <div className="floating-cart-badge">
-            <ShoppingBag size={18} />
-            <span>{burgerCart.reduce((s, i) => s + i.quantity, 0)}</span>
-          </div>
-          <span className="floating-cart-text">
-            {burgerCart.length > 0 ? 'Ver mi pedido' : 'Mi pedido'}
-          </span>
-          <span className="floating-cart-price">
-            {burgerCart.length > 0
-              ? `$${burgerCart.reduce((s, i) => s + i.price * i.quantity, 0).toLocaleString('es-AR')}`
-              : 'Vacío'}
-          </span>
-        </button>
+      {/* TOAST SUTIL DE CONFIRMACIÓN AL AGREGAR UNA BURGER O PROMO */}
+      {cartToast && (
+        <div key={cartToast.id} className="cart-toast-pill" role="status" aria-live="polite">
+          <span className="cart-toast-check" aria-hidden="true">✓</span>
+          <span>{cartToast.label}</span>
+        </div>
       )}
+
+      {/* PASTILLA FLOTANTE DEL PEDIDO CON PERSONALIDAD VIVA */}
+      {!isBurgerDrawerOpen && (burgerCart.length > 0 || isHeaderScrolled) && (() => {
+        const totalQty = burgerCart.reduce((s, i) => s + i.quantity, 0);
+        const totalAmt = burgerCart.reduce((s, i) => s + i.price * i.quantity, 0);
+        const pillMessage =
+          totalQty === 0
+            ? 'Tentate con una burger'
+            : totalQty === 1
+            ? '¡Qué buena elección!'
+            : totalQty === 2
+            ? '¡Ya se armó el plan!'
+            : '¡Sale juntada épica!';
+
+        return (
+          <button
+            type="button"
+            className={`floating-cart-pill ${totalQty === 0 ? 'is-empty' : ''} ${cartPulse ? 'is-pulsing' : ''}`}
+            onClick={() => {
+              setDrawerFocusBurgerId(null);
+              setDrawerInitialStep(totalQty > 0 ? 'checkout' : 'catalog');
+              setIsBurgerDrawerOpen(true);
+            }}
+            aria-label={totalQty > 0 ? `${pillMessage} — Ver mi pedido` : 'Tentate con una burger'}
+          >
+            <div className="floating-cart-badge">
+              <ShoppingBag size={18} />
+              <span>{totalQty}</span>
+            </div>
+            <span className="floating-cart-text">{pillMessage}</span>
+            <span className="floating-cart-price">
+              {totalQty > 0 ? `$${totalAmt.toLocaleString('es-AR')}` : 'Elegir'}
+            </span>
+          </button>
+        );
+      })()}
 
       {/* MENÚ DE NAVEGACIÓN DE SECCIONES (DRAWER OFF-CANVAS HAMBURGUESA) */}
       <SiteNavDrawer
@@ -1671,6 +1726,7 @@ export default function App() {
         setCart={setBurgerCart}
         selectedBurgerIdToFocus={drawerFocusBurgerId}
         initialStep={drawerInitialStep}
+        onItemAdded={showCartToast}
       />
 
       {/* LIGHTBOX DE GALERÍA DEL LUGAR */}
