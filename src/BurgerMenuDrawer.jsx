@@ -417,11 +417,10 @@ export default function BurgerMenuDrawer({
               </>
             ) : (
               <>
-                <span className="drawer-badge">
-                  <Flame size={13} />
-                  <span>Carta Oficial · Todas con fritas</span>
-                </span>
                 <h2 className="drawer-title">Armá tu pedido</h2>
+                <p className="drawer-subtitle">
+                  Todas nuestras burgers salen con papas
+                </p>
               </>
             )}
           </div>
@@ -645,8 +644,7 @@ export default function BurgerMenuDrawer({
                 <div className="drawer-footer-split-bar">
                   <div className="drawer-footer-summary">
                     <span className="drawer-footer-count-line">
-                      🍔 {totalBurgers} {totalBurgers === 1 ? 'burger' : 'burgers'}
-                      {hasPromoInCart && <em className="drawer-footer-promo-tag">· con promo</em>}
+                      🍔 {totalBurgers} {totalBurgers === 1 ? 'burger' : 'burgers'} con papas
                     </span>
                     <strong className="drawer-footer-total-price">
                       ${totalPrice.toLocaleString('es-AR')}
