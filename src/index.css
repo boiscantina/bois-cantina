@@ -9272,3 +9272,186 @@ a {
     padding-right: 40px;
   }
 }
+
+/* ==========================================================================
+   EJE VERTICAL CENTRADO UNIFICADO EN TODAS LAS SECCIONES (ESTILO APPLE)
+   ========================================================================== */
+
+/* 1. Burgers: intro centrada en PC y mobile */
+.burgers-delivery-intro-col {
+  align-items: center;
+  text-align: center;
+}
+
+.burgers-delivery-intro-col .section-eyebrow-live-row {
+  justify-content: center;
+}
+
+.burgers-split-title,
+.burgers-split-lead {
+  text-align: center;
+}
+
+.burgers-delivery-lead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 640px;
+}
+
+@media (min-width: 901px) {
+  .burgers-specs-pills {
+    justify-content: center;
+  }
+}
+
+/* 2. Menú del Día: encabezado centrado */
+.daily-menu-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.daily-menu-intro .section-eyebrow-live-row {
+  justify-content: center;
+}
+
+/* 3. Reseñas: encabezado centrado + bloque 4.9★ equilibrado debajo */
+.reviews-header-layout.reviews-header-editorial {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.reviews-header-editorial .reviews-header-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 700px;
+}
+
+.reviews-header-editorial .reviews-eyebrow-row,
+.reviews-header-editorial .reviews-consensus-chips {
+  justify-content: center;
+}
+
+.reviews-score-hero-card.reviews-score-editorial {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 640px;
+  padding: 18px 24px;
+}
+
+.reviews-score-hero-card.reviews-score-editorial .reviews-score-actions {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* 4. Cumpleaños & Grupos: stack centrado (BS -> título -> descripción -> CTA -> galería) */
+.quick-order-top-row {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.quick-order-text {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  max-width: 680px;
+}
+
+.quick-order-text .banner-mini-logo {
+  height: 36px;
+  width: auto;
+}
+
+.quick-order-text > div > strong {
+  margin-bottom: 10px;
+}
+
+.quick-order-buttons {
+  justify-content: center;
+}
+
+/* 5. Sobre BOIS: cabecera centrada + 3 momentos prolijos en columna centrada */
+.about-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-brand-head {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.about-intro {
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 680px;
+}
+
+.about-moments-list {
+  width: 100%;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* 6. Horarios & Dudas rápidas: encabezados centrados */
+.schedule-box-header {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.schedule-box-title,
+.schedule-box-detail {
+  text-align: center;
+}
+
+.schedule-footer-row {
+  justify-content: center;
+}
+
+.faq-box > .section-eyebrow {
+  align-self: center;
+}
+
+.faq-list {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+@media (max-width: 680px) {
+  .reviews-score-hero-card.reviews-score-editorial {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    padding: 18px 18px;
+  }
+
+  .reviews-score-hero-card.reviews-score-editorial .reviews-score-actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
