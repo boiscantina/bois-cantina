@@ -8883,3 +8883,62 @@ a {
     gap: 28px;
   }
 }
+
+/* Menú Hamburguesa Minimalista (1 línea limpia por sección con divisores sutiles) */
+.site-nav-drawer.site-nav-drawer-dark .site-nav-list.site-nav-list-minimal {
+  gap: 0;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-list-minimal .site-nav-item {
+  padding: 0;
+  border-bottom: 1px solid rgba(252, 251, 228, 0.08);
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-list-minimal .site-nav-item:last-child {
+  border-bottom: none;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-link.site-nav-link-minimal {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, padding-left 0.16s ease;
+}
+
+.site-nav-drawer.site-nav-drawer-dark .site-nav-link.site-nav-link-minimal:hover {
+  background: rgba(252, 251, 228, 0.07);
+  padding-left: 14px;
+}
+
+.site-nav-minimal-icon {
+  color: var(--bois-sage);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.site-nav-link-minimal .site-nav-link-title {
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--bois-cream);
+  letter-spacing: -0.01em;
+}
+
+.site-nav-minimal-rating {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+}
+
+.site-nav-link-minimal .site-nav-chevron {
+  color: rgba(252, 251, 228, 0.42);
+  flex-shrink: 0;
+}

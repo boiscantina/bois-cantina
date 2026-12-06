@@ -47,46 +47,37 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
     {
       id: 'burgers',
       title: 'Hamburguesas',
-      subtitle: 'Armá tu pedido · 12 opciones con papas',
       icon: Beef,
-      badge: '12 Variedades',
     },
     {
       id: 'menu-del-dia',
       title: 'Menú del Día',
-      subtitle: 'Lun a Vie desde 11 hs · Salón $18.500 / Take Away $13.500',
       icon: Utensils,
-      badge: 'Lun a Vie',
     },
     {
       id: 'resenas',
       title: 'Reseñas en Google',
-      subtitle: `${SITE_CONFIG.googleRating.score}★ (+${SITE_CONFIG.googleRating.reviewsCount} reseñas verificadas)`,
       icon: Star,
       badge: `${SITE_CONFIG.googleRating.score}★`,
     },
     {
       id: 'cumples',
       title: 'Cumpleaños & Grupos',
-      subtitle: 'Reservas de mesas, salón & deck',
       icon: PartyPopper,
     },
     {
       id: 'sobre-bois',
       title: 'Sobre BOIS',
-      subtitle: 'Cafetería, cantina & barcito',
       icon: Coffee,
     },
     {
       id: 'horarios-faq',
       title: 'Horarios & Dudas',
-      subtitle: 'Turnos de salón, delivery y preguntas',
       icon: Clock,
     },
     {
       id: 'ubicacion',
-      title: 'Ubicación & Mapa',
-      subtitle: 'Tucumán 2900 (esq. Castelli 2000)',
+      title: 'Ubicación',
       icon: MapPin,
     },
   ];
@@ -147,9 +138,9 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
           </span>
         </div>
 
-        {/* Cuerpo scrolleable: Secciones + Mini Mapa */}
+        {/* Cuerpo scrolleable: Secciones minimalistas + Mini Mapa */}
         <nav className="site-nav-body" aria-label="Secciones de la página">
-          <ul className="site-nav-list">
+          <ul className="site-nav-list site-nav-list-minimal">
             {navItems.map((item) => {
               const IconComp = item.icon;
               return (
@@ -157,20 +148,13 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
                   <a
                     href={`#${item.id}`}
                     onClick={handleNavClick(item.id)}
-                    className="site-nav-link"
+                    className="site-nav-link site-nav-link-minimal"
                   >
-                    <div className="site-nav-link-icon-wrap">
-                      <IconComp size={17} />
-                    </div>
-                    <div className="site-nav-link-info">
-                      <div className="site-nav-link-title-row">
-                        <span className="site-nav-link-title">{item.title}</span>
-                        {item.badge && (
-                          <span className="site-nav-link-badge">{item.badge}</span>
-                        )}
-                      </div>
-                      <span className="site-nav-link-sub">{item.subtitle}</span>
-                    </div>
+                    <IconComp size={17} className="site-nav-minimal-icon" />
+                    <span className="site-nav-link-title">{item.title}</span>
+                    {item.badge && (
+                      <span className="site-nav-minimal-rating">{item.badge}</span>
+                    )}
                     <ChevronRight size={15} className="site-nav-chevron" />
                   </a>
                 </li>
