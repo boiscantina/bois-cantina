@@ -666,9 +666,19 @@ export default function BurgerMenuDrawer({
             <div className="drawer-body drawer-checkout-body">
               {/* 1. Resumen de burgers */}
               <div className="drawer-checkout-section">
-                <h3 className="drawer-checkout-section-title">
-                  Tu pedido ({totalItems} {totalItems === 1 ? 'burger' : 'burgers'})
-                </h3>
+                <div className="drawer-checkout-section-head">
+                  <h3 className="drawer-checkout-section-title">
+                    Tu pedido ({totalItems} {totalItems === 1 ? 'burger' : 'burgers'})
+                  </h3>
+                  <button
+                    type="button"
+                    className="btn-checkout-add-more"
+                    onClick={() => setStep('catalog')}
+                  >
+                    <Plus size={13} />
+                    <span>Seguir agregando</span>
+                  </button>
+                </div>
                 <div className="drawer-cart-items-list">
                   {cart.map((item) => {
                     const sizeDisplay = item.size.charAt(0).toUpperCase() + item.size.slice(1);
@@ -969,15 +979,6 @@ export default function BurgerMenuDrawer({
                   <span>Enviar por WhatsApp</span>
                 </a>
               </div>
-
-              <button
-                type="button"
-                className="btn-drawer-back-minimal"
-                onClick={() => setStep('catalog')}
-              >
-                <ArrowLeft size={13} />
-                <span>Seguir agregando burgers</span>
-              </button>
             </footer>
           </>
         )}
