@@ -390,6 +390,35 @@ export default function BurgerMenuDrawer({
 
   if (!isOpen) return null;
 
+  const stepperBar = (
+    <div className="drawer-stepper-bar" aria-label="Progreso del pedido">
+      <div className="drawer-stepper-labels">
+        <button
+          type="button"
+          className={`drawer-step-pill ${step === 'catalog' ? 'is-current' : 'is-done'}`}
+          onClick={() => setStep('catalog')}
+        >
+          <span className="drawer-step-num">{step === 'checkout' ? '✓' : '1'}</span>
+          <span>Elegí tus burgers</span>
+        </button>
+        <button
+          type="button"
+          className={`drawer-step-pill ${step === 'checkout' ? 'is-current' : ''}`}
+          onClick={() => {
+            if (cart.length > 0) setStep('checkout');
+          }}
+          disabled={cart.length === 0}
+        >
+          <span className="drawer-step-num">2</span>
+          <span>Pedido &amp; Entrega</span>
+        </button>
+      </div>
+      <div className="drawer-stepper-track" aria-hidden="true">
+        <div className={`drawer-stepper-fill ${step === 'checkout' ? 'is-step-2' : 'is-step-1'}`} />
+      </div>
+    </div>
+  );
+
   return (
     <div className="drawer-overlay" onClick={onClose} aria-modal="true" role="dialog">
       <div
@@ -425,34 +454,6 @@ export default function BurgerMenuDrawer({
             <X size={20} />
           </button>
         </header>
-
-        {/* INDICADOR DE PROGRESO VISUAL (PASO 1 DE 2 -> PASO 2 DE 2) */}
-        <div className="drawer-stepper-bar" aria-label="Progreso del pedido">
-          <div className="drawer-stepper-labels">
-            <button
-              type="button"
-              className={`drawer-step-pill ${step === 'catalog' ? 'is-current' : 'is-done'}`}
-              onClick={() => setStep('catalog')}
-            >
-              <span className="drawer-step-num">{step === 'checkout' ? '✓' : '1'}</span>
-              <span>Elegí tus burgers</span>
-            </button>
-            <button
-              type="button"
-              className={`drawer-step-pill ${step === 'checkout' ? 'is-current' : ''}`}
-              onClick={() => {
-                if (cart.length > 0) setStep('checkout');
-              }}
-              disabled={cart.length === 0}
-            >
-              <span className="drawer-step-num">2</span>
-              <span>Entrega y WhatsApp</span>
-            </button>
-          </div>
-          <div className="drawer-stepper-track" aria-hidden="true">
-            <div className={`drawer-stepper-fill ${step === 'checkout' ? 'is-step-2' : 'is-step-1'}`} />
-          </div>
-        </div>
 
         {/* PASO 1: CARTA COMPLETA SIN OBSTRUCCIONES */}
         {step === 'catalog' ? (
@@ -630,7 +631,8 @@ export default function BurgerMenuDrawer({
               </div>
             </div>
 
-            {/* PIE COMPACTO EN PASO 1: RESUMEN A LA IZQUIERDA + BOTÓN CONTINUAR A LA DERECHA */}
+            {/* BARRA DE PASOS + PIE COMPACTO EN PASO 1 */}
+            {stepperBar}
             <footer className="drawer-footer drawer-footer-compact">
               {cart.length > 0 ? (
                 <div className="drawer-footer-split-bar">
@@ -938,7 +940,8 @@ export default function BurgerMenuDrawer({
               </div>
             </div>
 
-            {/* PIE EN PASO 2: MISMA BARRA DIVIDIDA QUE PASO 1 + BOTÓN WHATSAPP */}
+            {/* BARRA DE PASOS + PIE EN PASO 2 */}
+            {stepperBar}
             <footer className="drawer-footer drawer-footer-compact">
               <div className="drawer-footer-split-bar">
                 <div className="drawer-footer-summary">

@@ -8234,14 +8234,14 @@ a {
   flex-shrink: 0;
 }
 
-/* Barra de progreso de 2 pasos en el Drawer */
+/* Barra de progreso de 2 pasos justo arriba del pie del Drawer */
 .drawer-stepper-bar {
-  padding: 8px 20px 10px;
-  background: rgba(10, 29, 41, 0.65);
-  border-bottom: 1px solid rgba(252, 251, 228, 0.08);
+  padding: 8px 18px 8px;
+  background: rgba(10, 29, 41, 0.92);
+  border-top: 1px solid rgba(252, 251, 228, 0.12);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
