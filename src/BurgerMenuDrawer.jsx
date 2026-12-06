@@ -528,9 +528,6 @@ export default function BurgerMenuDrawer({
                         <div className="drawer-burger-details">
                           <div className="drawer-burger-top">
                             <h3 className="drawer-burger-name">{burger.name}</h3>
-                            <span className="drawer-burger-price">
-                              ${currentPrice.toLocaleString('es-AR')}
-                            </span>
                           </div>
 
                           <p className="drawer-burger-desc">
@@ -578,9 +575,7 @@ export default function BurgerMenuDrawer({
                           ) : (
                             <>
                               <Plus size={16} />
-                              <span>
-                                Agregar {currentSize.charAt(0).toUpperCase() + currentSize.slice(1)} · ${currentPrice.toLocaleString('es-AR')}
-                              </span>
+                              <span>Agregar al pedido</span>
                             </>
                           )}
                         </button>
