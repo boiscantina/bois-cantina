@@ -8607,3 +8607,22 @@ a {
   transform: translateY(-1.5px);
   filter: brightness(1.06);
 }
+
+.btn-drawer-continue-pill.btn-drawer-wa-pill {
+  max-width: 245px;
+  padding: 13px 18px;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.btn-drawer-continue-pill.btn-drawer-wa-pill svg {
+  animation: none;
+  flex-shrink: 0;
+}
+
+/* Tarjetas de cada burger en Paso 2 hermanadas visualmente con Paso 1 */
+.drawer-cart-item.drawer-cart-item-stacked {
+  background: rgba(252, 251, 228, 0.045);
+  border: 1px solid rgba(252, 251, 228, 0.13);
+  border-radius: 14px;
+}

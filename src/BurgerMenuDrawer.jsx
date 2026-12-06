@@ -936,40 +936,47 @@ export default function BurgerMenuDrawer({
               </div>
             </div>
 
-            {/* PIE EN PASO 2: BOTÓN FINAL ENVIAR A WHATSAPP */}
+            {/* PIE EN PASO 2: MISMA BARRA DIVIDIDA QUE PASO 1 + BOTÓN WHATSAPP */}
             <footer className="drawer-footer drawer-footer-compact">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-drawer-whatsapp-checkout"
-                onClick={() => {
-                  const purchaseItems = cart.map((item) => ({
-                    item_id: item.burgerId,
-                    item_name: item.name,
-                    item_variant: item.size,
-                    price: item.price,
-                    quantity: item.quantity,
-                  }));
-
-                  trackEvent('purchase', {
-                    transaction_id: `BOIS-${Date.now()}`,
-                    currency: 'ARS',
-                    value: totalPrice,
-                    items_count: totalItems,
-                    order_type: orderType,
-                    payment_method: paymentMethod,
-                    items: purchaseItems,
-                  });
-                }}
-              >
-                <MessageCircle size={22} className="wa-icon" />
-                <div className="btn-checkout-text">
-                  <span className="checkout-main">Enviar pedido por WhatsApp</span>
-                  <span className="checkout-total">Total: ${totalPrice.toLocaleString('es-AR')}</span>
+              <div className="drawer-footer-split-bar">
+                <div className="drawer-footer-summary">
+                  <span className="drawer-footer-count-line">
+                    🍔 {totalBurgers} {totalBurgers === 1 ? 'burger' : 'burgers'} con papas
+                  </span>
+                  <strong className="drawer-footer-total-price">
+                    ${totalPrice.toLocaleString('es-AR')}
+                  </strong>
                 </div>
-                <ArrowRight size={20} className="arrow-icon" />
-              </a>
+
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-drawer-continue-pill btn-drawer-wa-pill"
+                  onClick={() => {
+                    const purchaseItems = cart.map((item) => ({
+                      item_id: item.burgerId,
+                      item_name: item.name,
+                      item_variant: item.size,
+                      price: item.price,
+                      quantity: item.quantity,
+                    }));
+
+                    trackEvent('purchase', {
+                      transaction_id: `BOIS-${Date.now()}`,
+                      currency: 'ARS',
+                      value: totalPrice,
+                      items_count: totalItems,
+                      order_type: orderType,
+                      payment_method: paymentMethod,
+                      items: purchaseItems,
+                    });
+                  }}
+                >
+                  <MessageCircle size={18} />
+                  <span>Enviar por WhatsApp</span>
+                </a>
+              </div>
             </footer>
           </>
         )}
