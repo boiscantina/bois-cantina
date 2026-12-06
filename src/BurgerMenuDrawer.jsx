@@ -508,36 +508,42 @@ export default function BurgerMenuDrawer({
                     <article
                       key={burger.id}
                       id={`drawer-burger-${burger.id}`}
-                      className={`drawer-burger-card ${activeBurgerId === burger.id ? 'is-focused' : ''}`}
+                      className={`drawer-burger-card drawer-burger-card-2tier ${activeBurgerId === burger.id ? 'is-focused' : ''}`}
                       onClick={() => setActiveBurgerId(burger.id)}
                     >
-                      <div className="drawer-burger-img-box">
-                        <img
-                          src={burger.image}
-                          alt={burger.name}
-                          loading="lazy"
-                          className="drawer-burger-img"
-                        />
-                        {burger.isNew && (
-                          <span className="drawer-new-badge">★ NUEVA</span>
-                        )}
-                      </div>
-
-                      <div className="drawer-burger-details">
-                        <div className="drawer-burger-top">
-                          <h3 className="drawer-burger-name">{burger.name}</h3>
-                          <span className="drawer-burger-price">
-                            ${currentPrice.toLocaleString('es-AR')}
-                          </span>
+                      {/* NIVEL 1: Foto + Nombre, Precio e Ingredientes en 2 columnas */}
+                      <div className="drawer-burger-top-tier">
+                        <div className="drawer-burger-img-box">
+                          <img
+                            src={burger.image}
+                            alt={burger.name}
+                            loading="lazy"
+                            className="drawer-burger-img"
+                          />
+                          {burger.isNew && (
+                            <span className="drawer-new-badge">★ NUEVA</span>
+                          )}
                         </div>
 
-                        <p className="drawer-burger-desc">
-                          {formatBurgerIngredients(burger, currentSize)}
-                        </p>
+                        <div className="drawer-burger-details">
+                          <div className="drawer-burger-top">
+                            <h3 className="drawer-burger-name">{burger.name}</h3>
+                            <span className="drawer-burger-price">
+                              ${currentPrice.toLocaleString('es-AR')}
+                            </span>
+                          </div>
 
+                          <p className="drawer-burger-desc">
+                            {formatBurgerIngredients(burger, currentSize)}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* NIVEL 2: Tamaño en 1 sola fila + Botón Agregar a ancho completo */}
+                      <div className="drawer-burger-bottom-tier">
                         <div className="drawer-size-selector">
                           <span className="drawer-size-label">Tamaño:</span>
-                          <div className="drawer-size-pills">
+                          <div className="drawer-size-pills drawer-size-pills-row">
                             {Object.entries(burger.prices).map(([sizeKey, sizePrice]) => {
                               const isActive = currentSize === sizeKey;
                               return (

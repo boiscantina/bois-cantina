@@ -8075,3 +8075,86 @@ a {
   color: var(--bois-sage);
   font-weight: 700;
 }
+
+/* ==========================================================================
+   TARJETA DE BURGER EN 2 NIVELES DENTRO DEL DRAWER (ARMÁ TU PEDIDO)
+   Nivel 1: Foto + Título/Precio/Ingredientes | Nivel 2: Tamaños 1 fila + Agregar full-width
+   ========================================================================== */
+.drawer-burger-card.drawer-burger-card-2tier {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 13px;
+}
+
+.drawer-burger-top-tier {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.drawer-burger-top-tier .drawer-burger-img-box {
+  flex-shrink: 0;
+}
+
+.drawer-burger-top-tier .drawer-burger-details {
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.drawer-burger-top-tier .drawer-burger-desc {
+  margin-bottom: 0;
+}
+
+.drawer-burger-bottom-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid rgba(252, 251, 228, 0.1);
+}
+
+.drawer-burger-bottom-tier .drawer-size-selector {
+  margin-bottom: 0;
+}
+
+.drawer-size-pills.drawer-size-pills-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  width: 100%;
+}
+
+.drawer-size-pills-row .drawer-size-pill {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  padding: 7px 6px;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.drawer-burger-bottom-tier .btn-drawer-add {
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 440px) {
+  .drawer-size-pills-row .drawer-size-pill {
+    flex-direction: column;
+    gap: 1px;
+    padding: 6px 4px;
+  }
+
+  .drawer-size-pills-row .size-name {
+    font-size: 0.74rem;
+  }
+
+  .drawer-size-pills-row .size-price {
+    font-size: 0.72rem;
+  }
+}
