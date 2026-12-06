@@ -654,7 +654,7 @@ export default function BurgerMenuDrawer({
                     className="btn-drawer-continue-pill"
                     onClick={() => setStep('checkout')}
                   >
-                    <span>Continuar</span>
+                    <span>Continuar pedido</span>
                     <ArrowRight size={18} />
                   </button>
                 </div>
@@ -983,7 +983,7 @@ export default function BurgerMenuDrawer({
                   }}
                 >
                   <MessageCircle size={18} />
-                  <span>Enviar por WhatsApp</span>
+                  <span>Enviar pedido a BOIS</span>
                 </a>
               </div>
             </footer>
