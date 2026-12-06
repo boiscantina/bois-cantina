@@ -75,11 +75,6 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
       title: 'Horarios & Dudas',
       icon: Clock,
     },
-    {
-      id: 'ubicacion',
-      title: 'Ubicación',
-      icon: MapPin,
-    },
   ];
 
   const handleNavClick = (targetId) => (e) => {
