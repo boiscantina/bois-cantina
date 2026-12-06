@@ -8661,3 +8661,124 @@ a {
   border-color: var(--bois-sage);
   color: var(--bois-cream);
 }
+
+/* ==========================================================================
+   RITMO VERTICAL EDITORIAL / ESPACIO NEGATIVO (ESTILO MINIMALISTA LIMPIO)
+   ========================================================================== */
+.burgers-section,
+.daily-menu-section,
+.reviews-section,
+.quick-order-section,
+.about-section,
+.schedule-faq-section,
+.fullwidth-map-section {
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+
+.fullwidth-map-section {
+  padding-bottom: 0;
+}
+
+.burgers-delivery-top-split {
+  margin-bottom: 32px;
+}
+
+.daily-promo-banner-wrap {
+  margin-bottom: 28px;
+}
+
+.reviews-header-layout {
+  margin-bottom: 34px;
+}
+
+.map-section-header {
+  margin-bottom: 34px;
+}
+
+/* Aire dentro del Drawer (Paso 1 y Paso 2) */
+.drawer-body {
+  padding: 20px 20px 24px;
+}
+
+.drawer-info-pill.drawer-info-pill-slim {
+  margin-bottom: 14px;
+}
+
+.drawer-daily-promo-box {
+  margin-bottom: 18px;
+  padding: 13px 14px;
+}
+
+.drawer-burgers-list {
+  gap: 16px;
+}
+
+.drawer-burger-card.drawer-burger-card-2tier {
+  padding: 16px;
+  gap: 14px;
+}
+
+.drawer-burger-bottom-tier {
+  padding-top: 12px;
+  gap: 12px;
+}
+
+.drawer-checkout-body {
+  gap: 26px;
+}
+
+.drawer-checkout-section {
+  gap: 11px;
+}
+
+.drawer-cart-items-list {
+  gap: 14px;
+}
+
+.drawer-cart-item.drawer-cart-item-stacked {
+  padding: 15px;
+  gap: 12px;
+}
+
+.drawer-cart-item-actions-body {
+  gap: 9px;
+}
+
+@media (max-width: 768px) {
+  .burgers-section,
+  .daily-menu-section,
+  .reviews-section,
+  .quick-order-section,
+  .about-section,
+  .schedule-faq-section,
+  .fullwidth-map-section {
+    padding-top: 62px;
+    padding-bottom: 62px;
+  }
+
+  .fullwidth-map-section {
+    padding-bottom: 0;
+  }
+
+  .burgers-delivery-top-split {
+    margin-bottom: 24px;
+  }
+
+  .daily-promo-banner-wrap {
+    margin-bottom: 22px;
+  }
+
+  .reviews-header-layout,
+  .map-section-header {
+    margin-bottom: 26px;
+  }
+
+  .drawer-body {
+    padding: 16px 16px 20px;
+  }
+
+  .drawer-checkout-body {
+    gap: 22px;
+  }
+}
