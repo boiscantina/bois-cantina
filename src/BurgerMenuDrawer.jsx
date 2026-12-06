@@ -20,28 +20,16 @@ import {
 import { SITE_CONFIG } from './config';
 import { trackEvent } from './analytics';
 
-// Helper para armar la descripción dinámica poniendo los medallones al final
-function formatBurgerIngredients(burger, size = 'doble') {
+// Helper para armar la descripción limpia de ingredientes (sin repetir cantidad de medallones)
+function formatBurgerIngredients(burger) {
   const cleanBase = (burger.ingredientsSuffix || '').trim().replace(/\.$/, '');
   const capitalized = cleanBase.charAt(0).toUpperCase() + cleanBase.slice(1);
 
   if (burger.id === 'rookie') {
-    return `${capitalized} · 1 medallón de pollo crispy crocante.`;
+    return `Pollo crispy crocante, ${cleanBase}.`;
   }
 
-  const numWord =
-    size === 'triple'
-      ? '3 medallones de carne fresca'
-      : size === 'doble'
-      ? '2 medallones de carne fresca'
-      : '1 medallón de carne fresca';
-
-  if (burger.id === 'onion-bs') {
-    const verb = size === 'simple' ? 'smasheado' : 'smasheados';
-    return `Cebolla a la plancha (estilo Oklahoma) y queso cheddar fundido · ${numWord} ${verb}.`;
-  }
-
-  return `${capitalized} · ${numWord}.`;
+  return `${capitalized}.`;
 }
 
 // Placeholder inteligente de aclaración según los ingredientes reales de cada burger

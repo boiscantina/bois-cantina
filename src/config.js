@@ -419,7 +419,7 @@ export const SITE_CONFIG = {
     {
       id: "mex-bois",
       name: "Mex Bois",
-      ingredientsSuffix: "queso cheddar, guacamole casero, salsa criolla, nachos totopos, bacon en cubos y mayonesa.",
+      ingredientsSuffix: "queso cheddar, guacamole casero, salsa criolla, nachos, bacon en cubos y mayonesa.",
       badge: "Guaca & Nachos",
       image: "/images/burgers/mex-bois.jpg",
       prices: { simple: 16500, doble: 19500, triple: 23500 },
