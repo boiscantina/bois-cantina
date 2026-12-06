@@ -978,11 +978,11 @@ export default function App() {
                 </div>
 
                 <h2 className="reviews-section-title">
-                  Gracias a quienes nos eligen y se toman un minuto para dejar una buena reseña
+                  Lo que dicen quienes ya pasaron por BOIS.
                 </h2>
                 <p className="reviews-section-subtitle">
                   {renderRichText(
-                    'Salir a comer afuera hoy es una **inversión**, y nadie quiere clavarse. Por eso **cuidamos cada detalle** — en la comida, el ambiente y cómo te recibimos — para que **quieras volver**.'
+                    'Ya seas **local o turista** — sea tu **permitido de la semana** o para **resolver sin cocinar** — sabemos que salir a comer es un mimo que tiene que valer la pena. **Cuidamos cada detalle** en la comida, el ambiente y la atención para que **siempre quieras volver**. ¡Gracias por recomendarnos!'
                   )}
                 </p>
 
