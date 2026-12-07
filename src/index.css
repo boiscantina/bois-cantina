@@ -10155,21 +10155,60 @@ a {
   }
 }
 
+@keyframes cartPillFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
 @keyframes cartPillSheen {
-  0%, 72% {
-    transform: translateX(-140%) skewX(-22deg);
+  0%, 58% {
+    transform: translateX(-160%) skewX(-22deg);
     opacity: 0;
   }
-  78% {
-    opacity: 0.65;
+  68% {
+    opacity: 0.9;
   }
-  92% {
-    transform: translateX(260%) skewX(-22deg);
+  88% {
+    transform: translateX(280%) skewX(-22deg);
     opacity: 0;
   }
   100% {
-    transform: translateX(260%) skewX(-22deg);
+    transform: translateX(280%) skewX(-22deg);
     opacity: 0;
+  }
+}
+
+@keyframes cartBagWiggle {
+  0%, 62%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  68% {
+    transform: rotate(-11deg) scale(1.08);
+  }
+  74% {
+    transform: rotate(10deg) scale(1.08);
+  }
+  80% {
+    transform: rotate(-6deg) scale(1.03);
+  }
+  86% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes cartArrowNudge {
+  0%, 62%, 100% {
+    transform: translateX(0);
+  }
+  74% {
+    transform: translateX(4px);
+  }
+  84% {
+    transform: translateX(0);
   }
 }
 
@@ -10188,22 +10227,44 @@ a {
 
 .floating-cart-pill {
   overflow: hidden;
-  animation: cartPillEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation:
+    cartPillEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+    cartPillFloat 3.4s ease-in-out 0.6s infinite;
 }
 
-.floating-cart-pill.has-items::after {
+.floating-cart-pill:hover {
+  animation: none;
+  transform: translateY(-4px) scale(1.015);
+}
+
+.floating-cart-pill::after {
   content: "";
   position: absolute;
   inset: 0;
-  width: 45%;
+  width: 48%;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0.82) 48%,
+    rgba(217, 223, 165, 0.45) 62%,
     transparent 100%
   );
   pointer-events: none;
-  animation: cartPillSheen 5.2s ease-in-out infinite;
+  animation: cartPillSheen 3.6s ease-in-out infinite;
+}
+
+.floating-cart-icon-wrap svg {
+  animation: cartBagWiggle 3.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.floating-cart-arrow {
+  animation: cartArrowNudge 3.6s ease-in-out infinite;
+}
+
+.floating-cart-pill:hover .floating-cart-icon-wrap svg,
+.floating-cart-pill:hover .floating-cart-arrow {
+  animation: none;
 }
 
 .floating-cart-pill.is-pulsing {
@@ -10241,8 +10302,10 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .floating-cart-pill,
-  .floating-cart-pill.has-items::after,
-  .floating-cart-pill.is-pulsing {
+  .floating-cart-pill::after,
+  .floating-cart-pill.is-pulsing,
+  .floating-cart-icon-wrap svg,
+  .floating-cart-arrow {
     animation: none !important;
   }
 
