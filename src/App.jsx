@@ -137,6 +137,7 @@ export default function App() {
   const [drawerInitialStep, setDrawerInitialStep] = useState('catalog');
   const [isBurgersVisible, setIsBurgersVisible] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [burgerCart, setBurgerCart] = useState([]);
   const [selectedBurgerSizes, setSelectedBurgerSizes] = useState(() => {
@@ -1833,6 +1834,14 @@ export default function App() {
           <div className="footer-legal-bar">
             <span className="footer-copyright">
               © {new Date().getFullYear()} {SITE_CONFIG.brandName} · {SITE_CONFIG.city}
+              <span className="footer-legal-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                className="footer-privacy-trigger"
+                onClick={() => setIsPrivacyOpen(true)}
+              >
+                Privacidad
+              </button>
             </span>
             <span className="footer-credits-inline">
               Comunicación digital y estrategia web por{' '}
@@ -1930,6 +1939,70 @@ export default function App() {
         initialStep={drawerInitialStep}
         onItemAdded={showCartToast}
       />
+
+      {/* MODAL DE POLÍTICA DE PRIVACIDAD Y COOKIES (GOOGLE ADS / META / LEY 25.326) */}
+      {isPrivacyOpen && (
+        <div
+          className="privacy-modal-backdrop"
+          onClick={() => setIsPrivacyOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="privacy-modal-title"
+        >
+          <div
+            className="privacy-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="privacy-modal-header">
+              <div>
+                <span className="privacy-modal-eyebrow">BOIS · Mar del Plata</span>
+                <h2 id="privacy-modal-title" className="privacy-modal-title">
+                  Política de Privacidad y Cookies
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="privacy-modal-close"
+                onClick={() => setIsPrivacyOpen(false)}
+                aria-label="Cerrar política de privacidad"
+              >
+                <X size={19} />
+              </button>
+            </div>
+
+            <div className="privacy-modal-body">
+              <p>
+                En <strong>BOIS Café &amp; Cantina</strong> (Castelli 2011 esq. Tucumán, Mar del Plata, Buenos Aires, Argentina) respetamos tu privacidad conforme a la Ley N.º 25.326 de Protección de Datos Personales.
+              </p>
+
+              <h3>1. Pedidos, consultas y reservas</h3>
+              <p>
+                Este sitio no solicita registro ni procesa pagos con tarjeta. Cuando armás un pedido o consultás por disponibilidad, el mensaje se envía voluntariamente a nuestro WhatsApp oficial para coordinar la entrega o reserva.
+              </p>
+
+              <h3>2. Medición, cookies y publicidad</h3>
+              <p>
+                Utilizamos cookies y herramientas de análisis y medición publicitaria (como Google Analytics, Google Ads, Meta Pixel y métricas propias anónimas) para entender qué platos interesan más, medir el rendimiento de nuestras campañas y mejorar la experiencia en la web.
+              </p>
+
+              <h3>3. Control del usuario y contacto</h3>
+              <p>
+                Podés desactivar o eliminar las cookies en cualquier momento desde la configuración de tu navegador. Ante cualquier duda sobre tus datos, podés escribirnos directamente por WhatsApp o visitarnos en nuestra esquina.
+              </p>
+            </div>
+
+            <div className="privacy-modal-footer">
+              <button
+                type="button"
+                className="btn-privacy-ok"
+                onClick={() => setIsPrivacyOpen(false)}
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* LIGHTBOX DE GALERÍA DEL LUGAR */}
       {lightboxIdx !== null && venueGallery[lightboxIdx] && (
