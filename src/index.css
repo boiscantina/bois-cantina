@@ -9948,7 +9948,8 @@ a {
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
   cursor: pointer;
   animation: none;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.28s ease,
+              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.22s ease,
               border-color 0.22s ease,
               background 0.22s ease;
@@ -10271,6 +10272,14 @@ a {
   animation:
     cartPillBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     cartPillRipple 0.7s ease-out;
+}
+
+/* Ocultar suavemente la pastilla flotante cuando aparece el footer (para dejar libre el crédito de VREAL) */
+.floating-cart-pill.is-hidden-footer {
+  opacity: 0;
+  transform: translateY(26px) scale(0.94);
+  pointer-events: none;
+  animation: none;
 }
 
 .floating-cart-pill.is-pulsing .floating-cart-count {

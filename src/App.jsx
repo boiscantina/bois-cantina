@@ -136,6 +136,7 @@ export default function App() {
   const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(false);
   const [drawerInitialStep, setDrawerInitialStep] = useState('catalog');
   const [isBurgersVisible, setIsBurgersVisible] = useState(false);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [burgerCart, setBurgerCart] = useState([]);
   const [selectedBurgerSizes, setSelectedBurgerSizes] = useState(() => {
@@ -165,17 +166,32 @@ export default function App() {
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
   const burgersSectionRef = useRef(null);
+  const footerRef = useRef(null);
 
-  // Detectar si el usuario está viendo la sección de burgers para ocultar/mostrar el botón flotante
+  // Detectar si el usuario está viendo la sección de burgers o el footer
   useEffect(() => {
-    const el = burgersSectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsBurgersVisible(entry.isIntersecting),
-      { threshold: 0.12 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observers = [];
+
+    if (burgersSectionRef.current) {
+      const obsBurgers = new IntersectionObserver(
+        ([entry]) => setIsBurgersVisible(entry.isIntersecting),
+        { threshold: 0.12 }
+      );
+      obsBurgers.observe(burgersSectionRef.current);
+      observers.push(obsBurgers);
+    }
+
+    if (footerRef.current) {
+      const obsFooter = new IntersectionObserver(
+        ([entry]) => setIsFooterVisible(entry.isIntersecting),
+        { threshold: 0.05 }
+      );
+      obsFooter.observe(footerRef.current);
+      observers.push(obsFooter);
+    }
+
+    return () => observers.forEach((o) => o.disconnect());
   }, []);
 
   const showCartToast = (label) => {
@@ -1709,7 +1725,7 @@ export default function App() {
       </main>
 
       {/* FOOTER EDITORIAL EN 3 COLUMNAS */}
-      <footer className="site-footer site-footer-editorial">
+      <footer ref={footerRef} className="site-footer site-footer-editorial">
         <div className="container footer-inner">
           <div className="footer-editorial-grid">
             {/* Columna 1: Marca y reputación */}
@@ -1862,7 +1878,7 @@ export default function App() {
         return (
           <button
             type="button"
-            className={`floating-cart-pill ${totalQty === 0 ? 'is-empty' : 'has-items'} ${cartPulse ? 'is-pulsing' : ''}`}
+            className={`floating-cart-pill ${totalQty === 0 ? 'is-empty' : 'has-items'} ${cartPulse ? 'is-pulsing' : ''} ${isFooterVisible ? 'is-hidden-footer' : ''}`}
             onClick={() => {
               setDrawerFocusBurgerId(null);
               setDrawerInitialStep(totalQty > 0 ? 'checkout' : 'catalog');
