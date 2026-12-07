@@ -162,8 +162,7 @@ export default function App() {
   const [flippedMenuOptions, setFlippedMenuOptions] = useState([false, false]);
   const dailyMenuCardRefs = useRef([]);
   const dailyMenuRunwayRef = useRef(null);
-  const [flippedCumplesPhotos, setFlippedCumplesPhotos] = useState([]);
-  const cumplesCardRefs = useRef([]);
+  const [activeCumplesIdx, setActiveCumplesIdx] = useState(0);
   const cumplesRunwayRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
@@ -414,14 +413,14 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Activar giro 3D de las tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio (#menu-del-dia, #cumples y #sobre-bois)
+  // Activar giro 3D y acordeón horizontal con Sticky Scroll Pinning en escritorio (#menu-del-dia, #cumples y #sobre-bois)
   useEffect(() => {
     const galleryCount = (SITE_CONFIG.reservationTip.gallery || []).length;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setFlippedMoments([true, true, true]);
       setFlippedMenuOptions([true, true]);
-      setFlippedCumplesPhotos(Array(galleryCount).fill(true));
+      setActiveCumplesIdx(0);
       return;
     }
 
@@ -454,36 +453,14 @@ export default function App() {
         );
       }
 
-      // 2. Cumpleaños & Galería del lugar (fotos 1 por 1)
-      if (galleryCount > 0) {
-        if (isDesktop && cumplesRunwayRef.current) {
-          const rect = cumplesRunwayRef.current.getBoundingClientRect();
-          const scrollableDist = Math.max(1, rect.height - vh);
-          const scrolled = -rect.top;
-          const progress = scrolled / scrollableDist;
-          const nextCumples = Array.from({ length: galleryCount }, (_, idx) => {
-            const threshold = 0.14 + (idx / Math.max(1, galleryCount)) * 0.68;
-            return progress >= threshold;
-          });
-          setFlippedCumplesPhotos((prev) =>
-            prev.length === nextCumples.length && prev.every((v, i) => v === nextCumples[i])
-              ? prev
-              : nextCumples
-          );
-        } else {
-          const nextCumples = Array.from({ length: galleryCount }, (_, idx) => {
-            const el = cumplesCardRefs.current[idx];
-            if (!el) return false;
-            const rect = el.getBoundingClientRect();
-            const cardCenter = rect.top + rect.height * 0.45;
-            return cardCenter < vh * 0.72;
-          });
-          setFlippedCumplesPhotos((prev) =>
-            prev.length === nextCumples.length && prev.every((v, i) => v === nextCumples[i])
-              ? prev
-              : nextCumples
-          );
-        }
+      // 2. Cumpleaños & Galería: acordeón horizontal guiado por scroll en escritorio
+      if (galleryCount > 0 && isDesktop && cumplesRunwayRef.current) {
+        const rect = cumplesRunwayRef.current.getBoundingClientRect();
+        const scrollableDist = Math.max(1, rect.height - vh);
+        const scrolled = -rect.top;
+        const clamped = Math.max(0, Math.min(0.999, scrolled / scrollableDist));
+        const nextIdx = Math.min(galleryCount - 1, Math.floor(clamped * galleryCount));
+        setActiveCumplesIdx((prev) => (prev === nextIdx ? prev : nextIdx));
       }
 
       // 3. Sobre BOIS (3 tarjetas: Mañana, Mediodía, Noche)
@@ -1436,57 +1413,35 @@ export default function App() {
 
                 {venueGallery.length > 0 && (
                   <div className="cumples-gallery-wrap">
-                    <div className="cumples-gallery-grid" role="list" aria-label="Fotos de BOIS Café y Cantina">
+                    <div className="cumples-accordion-row" role="list" aria-label="Fotos de BOIS Café y Cantina">
                       {venueGallery.map((item, idx) => {
-                        const isFlipped = !!flippedCumplesPhotos[idx];
+                        const isActive = activeCumplesIdx === idx;
                         return (
                           <button
                             key={idx}
-                            ref={(el) => {
-                              cumplesCardRefs.current[idx] = el;
-                            }}
                             type="button"
                             role="listitem"
-                            className={`cumples-gallery-card cumples-flip-card ${isFlipped ? 'is-flipped' : ''}`}
+                            className={`cumples-accordion-panel ${isActive ? 'is-active' : ''}`}
+                            onMouseEnter={() => setActiveCumplesIdx(idx)}
                             onClick={() => {
-                              if (!isFlipped) {
-                                setFlippedCumplesPhotos((prev) => {
-                                  const next = [...prev];
-                                  next[idx] = true;
-                                  return next;
-                                });
+                              if (!isActive && window.innerWidth > 860) {
+                                setActiveCumplesIdx(idx);
                                 return;
                               }
                               trackEvent('open_venue_photo', { caption: item.caption });
                               setLightboxIdx(idx);
                             }}
-                            aria-label={isFlipped ? `Ampliar foto: ${item.caption}` : `Descubrir foto: ${item.caption}`}
+                            aria-label={`Ampliar foto: ${item.caption}`}
                           >
-                            <div className="cumples-flip-inner">
-                              {/* FRENTE: Estética editorial BOIS antes del giro */}
-                              <div className="cumples-flip-face cumples-flip-front">
-                                <img
-                                  src={SITE_CONFIG.logos.monogramCream}
-                                  alt=""
-                                  aria-hidden="true"
-                                  className="cumples-flip-monogram"
-                                />
-                                <span className="cumples-flip-front-caption">{item.caption}</span>
-                              </div>
-
-                              {/* DORSO: Foto real del lugar revelada al scrollear */}
-                              <div className="cumples-flip-face cumples-flip-back">
-                                <img
-                                  src={item.src}
-                                  alt={item.alt}
-                                  loading="lazy"
-                                  className="cumples-gallery-img"
-                                  style={{ objectPosition: item.objectPosition || 'center center' }}
-                                />
-                                <div className="cumples-gallery-overlay">
-                                  <span className="cumples-gallery-caption">{item.caption}</span>
-                                </div>
-                              </div>
+                            <img
+                              src={item.src}
+                              alt={item.alt}
+                              loading="lazy"
+                              className="cumples-gallery-img"
+                              style={{ objectPosition: item.objectPosition || 'center center' }}
+                            />
+                            <div className="cumples-gallery-overlay">
+                              <span className="cumples-gallery-caption">{item.caption}</span>
                             </div>
                           </button>
                         );
@@ -1495,11 +1450,9 @@ export default function App() {
 
                     <div className="cumples-scroll-hint" aria-hidden="true">
                       <span>
-                        {venueGallery.length > 0 &&
-                        flippedCumplesPhotos.length === venueGallery.length &&
-                        flippedCumplesPhotos.every(Boolean)
+                        {activeCumplesIdx >= venueGallery.length - 1
                           ? 'Tocá cualquier foto para ampliarla o seguí bajando ↓'
-                          : 'Deslizá despacio para conocer nuestra esquina por dentro ↓'}
+                          : 'Deslizá despacio para recorrer cada rincón de BOIS ↓'}
                       </span>
                     </div>
                   </div>

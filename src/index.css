@@ -10622,75 +10622,59 @@ a {
 }
 
 /* ==========================================================================
-   STICKY FULL-SCREEN 100VH + GIRO 3D EN CUMPLEAÑOS Y GALERÍA DEL LUGAR
+   STICKY FULL-SCREEN 100VH + ACORDEÓN HORIZONTAL EN CUMPLEAÑOS Y GALERÍA
    ========================================================================== */
-.cumples-gallery-card.cumples-flip-card {
-  overflow: visible;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  perspective: 1100px;
+.cumples-accordion-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  height: clamp(230px, 34vh, 300px);
 }
 
-.cumples-gallery-card.cumples-flip-card:hover {
-  transform: translateY(-3px);
-  box-shadow: none;
-}
-
-.cumples-flip-inner {
+.cumples-accordion-panel {
   position: relative;
+  flex: 0.72 1 0;
+  min-width: 0;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(252, 251, 228, 0.2);
+  background: var(--bois-blue-deep);
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  transition:
+    flex 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cumples-accordion-panel .cumples-gallery-img {
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  object-fit: cover;
+  filter: brightness(0.68) saturate(0.9);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
 
-.cumples-flip-card.is-flipped .cumples-flip-inner {
-  transform: rotateY(180deg);
+.cumples-accordion-panel.is-active {
+  flex: 4.2 1 0;
+  border-color: var(--bois-sage);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
 }
 
-.cumples-flip-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: 16px;
-  overflow: hidden;
+.cumples-accordion-panel.is-active .cumples-gallery-img {
+  filter: brightness(1) saturate(1.04);
+  transform: scale(1.02);
 }
 
-.cumples-flip-front {
-  background: linear-gradient(155deg, rgba(252, 251, 228, 0.1) 0%, rgba(10, 26, 36, 0.42) 100%);
-  border: 1px solid rgba(217, 223, 165, 0.28);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 18px 14px;
-  gap: 12px;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+.cumples-accordion-panel .cumples-gallery-overlay {
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
-.cumples-flip-monogram {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-  opacity: 0.78;
-  display: block;
-}
-
-.cumples-flip-front-caption {
-  font-family: var(--font-display);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--bois-cream);
-  line-height: 1.25;
-}
-
-.cumples-flip-back {
-  transform: rotateY(180deg);
-  border: 1px solid rgba(252, 251, 228, 0.2);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+.cumples-accordion-panel.is-active .cumples-gallery-overlay {
+  opacity: 1;
 }
 
 .cumples-scroll-hint {
@@ -10702,7 +10686,7 @@ a {
     padding-top: 0;
     padding-bottom: 0;
     min-height: 0;
-    height: 260vh;
+    height: 290vh;
     display: block;
     position: relative;
   }
@@ -10714,14 +10698,27 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-top: 52px;
+    padding-top: 76px;
+    padding-bottom: 24px;
+  }
+
+  .quick-order-banner.has-gallery {
+    gap: 22px;
+  }
+
+  .quick-order-top-row {
+    gap: 14px;
+  }
+
+  .cumples-gallery-wrap {
+    padding-top: 16px;
   }
 
   .cumples-scroll-hint {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 22px;
+    margin-top: 18px;
     font-size: 0.78rem;
     font-weight: 600;
     color: rgba(252, 251, 228, 0.72);
@@ -10740,6 +10737,28 @@ a {
     position: static;
     height: auto;
     padding: 0;
+  }
+
+  .cumples-accordion-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: auto;
+    gap: 10px;
+  }
+
+  .cumples-accordion-panel,
+  .cumples-accordion-panel.is-active {
+    flex: initial;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+
+  .cumples-accordion-panel .cumples-gallery-img {
+    filter: none;
+  }
+
+  .cumples-accordion-panel .cumples-gallery-overlay {
+    opacity: 1;
   }
 }
 
