@@ -157,6 +157,9 @@ export default function App() {
   const [flippedMoments, setFlippedMoments] = useState([false, false, false]);
   const momentRefs = useRef([]);
   const aboutRunwayRef = useRef(null);
+  const [flippedMenuOptions, setFlippedMenuOptions] = useState([false, false]);
+  const dailyMenuCardRefs = useRef([]);
+  const dailyMenuRunwayRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
@@ -341,11 +344,12 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Activar giro 3D de las 3 tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio
+  // Activar giro 3D de las tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio (#menu-del-dia y #sobre-bois)
   useEffect(() => {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setFlippedMoments([true, true, true]);
+      setFlippedMenuOptions([true, true]);
       return;
     }
 
@@ -355,6 +359,30 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const isDesktop = window.innerWidth > 860;
 
+      // 1. Menú del Día (2 tarjetas: En Salón y Take Away)
+      if (isDesktop && dailyMenuRunwayRef.current) {
+        const rect = dailyMenuRunwayRef.current.getBoundingClientRect();
+        const scrollableDist = Math.max(1, rect.height - vh);
+        const scrolled = -rect.top;
+        const progress = scrolled / scrollableDist;
+        const nextMenu = [progress >= 0.22, progress >= 0.56];
+        setFlippedMenuOptions((prev) =>
+          prev[0] === nextMenu[0] && prev[1] === nextMenu[1] ? prev : nextMenu
+        );
+      } else {
+        const nextMenu = [0, 1].map((idx) => {
+          const el = dailyMenuCardRefs.current[idx];
+          if (!el) return false;
+          const rect = el.getBoundingClientRect();
+          const cardCenter = rect.top + rect.height * 0.45;
+          return cardCenter < vh * 0.65;
+        });
+        setFlippedMenuOptions((prev) =>
+          prev[0] === nextMenu[0] && prev[1] === nextMenu[1] ? prev : nextMenu
+        );
+      }
+
+      // 2. Sobre BOIS (3 tarjetas: Mañana, Mediodía, Noche)
       if (isDesktop && aboutRunwayRef.current) {
         const rect = aboutRunwayRef.current.getBoundingClientRect();
         const scrollableDist = Math.max(1, rect.height - vh);
@@ -936,55 +964,107 @@ export default function App() {
                 </div>
               </div>
 
-              {/* 2 Tarjetas de Precio: Salón ($18.500) y Take Away ($13.500) */}
-              <div className="daily-menu-options-grid">
-                {SITE_CONFIG.dailyMenuSection.options.map((opt) => (
-                  <div
-                    key={opt.id}
-                    className={`daily-menu-option-card ${opt.id === 'salon' ? 'is-featured' : ''}`}
-                  >
-                    <div className="daily-menu-option-head">
-                      <div>
-                        <span className="daily-menu-option-badge">{opt.badge}</span>
-                        <h3 className="daily-menu-option-title">{opt.title}</h3>
-                      </div>
-                      <div className="daily-menu-price-box">
-                        <span className="daily-menu-price-value">
-                          ${opt.price.toLocaleString('es-AR')}
-                        </span>
-                      </div>
-                    </div>
-                    <ul className="daily-menu-includes-list">
-                      {opt.includes.map((line, i) => (
-                        <li key={i}>
-                          <CheckCircle2 size={15} />
-                          <span>{line}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              {/* 2 Tarjetas de Precio con Sticky Scroll Pinning + Giro 3D: Salón ($18.500) y Take Away ($13.500) */}
+              <div ref={dailyMenuRunwayRef} className="daily-menu-sticky-runway">
+                <div className="daily-menu-sticky-stage">
+                  <div className="daily-menu-options-grid">
+                    {SITE_CONFIG.dailyMenuSection.options.map((opt, idx) => {
+                      const isSalon = opt.id === 'salon';
+                      const isFlipped = !!flippedMenuOptions[idx];
 
-              {/* CTA centrado con hook directo para consultar el plato del día */}
-              <div className="daily-menu-cta-bar daily-menu-cta-centered">
-                <strong className="daily-menu-cta-hook">
-                  ¿Todavía no sabés qué comer hoy?
-                </strong>
-                <p className="daily-menu-cta-hint">
-                  Sacamos un plato casero distinto desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual y te contamos qué queda.
-                </p>
-                <a
-                  href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-daily-menu-wa"
-                  onClick={() => trackWhatsAppLead('menu_ejecutivo')}
-                >
-                  <MessageCircle size={18} />
-                  <span>Consultar qué salió hoy</span>
-                  <ArrowUpRight size={16} />
-                </a>
+                      return (
+                        <div
+                          key={opt.id}
+                          ref={(el) => {
+                            dailyMenuCardRefs.current[idx] = el;
+                          }}
+                          className={`daily-flip-card ${isFlipped ? 'is-flipped' : ''}`}
+                          onClick={() =>
+                            setFlippedMenuOptions((prev) => {
+                              const next = [...prev];
+                              next[idx] = !next[idx];
+                              return next;
+                            })
+                          }
+                          title="Tocá para girar la tarjeta"
+                        >
+                          <div className="daily-flip-inner">
+                            {/* FRENTE: Modalidad + ícono centrado antes del giro */}
+                            <div className={`daily-flip-face daily-flip-front ${isSalon ? 'is-featured' : ''}`}>
+                              <span className="daily-flip-icon-circle" aria-hidden="true">
+                                {isSalon ? <Utensils size={30} /> : <ShoppingBag size={30} />}
+                              </span>
+                              <span className="daily-flip-front-badge">{opt.badge}</span>
+                              <h3 className="daily-flip-front-title">{opt.title}</h3>
+                              <span className="daily-flip-front-sub">
+                                {isSalon
+                                  ? 'Almorzá tranquilo en nuestra esquina'
+                                  : 'Listo para retirar y llevar'}
+                              </span>
+                            </div>
+
+                            {/* DORSO: Precio e incluidos revelados al scrollear */}
+                            <div
+                              className={`daily-flip-face daily-flip-back daily-menu-option-card ${
+                                isSalon ? 'is-featured' : ''
+                              }`}
+                            >
+                              <div className="daily-menu-option-head">
+                                <div>
+                                  <span className="daily-menu-option-badge">{opt.badge}</span>
+                                  <h3 className="daily-menu-option-title">{opt.title}</h3>
+                                </div>
+                                <div className="daily-menu-price-box">
+                                  <span className="daily-menu-price-value">
+                                    ${opt.price.toLocaleString('es-AR')}
+                                  </span>
+                                </div>
+                              </div>
+                              <ul className="daily-menu-includes-list">
+                                {opt.includes.map((line, i) => (
+                                  <li key={i}>
+                                    <CheckCircle2 size={15} />
+                                    <span>{line}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* CTA centrado con hook directo para consultar el plato del día */}
+                  <div className="daily-menu-cta-bar daily-menu-cta-centered">
+                    <strong className="daily-menu-cta-hook">
+                      ¿Todavía no sabés qué comer hoy?
+                    </strong>
+                    <p className="daily-menu-cta-hint">
+                      Sacamos un plato casero distinto desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual y te contamos qué queda.
+                    </p>
+                    <a
+                      href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-daily-menu-wa"
+                      onClick={() => trackWhatsAppLead('menu_ejecutivo')}
+                    >
+                      <MessageCircle size={18} />
+                      <span>Consultar qué salió hoy</span>
+                      <ArrowUpRight size={16} />
+                    </a>
+                  </div>
+
+                  {/* Indicador sutil de scroll-reveal en escritorio */}
+                  <div className="daily-scroll-hint" aria-hidden="true">
+                    <span>
+                      {flippedMenuOptions.every(Boolean)
+                        ? 'Seguí bajando para ver qué dicen nuestros clientes ↓'
+                        : 'Deslizá despacio para revelar precios e incluidos ↓'}
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

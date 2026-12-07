@@ -9742,3 +9742,148 @@ a {
     opacity: 0.85;
   }
 }
+
+/* ==========================================================================
+   STICKY SCROLL PINNING + GIRO 3D EN MENÚ DEL DÍA (EN SALÓN & TAKE AWAY)
+   ========================================================================== */
+.daily-flip-card {
+  perspective: 1100px;
+  min-height: 268px;
+  cursor: pointer;
+}
+
+.daily-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 268px;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.daily-flip-card.is-flipped .daily-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.daily-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+}
+
+.daily-flip-front {
+  background: linear-gradient(155deg, var(--bois-blue) 0%, var(--bois-blue-deep) 100%);
+  border: 1px solid rgba(217, 223, 165, 0.28);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 14px 32px rgba(14, 40, 56, 0.16);
+}
+
+.daily-flip-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(252, 251, 228, 0.12);
+  border: 1px solid rgba(217, 223, 165, 0.42);
+  color: var(--bois-sage);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.daily-flip-icon-circle svg {
+  display: block;
+}
+
+.daily-flip-front-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bois-sage);
+  color: var(--bois-blue-dark);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.daily-flip-front-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--bois-cream);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.daily-flip-front-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(252, 251, 228, 0.78);
+}
+
+.daily-flip-back {
+  transform: rotateY(180deg);
+}
+
+.daily-flip-back.daily-menu-option-card:hover {
+  transform: rotateY(180deg);
+}
+
+.daily-scroll-hint {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .daily-flip-card,
+  .daily-flip-inner {
+    min-height: 256px;
+  }
+
+  .daily-menu-sticky-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 861px) {
+  .daily-menu-section {
+    padding-bottom: 0;
+  }
+
+  .daily-menu-sticky-runway {
+    height: 220vh;
+    position: relative;
+  }
+
+  .daily-menu-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding-top: 44px;
+  }
+
+  .daily-scroll-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+    opacity: 0.85;
+  }
+}
