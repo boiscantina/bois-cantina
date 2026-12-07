@@ -10434,6 +10434,107 @@ a {
   transform: translateY(-1px);
 }
 
+/* ==========================================================================
+   SISTEMA UNIFICADO DE AIRE Y RITMO VERTICAL (CRITERIO ÚNICO EN TODA LA WEB)
+   ========================================================================== */
+:root {
+  --section-pad-y: clamp(104px, 11vh, 140px);
+}
+
+.burgers-section,
+.daily-menu-section,
+.reviews-section,
+.reviews-section.reviews-section-editorial,
+.quick-order-section,
+.about-section,
+.schedule-faq-section,
+.fullwidth-map-section {
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+}
+
+.fullwidth-map-section {
+  padding-bottom: 0;
+}
+
+/* Mismo arranque limpio en todas las secciones (sin márgenes superiores irregulares) */
+.burgers-delivery-top-split,
+.daily-menu-intro,
+.reviews-header-layout,
+.quick-order-top-row,
+.schedule-box-header,
+.map-section-header {
+  margin-top: 0;
+}
+
+.section-eyebrow-live-row,
+.reviews-eyebrow-row {
+  margin-top: 0;
+}
+
+/* En escritorio: presencia editorial de pantalla completa en cada banda principal */
+@media (min-width: 861px) {
+  .reviews-section.reviews-section-editorial,
+  .quick-order-section,
+  .schedule-faq-section {
+    min-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .about-section.about-sticky-runway {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  /* Menú del Día: unión prolija entre las 3 fotos y las tarjetas En Salón / Take Away */
+  .daily-menu-section {
+    padding-bottom: 0;
+  }
+
+  .daily-menu-card {
+    gap: 0;
+  }
+
+  .daily-menu-top {
+    padding-bottom: 12px;
+  }
+
+  .daily-menu-sticky-runway {
+    height: 215vh;
+    margin-top: -56px;
+    position: relative;
+  }
+
+  .daily-menu-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+    padding-top: 52px;
+    padding-bottom: 24px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --section-pad-y: 74px;
+  }
+
+  .daily-menu-card {
+    gap: 28px;
+  }
+
+  .daily-menu-sticky-runway {
+    margin-top: 0;
+    height: auto;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }

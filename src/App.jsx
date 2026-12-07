@@ -1001,11 +1001,6 @@ export default function App() {
                     <span className="section-eyebrow">
                       <Clock size={14} /> {SITE_CONFIG.dailyMenuSection.eyebrow}
                     </span>
-                    {isDailyMenuServingNow && (
-                      <span className="section-live-context-pill is-serving">
-                        <span className="live-dot" /> Sirviendo ahora
-                      </span>
-                    )}
                   </div>
                   <h2 className="section-title daily-menu-title">
                     {SITE_CONFIG.dailyMenuSection.title}
