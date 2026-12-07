@@ -39,7 +39,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 section[id] {
@@ -52,7 +52,7 @@ body {
   color: var(--text-primary);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -9704,5 +9704,41 @@ a {
   .about-flip-card,
   .about-flip-inner {
     min-height: 220px;
+  }
+}
+
+/* Sticky Scroll-Pinning estilo Apple en escritorio para "Especialistas en buenos planes" */
+.about-scroll-hint {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .about-section.about-sticky-runway {
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 290vh;
+    position: relative;
+  }
+
+  .about-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 48px;
+  }
+
+  .about-scroll-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 26px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+    opacity: 0.85;
   }
 }

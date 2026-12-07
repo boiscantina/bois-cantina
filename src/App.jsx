@@ -156,7 +156,7 @@ export default function App() {
   const [cartPulse, setCartPulse] = useState(false);
   const [flippedMoments, setFlippedMoments] = useState([false, false, false]);
   const momentRefs = useRef([]);
-  const aboutFlipGridRef = useRef(null);
+  const aboutRunwayRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
@@ -341,7 +341,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Activar giro 3D de las 3 tarjetas 1 por 1 directamente vinculado al scroll
+  // Activar giro 3D de las 3 tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio
   useEffect(() => {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
@@ -355,26 +355,28 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const isDesktop = window.innerWidth > 860;
 
-      if (isDesktop && aboutFlipGridRef.current) {
-        const rect = aboutFlipGridRef.current.getBoundingClientRect();
-        // Progreso 0 cuando el bloque asoma abajo -> 1 cuando ya subió al tercio superior
-        const progress = (vh * 0.86 - rect.top) / (vh * 0.62);
+      if (isDesktop && aboutRunwayRef.current) {
+        const rect = aboutRunwayRef.current.getBoundingClientRect();
+        const scrollableDist = Math.max(1, rect.height - vh);
+        // scrolled = 0 justo cuando la sección queda fija (sticky) en pantalla completa
+        const scrolled = -rect.top;
+        const progress = scrolled / scrollableDist;
         const next = [
-          progress >= 0.18,
-          progress >= 0.46,
-          progress >= 0.74,
+          progress >= 0.16,
+          progress >= 0.44,
+          progress >= 0.72,
         ];
         setFlippedMoments((prev) =>
           prev[0] === next[0] && prev[1] === next[1] && prev[2] === next[2] ? prev : next
         );
       } else {
-        // En celular (apiladas): cada tarjeta gira al llegar al centro-bajo de la pantalla
+        // En celular (apiladas): cada tarjeta gira al llegar al centro de la pantalla
         const next = [0, 1, 2].map((idx) => {
           const el = momentRefs.current[idx];
           if (!el) return false;
           const rect = el.getBoundingClientRect();
           const cardCenter = rect.top + rect.height * 0.45;
-          return cardCenter < vh * 0.68;
+          return cardCenter < vh * 0.65;
         });
         setFlippedMoments((prev) =>
           prev[0] === next[0] && prev[1] === next[1] && prev[2] === next[2] ? prev : next
@@ -1278,26 +1280,31 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. EXPERIENCIA Y AMBIENTACIÓN: SOBRE BOIS (TARJETAS 3D FLIP CON SCROLL) */}
-        <section id="sobre-bois" className="about-section" aria-label="Sobre BOIS Café y Cantina">
-          <div className="container">
-            <div className="about-card">
-              <div className="about-text-col about-editorial-col">
-                <span className="section-eyebrow about-eyebrow">
-                  <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
-                </span>
+        {/* 5. EXPERIENCIA Y AMBIENTACIÓN: SOBRE BOIS (STICKY SCROLL PINNING + 3D FLIP) */}
+        <section
+          id="sobre-bois"
+          ref={aboutRunwayRef}
+          className="about-section about-sticky-runway"
+          aria-label="Sobre BOIS Café y Cantina"
+        >
+          <div className="about-sticky-stage">
+            <div className="container">
+              <div className="about-card">
+                <div className="about-text-col about-editorial-col">
+                  <span className="section-eyebrow about-eyebrow">
+                    <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
+                  </span>
 
-                <h2 className="about-title">{SITE_CONFIG.about.title}</h2>
-                {SITE_CONFIG.about.intro && (
-                  <p className="about-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
-                )}
+                  <h2 className="about-title">{SITE_CONFIG.about.title}</h2>
+                  {SITE_CONFIG.about.intro && (
+                    <p className="about-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
+                  )}
 
-                <div
-                  ref={aboutFlipGridRef}
-                  className="about-flip-grid"
-                  role="list"
-                  aria-label="Los 3 momentos del día en BOIS"
-                >
+                  <div
+                    className="about-flip-grid"
+                    role="list"
+                    aria-label="Los 3 momentos del día en BOIS"
+                  >
                   {SITE_CONFIG.about.moments.map((moment, idx) => {
                     const meta =
                       moment.icon === 'coffee'
@@ -1356,6 +1363,16 @@ export default function App() {
                       </div>
                     );
                   })}
+                  </div>
+
+                  {/* Indicador sutil de progreso del scroll-reveal en escritorio */}
+                  <div className="about-scroll-hint" aria-hidden="true">
+                    <span>
+                      {flippedMoments.every(Boolean)
+                        ? 'Seguí bajando para ver horarios y ubicación ↓'
+                        : 'Deslizá despacio para descubrir cada momento del día ↓'}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
