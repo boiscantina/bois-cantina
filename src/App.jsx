@@ -564,17 +564,6 @@ export default function App() {
             <div className="burgers-delivery-top-split">
               {/* IZQUIERDA: TÍTULO, DESCRIPCIÓN Y DIFERENCIALES */}
               <div className="burgers-delivery-intro-col">
-                <div className="section-eyebrow-live-row">
-                  {isDeliveryLiveNow ? (
-                    <span className="section-live-context-pill is-hot">
-                      🔥 La plancha está prendida · Delivery activo
-                    </span>
-                  ) : (
-                    <span className="section-eyebrow">
-                      🔥 Smash Burgers · Delivery 12 a 15:30 y 19 a 23:30 hs
-                    </span>
-                  )}
-                </div>
                 <h2 className="section-title burgers-split-title">
                   {SITE_CONFIG.burgersSection.title.split('\n').map((line, i) => (
                     <span key={i} className="hero-title-line">
