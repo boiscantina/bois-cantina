@@ -596,7 +596,7 @@ export default function App() {
                     🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}
                   </span>
                   <span className="daily-promo-caption">
-                    Cambia todos los días · 2 Dobles con papas incluidas
+                    Válido en Take Away &amp; Delivery
                   </span>
                 </div>
 

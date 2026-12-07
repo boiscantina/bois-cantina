@@ -475,7 +475,7 @@ export default function BurgerMenuDrawer({
                 <div className="drawer-daily-promo-box">
                   <div className="drawer-daily-promo-head">
                     <span>🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}</span>
-                    <small>2 Dobles con papas</small>
+                    <small>Take Away &amp; Delivery</small>
                   </div>
                   {todayPromos.map((promo) => {
                     const isPromoAdded = addedAnimationId === promo.id;
