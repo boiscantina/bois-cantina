@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
   Plus,
@@ -59,6 +59,7 @@ export default function BurgerMenuDrawer({
 }) {
   // Paso actual dentro del drawer: 'catalog' (elegir burgers) o 'checkout' (confirmar entrega/pago)
   const [step, setStep] = useState('catalog');
+  const drawerBodyRef = useRef(null);
   // Estado para el tamaño seleccionado por cada burger en el catálogo
   const [selectedSizes, setSelectedSizes] = useState({});
   // Modalidad: 'delivery' o 'pickup' (pasar a retirar)
@@ -168,6 +169,16 @@ export default function BurgerMenuDrawer({
       setStep('catalog');
     }
   }, [cart.length, step]);
+
+  // Al pasar a "Confirmá tu pedido" (o al abrir sin burger enfocada), llevar el scroll siempre arriba del todo
+  useEffect(() => {
+    if (!isOpen) return;
+    if (step === 'checkout' || !selectedBurgerIdToFocus) {
+      if (drawerBodyRef.current) {
+        drawerBodyRef.current.scrollTop = 0;
+      }
+    }
+  }, [isOpen, step, selectedBurgerIdToFocus]);
 
   // Bloquear scroll de la página cuando el drawer está abierto
   useEffect(() => {
@@ -463,7 +474,7 @@ export default function BurgerMenuDrawer({
         {/* PASO 1: CARTA COMPLETA SIN OBSTRUCCIONES */}
         {step === 'catalog' ? (
           <>
-            <div className="drawer-body">
+            <div key="drawer-body-catalog" ref={drawerBodyRef} className="drawer-body">
               <div className="drawer-info-pill drawer-info-pill-slim">
                 <span className="drawer-info-dot" />
                 <span>
@@ -670,7 +681,7 @@ export default function BurgerMenuDrawer({
         ) : (
           /* PASO 2: CONFIRMAR PEDIDO (DELIVERY/RETIRO + PAGO + RESUMEN + WHATSAPP) */
           <>
-            <div className="drawer-body drawer-checkout-body">
+            <div key="drawer-body-checkout" ref={drawerBodyRef} className="drawer-body drawer-checkout-body">
               {/* 1. Modalidad: Delivery o Pasar a retirar */}
               <div className="drawer-checkout-section">
                 <h3 className="drawer-checkout-section-title">¿Cómo lo recibís?</h3>
