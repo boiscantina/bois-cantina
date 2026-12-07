@@ -355,12 +355,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    let rafId = null;
     const handleScroll = () => {
-      setIsHeaderScrolled(window.scrollY > 56);
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const y = window.scrollY || window.pageYOffset || 0;
+        // Histéresis (72px / 28px) para evitar rebotes del header al hacer scroll táctil en mobile
+        setIsHeaderScrolled((prev) => {
+          if (!prev && y > 72) return true;
+          if (prev && y < 28) return false;
+          return prev;
+        });
+      });
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   // Animación editorial de entrada (scroll-reveal) para títulos, eyebrows y textos de cada sección

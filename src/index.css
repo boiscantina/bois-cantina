@@ -10878,6 +10878,67 @@ a {
   }
 }
 
+/* ==========================================================================
+   FLUIDEZ TOTAL DE SCROLL Y HEADER EN MOBILE (60 FPS SIN ATASCOS NI REBOTES)
+   ========================================================================== */
+.top-bar {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+@media (max-width: 860px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Header en mobile: capa GPU fija sin backdrop-filter animado (evita tirones con la barra del navegador) */
+  .top-bar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    contain: layout style;
+  }
+
+  .top-bar.is-scrolled {
+    background: linear-gradient(90deg, #fcfbe4 0%, #eef1d4 52%, #d9dfa5 100%);
+  }
+
+  .top-bar.is-over-hero .btn-header-wa,
+  .top-bar.is-over-hero .btn-header-menu-toggle {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(14, 40, 56, 0.42);
+  }
+
+  /* Botón flotante en mobile: fondo opaco suave sin blur pesado y sin balanceo vertical al scrollear */
+  .floating-cart-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: linear-gradient(135deg, #fcfbe4 0%, #e8edc4 100%);
+    animation: cartPillEntrance 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .floating-cart-pill.is-empty {
+    background: #fcfbe4;
+  }
+
+  /* Animaciones de entrada en mobile: 100% GPU (opacity + transform, sin filter: blur) */
+  .editorial-reveal {
+    filter: none !important;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  .editorial-reveal.is-revealed {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }
