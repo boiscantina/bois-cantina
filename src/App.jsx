@@ -1802,12 +1802,17 @@ export default function App() {
             ? '¡Qué buena elección!'
             : totalQty === 2
             ? '¡Ya se armó el plan!'
-            : '¡Sale juntada épica!';
+            : '¡Planes que sí!';
+
+        const pillSub =
+          totalQty === 0
+            ? 'Todas salen con papas fritas'
+            : `${totalQty} ${totalQty === 1 ? 'burger' : 'burgers'} con papas · Confirmar`;
 
         return (
           <button
             type="button"
-            className={`floating-cart-pill ${totalQty === 0 ? 'is-empty' : ''} ${cartPulse ? 'is-pulsing' : ''}`}
+            className={`floating-cart-pill ${totalQty === 0 ? 'is-empty' : 'has-items'} ${cartPulse ? 'is-pulsing' : ''}`}
             onClick={() => {
               setDrawerFocusBurgerId(null);
               setDrawerInitialStep(totalQty > 0 ? 'checkout' : 'catalog');
@@ -1815,13 +1820,23 @@ export default function App() {
             }}
             aria-label={totalQty > 0 ? `${pillMessage} — Ver mi pedido` : 'Tentate con una burger'}
           >
-            <div className="floating-cart-badge">
-              <ShoppingBag size={18} />
-              <span>{totalQty}</span>
+            <div className="floating-cart-left">
+              <div className="floating-cart-icon-wrap" aria-hidden="true">
+                <ShoppingBag size={18} />
+                {totalQty > 0 && (
+                  <span className="floating-cart-count">{totalQty}</span>
+                )}
+              </div>
+              <div className="floating-cart-copy">
+                <span className="floating-cart-text">{pillMessage}</span>
+                <span className="floating-cart-sub">{pillSub}</span>
+              </div>
             </div>
-            <span className="floating-cart-text">{pillMessage}</span>
-            <span className="floating-cart-price">
-              {totalQty > 0 ? `$${totalAmt.toLocaleString('es-AR')}` : 'Elegir'}
+            <span className="floating-cart-cta-chip">
+              <span className="floating-cart-price-val">
+                {totalQty > 0 ? `$${totalAmt.toLocaleString('es-AR')}` : 'Elegir'}
+              </span>
+              <ArrowRight size={14} className="floating-cart-arrow" />
             </span>
           </button>
         );
