@@ -10621,6 +10621,128 @@ a {
   }
 }
 
+/* ==========================================================================
+   STICKY FULL-SCREEN 100VH + GIRO 3D EN CUMPLEAÑOS Y GALERÍA DEL LUGAR
+   ========================================================================== */
+.cumples-gallery-card.cumples-flip-card {
+  overflow: visible;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  perspective: 1100px;
+}
+
+.cumples-gallery-card.cumples-flip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: none;
+}
+
+.cumples-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cumples-flip-card.is-flipped .cumples-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.cumples-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cumples-flip-front {
+  background: linear-gradient(155deg, rgba(252, 251, 228, 0.1) 0%, rgba(10, 26, 36, 0.42) 100%);
+  border: 1px solid rgba(217, 223, 165, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 14px;
+  gap: 12px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+}
+
+.cumples-flip-monogram {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  opacity: 0.78;
+  display: block;
+}
+
+.cumples-flip-front-caption {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--bois-cream);
+  line-height: 1.25;
+}
+
+.cumples-flip-back {
+  transform: rotateY(180deg);
+  border: 1px solid rgba(252, 251, 228, 0.2);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.cumples-scroll-hint {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .quick-order-section.cumples-sticky-runway {
+    padding-top: 0;
+    padding-bottom: 0;
+    min-height: 0;
+    height: 260vh;
+    display: block;
+    position: relative;
+  }
+
+  .cumples-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 52px;
+  }
+
+  .cumples-scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 22px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(252, 251, 228, 0.72);
+    letter-spacing: 0.01em;
+  }
+}
+
+@media (max-width: 860px) {
+  .quick-order-section.cumples-sticky-runway {
+    height: auto;
+    padding-top: var(--section-pad-y);
+    padding-bottom: var(--section-pad-y);
+  }
+
+  .cumples-sticky-stage {
+    position: static;
+    height: auto;
+    padding: 0;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }

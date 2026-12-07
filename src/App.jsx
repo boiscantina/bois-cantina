@@ -162,6 +162,9 @@ export default function App() {
   const [flippedMenuOptions, setFlippedMenuOptions] = useState([false, false]);
   const dailyMenuCardRefs = useRef([]);
   const dailyMenuRunwayRef = useRef(null);
+  const [flippedCumplesPhotos, setFlippedCumplesPhotos] = useState([]);
+  const cumplesCardRefs = useRef([]);
+  const cumplesRunwayRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
@@ -411,12 +414,14 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Activar giro 3D de las tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio (#menu-del-dia y #sobre-bois)
+  // Activar giro 3D de las tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio (#menu-del-dia, #cumples y #sobre-bois)
   useEffect(() => {
+    const galleryCount = (SITE_CONFIG.reservationTip.gallery || []).length;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setFlippedMoments([true, true, true]);
       setFlippedMenuOptions([true, true]);
+      setFlippedCumplesPhotos(Array(galleryCount).fill(true));
       return;
     }
 
@@ -449,7 +454,39 @@ export default function App() {
         );
       }
 
-      // 2. Sobre BOIS (3 tarjetas: Mañana, Mediodía, Noche)
+      // 2. Cumpleaños & Galería del lugar (fotos 1 por 1)
+      if (galleryCount > 0) {
+        if (isDesktop && cumplesRunwayRef.current) {
+          const rect = cumplesRunwayRef.current.getBoundingClientRect();
+          const scrollableDist = Math.max(1, rect.height - vh);
+          const scrolled = -rect.top;
+          const progress = scrolled / scrollableDist;
+          const nextCumples = Array.from({ length: galleryCount }, (_, idx) => {
+            const threshold = 0.14 + (idx / Math.max(1, galleryCount)) * 0.68;
+            return progress >= threshold;
+          });
+          setFlippedCumplesPhotos((prev) =>
+            prev.length === nextCumples.length && prev.every((v, i) => v === nextCumples[i])
+              ? prev
+              : nextCumples
+          );
+        } else {
+          const nextCumples = Array.from({ length: galleryCount }, (_, idx) => {
+            const el = cumplesCardRefs.current[idx];
+            if (!el) return false;
+            const rect = el.getBoundingClientRect();
+            const cardCenter = rect.top + rect.height * 0.45;
+            return cardCenter < vh * 0.72;
+          });
+          setFlippedCumplesPhotos((prev) =>
+            prev.length === nextCumples.length && prev.every((v, i) => v === nextCumples[i])
+              ? prev
+              : nextCumples
+          );
+        }
+      }
+
+      // 3. Sobre BOIS (3 tarjetas: Mañana, Mediodía, Noche)
       if (isDesktop && aboutRunwayRef.current) {
         const rect = aboutRunwayRef.current.getBoundingClientRect();
         const scrollableDist = Math.max(1, rect.height - vh);
@@ -1361,66 +1398,113 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. BANNER DE CUMPLEAÑOS, GRUPOS Y GALERÍA DEL LUGAR */}
-        <section id="cumples" className="quick-order-section" aria-label="Reservas de cumpleaños, grupos y galería del lugar">
-          <div className="container">
-            <div className="quick-order-banner has-gallery">
-              <div className="quick-order-top-row">
-                <div className="quick-order-text">
-                  <img
-                    src={SITE_CONFIG.logos.monogramCream}
-                    alt="BS"
-                    className="banner-mini-logo"
-                  />
-                  <div>
-                    <strong>{SITE_CONFIG.reservationTip.title}</strong>
-                    <span>{renderRichText(SITE_CONFIG.reservationTip.subtitle)}</span>
+        {/* 4. BANNER DE CUMPLEAÑOS, GRUPOS Y GALERÍA DEL LUGAR (STICKY FULL-SCREEN + GIRO 3D) */}
+        <section
+          id="cumples"
+          ref={cumplesRunwayRef}
+          className="quick-order-section cumples-sticky-runway"
+          aria-label="Reservas de cumpleaños, grupos y galería del lugar"
+        >
+          <div className="cumples-sticky-stage">
+            <div className="container">
+              <div className="quick-order-banner has-gallery">
+                <div className="quick-order-top-row">
+                  <div className="quick-order-text">
+                    <img
+                      src={SITE_CONFIG.logos.monogramCream}
+                      alt="BS"
+                      className="banner-mini-logo"
+                    />
+                    <div>
+                      <strong>{SITE_CONFIG.reservationTip.title}</strong>
+                      <span>{renderRichText(SITE_CONFIG.reservationTip.subtitle)}</span>
+                    </div>
+                  </div>
+                  <div className="quick-order-buttons">
+                    <a
+                      href={getWhatsAppUrl(SITE_CONFIG.reservationTip.ctaPrompt)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-whatsapp-inline"
+                      onClick={() => trackWhatsAppLead('cumples_reserva')}
+                    >
+                      <MessageCircle size={18} />
+                      <span>{SITE_CONFIG.reservationTip.ctaText}</span>
+                    </a>
                   </div>
                 </div>
-                <div className="quick-order-buttons">
-                  <a
-                    href={getWhatsAppUrl(SITE_CONFIG.reservationTip.ctaPrompt)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-whatsapp-inline"
-                    onClick={() => trackWhatsAppLead('cumples_reserva')}
-                  >
-                    <MessageCircle size={18} />
-                    <span>{SITE_CONFIG.reservationTip.ctaText}</span>
-                  </a>
-                </div>
-              </div>
 
-              {venueGallery.length > 0 && (
-                <div className="cumples-gallery-wrap">
-                  <div className="cumples-gallery-grid" role="list" aria-label="Fotos de BOIS Café y Cantina">
-                    {venueGallery.map((item, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        role="listitem"
-                        className="cumples-gallery-card"
-                        onClick={() => {
-                          trackEvent('open_venue_photo', { caption: item.caption });
-                          setLightboxIdx(idx);
-                        }}
-                        aria-label={`Ampliar foto: ${item.caption}`}
-                      >
-                        <img
-                          src={item.src}
-                          alt={item.alt}
-                          loading="lazy"
-                          className="cumples-gallery-img"
-                          style={{ objectPosition: item.objectPosition || 'center center' }}
-                        />
-                        <div className="cumples-gallery-overlay">
-                          <span className="cumples-gallery-caption">{item.caption}</span>
-                        </div>
-                      </button>
-                    ))}
+                {venueGallery.length > 0 && (
+                  <div className="cumples-gallery-wrap">
+                    <div className="cumples-gallery-grid" role="list" aria-label="Fotos de BOIS Café y Cantina">
+                      {venueGallery.map((item, idx) => {
+                        const isFlipped = !!flippedCumplesPhotos[idx];
+                        return (
+                          <button
+                            key={idx}
+                            ref={(el) => {
+                              cumplesCardRefs.current[idx] = el;
+                            }}
+                            type="button"
+                            role="listitem"
+                            className={`cumples-gallery-card cumples-flip-card ${isFlipped ? 'is-flipped' : ''}`}
+                            onClick={() => {
+                              if (!isFlipped) {
+                                setFlippedCumplesPhotos((prev) => {
+                                  const next = [...prev];
+                                  next[idx] = true;
+                                  return next;
+                                });
+                                return;
+                              }
+                              trackEvent('open_venue_photo', { caption: item.caption });
+                              setLightboxIdx(idx);
+                            }}
+                            aria-label={isFlipped ? `Ampliar foto: ${item.caption}` : `Descubrir foto: ${item.caption}`}
+                          >
+                            <div className="cumples-flip-inner">
+                              {/* FRENTE: Estética editorial BOIS antes del giro */}
+                              <div className="cumples-flip-face cumples-flip-front">
+                                <img
+                                  src={SITE_CONFIG.logos.monogramCream}
+                                  alt=""
+                                  aria-hidden="true"
+                                  className="cumples-flip-monogram"
+                                />
+                                <span className="cumples-flip-front-caption">{item.caption}</span>
+                              </div>
+
+                              {/* DORSO: Foto real del lugar revelada al scrollear */}
+                              <div className="cumples-flip-face cumples-flip-back">
+                                <img
+                                  src={item.src}
+                                  alt={item.alt}
+                                  loading="lazy"
+                                  className="cumples-gallery-img"
+                                  style={{ objectPosition: item.objectPosition || 'center center' }}
+                                />
+                                <div className="cumples-gallery-overlay">
+                                  <span className="cumples-gallery-caption">{item.caption}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="cumples-scroll-hint" aria-hidden="true">
+                      <span>
+                        {venueGallery.length > 0 &&
+                        flippedCumplesPhotos.length === venueGallery.length &&
+                        flippedCumplesPhotos.every(Boolean)
+                          ? 'Tocá cualquier foto para ampliarla o seguí bajando ↓'
+                          : 'Deslizá despacio para conocer nuestra esquina por dentro ↓'}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
         </section>
