@@ -154,6 +154,8 @@ export default function App() {
   const [isHeaderScrolled, setIsHeaderScrolled] = useState(false);
   const [cartToast, setCartToast] = useState(null);
   const [cartPulse, setCartPulse] = useState(false);
+  const [flippedMoments, setFlippedMoments] = useState([false, false, false]);
+  const momentRefs = useRef([]);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
@@ -336,6 +338,52 @@ export default function App() {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Activar giro 3D de las 3 tarjetas de "Especialistas en buenos planes" al scrollear
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      setFlippedMoments([true, true, true]);
+      return;
+    }
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      setFlippedMoments([true, true, true]);
+      return;
+    }
+
+    const timers = [];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.getAttribute('data-moment-idx'));
+            const isDesktop = window.innerWidth > 860;
+            const delay = isDesktop ? idx * 240 : 120;
+            const t = setTimeout(() => {
+              setFlippedMoments((prev) => {
+                if (prev[idx]) return prev;
+                const next = [...prev];
+                next[idx] = true;
+                return next;
+              });
+            }, delay);
+            timers.push(t);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.45, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    momentRefs.current.forEach((el) => {
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      timers.forEach((t) => clearTimeout(t));
+      observer.disconnect();
+    };
   }, []);
 
   const venueGallery = SITE_CONFIG.reservationTip.gallery || [];
@@ -1218,38 +1266,80 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. EXPERIENCIA Y AMBIENTACIÓN: SOBRE BOIS */}
+        {/* 5. EXPERIENCIA Y AMBIENTACIÓN: SOBRE BOIS (TARJETAS 3D FLIP CON SCROLL) */}
         <section id="sobre-bois" className="about-section" aria-label="Sobre BOIS Café y Cantina">
           <div className="container">
             <div className="about-card">
-              <div className="about-text-col">
-                <div className="about-brand-badge">
-                  <img
-                    src={SITE_CONFIG.logos.fullBlue}
-                    alt="BOIS café & cantina"
-                    className="about-logo-cream"
-                  />
-                  <span className="section-eyebrow about-eyebrow">
-                    <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
-                  </span>
-                </div>
+              <div className="about-text-col about-editorial-col">
+                <span className="section-eyebrow about-eyebrow">
+                  <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
+                </span>
 
                 <h2 className="about-title">{SITE_CONFIG.about.title}</h2>
                 {SITE_CONFIG.about.intro && (
                   <p className="about-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
                 )}
-                <ul className="about-moments-list">
-                  {SITE_CONFIG.about.moments.map((moment, idx) => (
-                    <li key={idx} className="about-moment-row">
-                      <span className="about-moment-icon" aria-hidden="true">
-                        {moment.icon === 'coffee' && <Coffee size={19} />}
-                        {moment.icon === 'utensils' && <Utensils size={19} />}
-                        {moment.icon === 'wine' && <Wine size={19} />}
-                      </span>
-                      <p className="about-paragraph">{renderRichText(moment.text)}</p>
-                    </li>
-                  ))}
-                </ul>
+
+                <div className="about-flip-grid" role="list" aria-label="Los 3 momentos del día en BOIS">
+                  {SITE_CONFIG.about.moments.map((moment, idx) => {
+                    const meta =
+                      moment.icon === 'coffee'
+                        ? { label: 'Mañana', sub: 'Desde las 8 hs · Cafetería' }
+                        : moment.icon === 'utensils'
+                        ? { label: 'Mediodía', sub: 'Desde las 11 hs · Cocina & Menú' }
+                        : { label: 'Noche', sub: 'Desde las 19 hs · Cantina & Bar' };
+                    const isFlipped = !!flippedMoments[idx];
+
+                    return (
+                      <div
+                        key={idx}
+                        ref={(el) => {
+                          momentRefs.current[idx] = el;
+                        }}
+                        data-moment-idx={idx}
+                        role="listitem"
+                        className={`about-flip-card ${isFlipped ? 'is-flipped' : ''}`}
+                        onClick={() =>
+                          setFlippedMoments((prev) => {
+                            const next = [...prev];
+                            next[idx] = !next[idx];
+                            return next;
+                          })
+                        }
+                        title="Tocá para girar la tarjeta"
+                      >
+                        <div className="about-flip-inner">
+                          {/* FRENTE: Ícono minimalista + Momento del día */}
+                          <div className="about-flip-face about-flip-front">
+                            <span className="about-flip-icon-circle" aria-hidden="true">
+                              {moment.icon === 'coffee' && <Coffee size={32} />}
+                              {moment.icon === 'utensils' && <Utensils size={32} />}
+                              {moment.icon === 'wine' && <Wine size={32} />}
+                            </span>
+                            <h3 className="about-flip-front-title">{meta.label}</h3>
+                            <span className="about-flip-front-sub">{meta.sub}</span>
+                          </div>
+
+                          {/* DORSO: Historia revelada al scrollear */}
+                          <div className="about-flip-face about-flip-back">
+                            <div className="about-flip-back-head">
+                              <span className="about-flip-mini-icon" aria-hidden="true">
+                                {moment.icon === 'coffee' && <Coffee size={17} />}
+                                {moment.icon === 'utensils' && <Utensils size={17} />}
+                                {moment.icon === 'wine' && <Wine size={17} />}
+                              </span>
+                              <div>
+                                <strong>{meta.label}</strong>
+                                <span>{meta.sub}</span>
+                              </div>
+                            </div>
+                            <p className="about-flip-back-text">{renderRichText(moment.text)}</p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
