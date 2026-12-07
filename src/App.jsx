@@ -1561,148 +1561,140 @@ export default function App() {
           </div>
         </section>
 
-        {/* 6. CIERRE LOGÍSTICO Y DUDAS: HORARIOS EN VIVO & PREGUNTAS FRECUENTES DESPLEGABLES */}
-        <section id="horarios-faq" className="schedule-faq-section" aria-label="Horarios de atención y preguntas frecuentes">
+        {/* 6A. HORARIOS DE ATENCIÓN (SECCIÓN INDEPENDIENTE) */}
+        <section id="horarios-faq" className="schedule-faq-section" aria-label="Horarios de atención">
           <div className="container">
-            <div className="schedule-faq-grid">
-              {/* Tarjeta de Horarios del Local y Delivery en 2 columnas con resaltado de HOY */}
-              <div className="schedule-box">
-                <div className="schedule-box-header">
-                  <span className="section-eyebrow">
-                    <Clock size={14} /> Nuestros Horarios
-                  </span>
-                  <div className={`live-status-pill-lg ${liveStatus.isOpen ? 'is-open' : 'is-closed'}`}>
-                    <span className="status-dot" />
-                    <strong>{liveStatus.label}</strong>
-                    <span className="live-status-sep">·</span>
-                    <span className="live-status-detail-inline">{liveStatus.detail}</span>
-                  </div>
-                </div>
+            <div className="schedule-box">
+              <div className="schedule-box-header">
+                <span className="section-eyebrow">
+                  <Clock size={14} /> Nuestros Horarios
+                </span>
+              </div>
 
-                <h2 className="schedule-box-title">Salón, Deck Exterior &amp; Delivery</h2>
+              <h2 className="schedule-box-title">Salón, Deck Exterior &amp; Delivery</h2>
 
-                <div className="schedule-columns-grid">
-                  {/* Columna 1: Salón & Take Away */}
-                  <div className="schedule-panel">
-                    <div className="schedule-panel-head">
-                      <div className="schedule-panel-title-wrap">
-                        <span className="schedule-panel-icon" aria-hidden="true">
-                          <Utensils size={16} />
-                        </span>
-                        <h3>Salón &amp; Take Away</h3>
-                      </div>
-                    </div>
-
-                    <div className="schedule-rows-stack">
-                      {SITE_CONFIG.schedule.salon.map((row, idx) => {
-                        const isToday =
-                          (idx === 0 && liveStatus.day >= 1 && liveStatus.day <= 5) ||
-                          (idx === 1 && liveStatus.day === 6) ||
-                          (idx === 2 && liveStatus.day === 0);
-
-                        return (
-                          <div
-                            key={idx}
-                            className={`schedule-row-card ${isToday ? 'is-today' : ''}`}
-                          >
-                            <div className="schedule-row-day">
-                              <span>{row.days}</span>
-                              {isToday && <span className="schedule-today-badge">HOY</span>}
-                            </div>
-                            <strong className="schedule-row-hours">{row.hours}</strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Columna 2: Delivery */}
-                  <div className="schedule-panel schedule-panel-delivery">
-                    <div className="schedule-panel-head">
-                      <div className="schedule-panel-title-wrap">
-                        <span className="schedule-panel-icon is-delivery" aria-hidden="true">
-                          <Truck size={16} />
-                        </span>
-                        <h3>Delivery</h3>
-                      </div>
-                      <span className={`delivery-mini-badge ${liveStatus.isDeliveryOpen ? 'is-open' : ''}`}>
-                        {liveStatus.deliveryLabel}
+              <div className="schedule-columns-grid">
+                {/* Columna 1: Salón & Take Away */}
+                <div className="schedule-panel">
+                  <div className="schedule-panel-head">
+                    <div className="schedule-panel-title-wrap">
+                      <span className="schedule-panel-icon" aria-hidden="true">
+                        <Utensils size={16} />
                       </span>
+                      <h3>Salón &amp; Take Away</h3>
                     </div>
+                  </div>
 
-                    <div className="schedule-rows-stack">
-                      {SITE_CONFIG.schedule.delivery.map((row, idx) => {
-                        const isActiveShift =
-                          (idx === 0 && liveStatus.activeDeliveryShift === 'midday') ||
-                          (idx === 1 && liveStatus.activeDeliveryShift === 'night');
+                  <div className="schedule-rows-stack">
+                    {SITE_CONFIG.schedule.salon.map((row, idx) => {
+                      const isToday =
+                        (idx === 0 && liveStatus.day >= 1 && liveStatus.day <= 5) ||
+                        (idx === 1 && liveStatus.day === 6) ||
+                        (idx === 2 && liveStatus.day === 0);
 
-                        return (
-                          <div
-                            key={idx}
-                            className={`schedule-row-card ${isActiveShift ? 'is-today' : ''}`}
-                          >
-                            <div className="schedule-row-day">
-                              <span>{row.days}</span>
-                              {isActiveShift && (
-                                <span className="schedule-today-badge is-live">AHORA</span>
-                              )}
-                            </div>
-                            <strong className="schedule-row-hours">{row.hours}</strong>
+                      return (
+                        <div
+                          key={idx}
+                          className={`schedule-row-card ${isToday ? 'is-today' : ''}`}
+                        >
+                          <div className="schedule-row-day">
+                            <span>{row.days}</span>
+                            {isToday && <span className="schedule-today-badge">HOY</span>}
                           </div>
-                        );
-                      })}
-                    </div>
-
-                    <p className="schedule-delivery-note">
-                      Envíos en la zona · Pedís directo por WhatsApp sin intermediarios.
-                    </p>
+                          <strong className="schedule-row-hours">{row.hours}</strong>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Pie compacto con CTA directo de WhatsApp */}
-                <div className="schedule-footer-bar">
-                  <div className="schedule-footer-address">
-                    <Clock size={16} />
-                    <div>
-                      <strong>¿Querés reservar mesa o hacer un pedido?</strong>
-                      <span>Te respondemos directo por WhatsApp en el momento</span>
+                {/* Columna 2: Delivery */}
+                <div className="schedule-panel schedule-panel-delivery">
+                  <div className="schedule-panel-head">
+                    <div className="schedule-panel-title-wrap">
+                      <span className="schedule-panel-icon is-delivery" aria-hidden="true">
+                        <Truck size={16} />
+                      </span>
+                      <h3>Delivery</h3>
                     </div>
+                    <span className={`delivery-mini-badge ${liveStatus.isDeliveryOpen ? 'is-open' : ''}`}>
+                      {liveStatus.deliveryLabel}
+                    </span>
                   </div>
-                  <a
-                    href={getWhatsAppUrl('Hola chicos! 👋 Vi los horarios en la web y les quería consultar por una reserva o pedido.')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="schedule-footer-wa-btn"
-                    onClick={() => trackWhatsAppLead('horarios')}
-                  >
-                    <MessageCircle size={16} />
-                    <span>Escribinos por acá</span>
-                  </a>
+
+                  <div className="schedule-rows-stack">
+                    {SITE_CONFIG.schedule.delivery.map((row, idx) => {
+                      const isActiveShift =
+                        (idx === 0 && liveStatus.activeDeliveryShift === 'midday') ||
+                        (idx === 1 && liveStatus.activeDeliveryShift === 'night');
+
+                      return (
+                        <div
+                          key={idx}
+                          className={`schedule-row-card ${isActiveShift ? 'is-today' : ''}`}
+                        >
+                          <div className="schedule-row-day">
+                            <span>{row.days}</span>
+                            {isActiveShift && (
+                              <span className="schedule-today-badge is-live">AHORA</span>
+                            )}
+                          </div>
+                          <strong className="schedule-row-hours">{row.hours}</strong>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <p className="schedule-delivery-note">
+                    Envíos en la zona · Pedís directo por WhatsApp sin intermediarios.
+                  </p>
                 </div>
               </div>
 
-              {/* Preguntas Frecuentes Desplegables (Acordeón semántico <details> sincronizado con Schema FAQPage) */}
-              <div className="faq-box">
-                <span className="section-eyebrow">
-                  <HelpCircle size={14} /> Preguntas Frecuentes
-                </span>
-                <h2 className="schedule-box-title">Dudas rápidas</h2>
-                <p className="schedule-box-detail">Tocá cualquier pregunta para ver la respuesta</p>
-                <div className="faq-list">
-                  {SITE_CONFIG.faqs.map((item, idx) => (
-                    <details key={idx} className="faq-item">
-                      <summary className="faq-question">
-                        <span>{item.q}</span>
-                        <span className="faq-icon-wrap" aria-hidden="true">
-                          <ChevronDown size={18} />
-                        </span>
-                      </summary>
-                      <div className="faq-answer">
-                        <p>{item.a}</p>
-                      </div>
-                    </details>
-                  ))}
+              {/* Pie compacto con CTA directo de WhatsApp */}
+              <div className="schedule-footer-bar">
+                <div className="schedule-footer-address">
+                  <Clock size={16} />
+                  <div>
+                    <strong>¿Querés reservar mesa o hacer un pedido?</strong>
+                    <span>Te respondemos directo por WhatsApp en el momento</span>
+                  </div>
                 </div>
+                <a
+                  href={getWhatsAppUrl('Hola chicos! 👋 Vi los horarios en la web y les quería consultar por una reserva o pedido.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="schedule-footer-wa-btn"
+                  onClick={() => trackWhatsAppLead('horarios')}
+                >
+                  <MessageCircle size={16} />
+                  <span>Escribinos por acá</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6B. DUDAS RÁPIDAS / PREGUNTAS FRECUENTES (SECCIÓN INDEPENDIENTE) */}
+        <section id="dudas-rapidas" className="faq-standalone-section" aria-label="Dudas rápidas y preguntas frecuentes">
+          <div className="container">
+            <div className="faq-box">
+              <h2 className="schedule-box-title">Dudas rápidas</h2>
+              <p className="schedule-box-detail">Tocá cualquier pregunta para ver la respuesta</p>
+              <div className="faq-list">
+                {SITE_CONFIG.faqs.map((item, idx) => (
+                  <details key={idx} className="faq-item">
+                    <summary className="faq-question">
+                      <span>{item.q}</span>
+                      <span className="faq-icon-wrap" aria-hidden="true">
+                        <ChevronDown size={18} />
+                      </span>
+                    </summary>
+                    <div className="faq-answer">
+                      <p>{item.a}</p>
+                    </div>
+                  </details>
+                ))}
               </div>
             </div>
           </div>
@@ -1712,9 +1704,6 @@ export default function App() {
         <section id="ubicacion" className="fullwidth-map-section" aria-label="Ubicación de BOIS en Google Maps">
           <div className="container">
             <div className="section-header map-section-header">
-              <span className="section-eyebrow">
-                <MapPin size={14} /> Ubicación
-              </span>
               <h2 className="section-title">{SITE_CONFIG.introSection.title}</h2>
               <p className="section-description">{renderRichText(SITE_CONFIG.introSection.lead)}</p>
             </div>

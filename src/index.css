@@ -10762,6 +10762,39 @@ a {
   }
 }
 
+/* ==========================================================================
+   SECCIÓN INDEPENDIENTE DE DUDAS RÁPIDAS + ALTERNANCIA LIMPIA CON MAPA
+   ========================================================================== */
+.faq-standalone-section {
+  background: var(--bg-page);
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+}
+
+.faq-standalone-section .faq-box {
+  padding-top: 0;
+  border-top: none;
+  align-items: center;
+}
+
+.faq-standalone-section .faq-item {
+  background: #ffffff;
+}
+
+.fullwidth-map-section {
+  background: #ffffff;
+  border-top: 1px solid rgba(26, 72, 97, 0.08);
+}
+
+@media (min-width: 861px) {
+  .faq-standalone-section {
+    min-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }
