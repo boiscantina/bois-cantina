@@ -1041,7 +1041,7 @@ export default function App() {
                       ¿Todavía no sabés qué comer hoy?
                     </strong>
                     <p className="daily-menu-cta-hint">
-                      Sacamos un plato casero distinto desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual y te contamos qué queda.
+                      De lunes a sábados elaboramos distintos platos ricos &amp; abundantes desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual para reservarlo.
                     </p>
                     <a
                       href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
@@ -1051,7 +1051,7 @@ export default function App() {
                       onClick={() => trackWhatsAppLead('menu_ejecutivo')}
                     >
                       <MessageCircle size={18} />
-                      <span>Consultar qué salió hoy</span>
+                      <span>Preguntanos qué hay hoy</span>
                       <ArrowUpRight size={16} />
                     </a>
                   </div>
