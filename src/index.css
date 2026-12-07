@@ -10136,3 +10136,120 @@ a {
     font-size: 0.92rem;
   }
 }
+
+/* ==========================================================================
+   ANIMACIONES DEL BOTÓN FLOTANTE DEL CARRITO + ENTRADA EDITORIAL DE SECCIONES
+   ========================================================================== */
+@keyframes cartPillEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cartPillSheen {
+  0%, 72% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.65;
+  }
+  92% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cartPillRipple {
+  0% {
+    box-shadow:
+      0 16px 38px rgba(26, 72, 97, 0.24),
+      0 0 0 0 rgba(26, 72, 97, 0.35);
+  }
+  100% {
+    box-shadow:
+      0 16px 38px rgba(26, 72, 97, 0.22),
+      0 0 0 18px rgba(26, 72, 97, 0);
+  }
+}
+
+.floating-cart-pill {
+  overflow: hidden;
+  animation: cartPillEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.floating-cart-pill.has-items::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: cartPillSheen 5.2s ease-in-out infinite;
+}
+
+.floating-cart-pill.is-pulsing {
+  animation:
+    cartPillBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    cartPillRipple 0.7s ease-out;
+}
+
+.floating-cart-pill.is-pulsing .floating-cart-count {
+  transform: scale(1.22);
+}
+
+.floating-cart-count {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Entrada editorial suave (blur + lift) para eyebrows, títulos y textos de secciones */
+.editorial-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    filter 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+.editorial-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-cart-pill,
+  .floating-cart-pill.has-items::after,
+  .floating-cart-pill.is-pulsing {
+    animation: none !important;
+  }
+
+  .editorial-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

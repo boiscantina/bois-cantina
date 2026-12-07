@@ -344,6 +344,56 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Animación editorial de entrada (scroll-reveal) para títulos, eyebrows y textos de cada sección
+  useEffect(() => {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || typeof IntersectionObserver === 'undefined') return;
+
+    const selectors = [
+      'main section:not(.hero-section) .section-eyebrow',
+      'main section:not(.hero-section) .section-title',
+      'main section:not(.hero-section) .about-title',
+      'main section:not(.hero-section) .schedule-box-title',
+      'main section:not(.hero-section) .faq-title',
+      'main section:not(.hero-section) .map-band-title',
+      'main section:not(.hero-section) .section-description',
+      'main section:not(.hero-section) .about-intro',
+      'main section:not(.hero-section) .schedule-box-detail',
+      'main section:not(.hero-section) .quick-order-text strong',
+      'main section:not(.hero-section) .quick-order-text span',
+      'main section:not(.hero-section) .daily-menu-cta-hook',
+      'main section:not(.hero-section) .daily-menu-cta-hint',
+    ].join(', ');
+
+    const nodes = Array.from(document.querySelectorAll(selectors));
+    if (!nodes.length) return;
+
+    // Agrupamos por sección para escalonar (stagger) eyebrow -> título -> texto
+    const sectionCounts = new WeakMap();
+    nodes.forEach((el) => {
+      const sec = el.closest('section') || document.body;
+      const idx = sectionCounts.get(sec) || 0;
+      sectionCounts.set(sec, idx + 1);
+      el.classList.add('editorial-reveal');
+      el.style.setProperty('--reveal-delay', `${Math.min(idx, 4) * 90}ms`);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    nodes.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   // Activar giro 3D de las tarjetas 1 por 1 con Sticky Scroll Pinning en escritorio (#menu-del-dia y #sobre-bois)
   useEffect(() => {
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
