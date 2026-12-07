@@ -10488,22 +10488,12 @@ a {
     padding-bottom: 0;
   }
 
-  /* Menú del Día: unión prolija entre las 3 fotos y las tarjetas En Salón / Take Away */
-  .daily-menu-section {
+  /* Menú del Día completo en 100vh sticky (sin brecha entre fotos y tarjetas) */
+  .daily-menu-section.daily-menu-sticky-runway {
+    padding-top: 0;
     padding-bottom: 0;
-  }
-
-  .daily-menu-card {
-    gap: 0;
-  }
-
-  .daily-menu-top {
-    padding-bottom: 12px;
-  }
-
-  .daily-menu-sticky-runway {
-    height: 215vh;
-    margin-top: -56px;
+    height: 230vh;
+    margin-top: 0;
     position: relative;
   }
 
@@ -10512,11 +10502,93 @@ a {
     top: 0;
     height: 100vh;
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 22px;
-    padding-top: 52px;
-    padding-bottom: 24px;
+    padding-top: 56px;
+    padding-bottom: 16px;
+  }
+
+  .daily-menu-card {
+    gap: 16px;
+  }
+
+  .daily-menu-top {
+    gap: 16px;
+    padding-bottom: 0;
+  }
+
+  .daily-menu-title {
+    margin-bottom: 4px;
+  }
+
+  .daily-menu-photo-card {
+    aspect-ratio: auto;
+    height: clamp(128px, 18vh, 174px);
+  }
+
+  .daily-flip-card,
+  .daily-flip-inner {
+    min-height: clamp(216px, 26vh, 248px);
+  }
+
+  .daily-flip-front {
+    padding: 20px 22px;
+    gap: 8px;
+  }
+
+  .daily-flip-icon-circle {
+    width: 54px;
+    height: 54px;
+  }
+
+  .daily-menu-option-card {
+    padding: 18px 22px;
+    gap: 12px;
+  }
+
+  .daily-menu-option-head {
+    padding-bottom: 10px;
+  }
+
+  .daily-menu-includes-list {
+    gap: 7px;
+  }
+
+  .daily-menu-includes-list li {
+    font-size: 0.86rem;
+  }
+
+  .daily-menu-cta-bar.daily-menu-cta-centered {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 20px;
+    padding: 16px 22px;
+  }
+
+  .daily-menu-cta-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .daily-menu-cta-centered .daily-menu-cta-hint {
+    text-align: left;
+    justify-content: flex-start;
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.4;
+    max-width: 580px;
+  }
+
+  .daily-menu-cta-bar .btn-daily-menu-wa {
+    flex-shrink: 0;
+  }
+
+  .daily-scroll-hint {
+    margin-top: 2px;
   }
 }
 
@@ -10525,13 +10597,27 @@ a {
     --section-pad-y: 74px;
   }
 
-  .daily-menu-card {
-    gap: 28px;
+  .daily-menu-section.daily-menu-sticky-runway {
+    height: auto;
+    padding-top: var(--section-pad-y);
+    padding-bottom: var(--section-pad-y);
   }
 
-  .daily-menu-sticky-runway {
-    margin-top: 0;
+  .daily-menu-sticky-stage {
+    position: static;
     height: auto;
+    padding: 0;
+  }
+
+  .daily-menu-card {
+    gap: 24px;
+  }
+
+  .daily-menu-cta-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
   }
 }
 

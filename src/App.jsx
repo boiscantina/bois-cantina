@@ -987,147 +987,148 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2B. MENÚ DEL DÍA / MENÚ EJECUTIVO (LUNES A VIERNES DESDE LAS 11 HS) */}
+        {/* 2B. MENÚ DEL DÍA / MENÚ EJECUTIVO (STICKY FULL-SCREEN + GIRO 3D AL SCROLLEAR) */}
         <section
           id="menu-del-dia"
-          className="daily-menu-section"
+          ref={dailyMenuRunwayRef}
+          className="daily-menu-section daily-menu-sticky-runway"
           aria-label="Menú del Día y Menú Ejecutivo en Mar del Plata"
         >
-          <div className="container">
-            <div className="daily-menu-card">
-              <div className="daily-menu-top">
-                <div className="daily-menu-intro">
-                  <div className="section-eyebrow-live-row">
-                    <span className="section-eyebrow">
-                      <Clock size={14} /> {SITE_CONFIG.dailyMenuSection.eyebrow}
-                    </span>
+          <div className="daily-menu-sticky-stage">
+            <div className="container">
+              <div className="daily-menu-card">
+                <div className="daily-menu-top">
+                  <div className="daily-menu-intro">
+                    <div className="section-eyebrow-live-row">
+                      <span className="section-eyebrow">
+                        <Clock size={14} /> {SITE_CONFIG.dailyMenuSection.eyebrow}
+                      </span>
+                    </div>
+                    <h2 className="section-title daily-menu-title">
+                      {SITE_CONFIG.dailyMenuSection.title}
+                    </h2>
+                    <p className="section-description daily-menu-desc">
+                      {renderRichText(SITE_CONFIG.dailyMenuSection.description)}
+                    </p>
                   </div>
-                  <h2 className="section-title daily-menu-title">
-                    {SITE_CONFIG.dailyMenuSection.title}
-                  </h2>
-                  <p className="section-description daily-menu-desc">
-                    {renderRichText(SITE_CONFIG.dailyMenuSection.description)}
-                  </p>
+
+                  {/* Fotos reales de platos del mediodía */}
+                  <div className="daily-menu-photos-grid" role="list" aria-label="Ejemplos de platos del menú del día">
+                    {SITE_CONFIG.dailyMenuSection.photos.map((photo, idx) => (
+                      <figure key={idx} className="daily-menu-photo-card" role="listitem">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          loading="lazy"
+                          className="daily-menu-photo-img"
+                        />
+                        <figcaption className="daily-menu-photo-caption">
+                          {photo.caption}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Fotos reales de platos del mediodía */}
-                <div className="daily-menu-photos-grid" role="list" aria-label="Ejemplos de platos del menú del día">
-                  {SITE_CONFIG.dailyMenuSection.photos.map((photo, idx) => (
-                    <figure key={idx} className="daily-menu-photo-card" role="listitem">
-                      <img
-                        src={photo.src}
-                        alt={photo.alt}
-                        loading="lazy"
-                        className="daily-menu-photo-img"
-                      />
-                      <figcaption className="daily-menu-photo-caption">
-                        {photo.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
+                {/* 2 Tarjetas de Precio con Giro 3D al scrollear: Salón (18.500) y Take Away (13.500) */}
+                <div className="daily-menu-options-grid">
+                  {SITE_CONFIG.dailyMenuSection.options.map((opt, idx) => {
+                    const isSalon = opt.id === 'salon';
+                    const isFlipped = !!flippedMenuOptions[idx];
 
-              {/* 2 Tarjetas de Precio con Sticky Scroll Pinning + Giro 3D: Salón ($18.500) y Take Away ($13.500) */}
-              <div ref={dailyMenuRunwayRef} className="daily-menu-sticky-runway">
-                <div className="daily-menu-sticky-stage">
-                  <div className="daily-menu-options-grid">
-                    {SITE_CONFIG.dailyMenuSection.options.map((opt, idx) => {
-                      const isSalon = opt.id === 'salon';
-                      const isFlipped = !!flippedMenuOptions[idx];
+                    return (
+                      <div
+                        key={opt.id}
+                        ref={(el) => {
+                          dailyMenuCardRefs.current[idx] = el;
+                        }}
+                        className={`daily-flip-card ${isFlipped ? 'is-flipped' : ''}`}
+                        onClick={() =>
+                          setFlippedMenuOptions((prev) => {
+                            const next = [...prev];
+                            next[idx] = !next[idx];
+                            return next;
+                          })
+                        }
+                        title="Tocá para girar la tarjeta"
+                      >
+                        <div className="daily-flip-inner">
+                          {/* FRENTE: Modalidad + ícono centrado antes del giro */}
+                          <div className={`daily-flip-face daily-flip-front ${isSalon ? 'is-featured' : ''}`}>
+                            <span className="daily-flip-icon-circle" aria-hidden="true">
+                              {isSalon ? <Utensils size={28} /> : <ShoppingBag size={28} />}
+                            </span>
+                            <span className="daily-flip-front-badge">{opt.badge}</span>
+                            <h3 className="daily-flip-front-title">{opt.title}</h3>
+                            <span className="daily-flip-front-sub">
+                              {isSalon
+                                ? 'Almorzá tranquilo en nuestra esquina'
+                                : 'Listo para retirar y llevar'}
+                            </span>
+                          </div>
 
-                      return (
-                        <div
-                          key={opt.id}
-                          ref={(el) => {
-                            dailyMenuCardRefs.current[idx] = el;
-                          }}
-                          className={`daily-flip-card ${isFlipped ? 'is-flipped' : ''}`}
-                          onClick={() =>
-                            setFlippedMenuOptions((prev) => {
-                              const next = [...prev];
-                              next[idx] = !next[idx];
-                              return next;
-                            })
-                          }
-                          title="Tocá para girar la tarjeta"
-                        >
-                          <div className="daily-flip-inner">
-                            {/* FRENTE: Modalidad + ícono centrado antes del giro */}
-                            <div className={`daily-flip-face daily-flip-front ${isSalon ? 'is-featured' : ''}`}>
-                              <span className="daily-flip-icon-circle" aria-hidden="true">
-                                {isSalon ? <Utensils size={30} /> : <ShoppingBag size={30} />}
-                              </span>
-                              <span className="daily-flip-front-badge">{opt.badge}</span>
-                              <h3 className="daily-flip-front-title">{opt.title}</h3>
-                              <span className="daily-flip-front-sub">
-                                {isSalon
-                                  ? 'Almorzá tranquilo en nuestra esquina'
-                                  : 'Listo para retirar y llevar'}
-                              </span>
-                            </div>
-
-                            {/* DORSO: Precio e incluidos revelados al scrollear */}
-                            <div
-                              className={`daily-flip-face daily-flip-back daily-menu-option-card ${
-                                isSalon ? 'is-featured' : ''
-                              }`}
-                            >
-                              <div className="daily-menu-option-head">
-                                <div>
-                                  <span className="daily-menu-option-badge">{opt.badge}</span>
-                                  <h3 className="daily-menu-option-title">{opt.title}</h3>
-                                </div>
-                                <div className="daily-menu-price-box">
-                                  <span className="daily-menu-price-value">
-                                    {opt.price.toLocaleString('es-AR')}
-                                  </span>
-                                </div>
+                          {/* DORSO: Precio e incluidos revelados al scrollear */}
+                          <div
+                            className={`daily-flip-face daily-flip-back daily-menu-option-card ${
+                              isSalon ? 'is-featured' : ''
+                            }`}
+                          >
+                            <div className="daily-menu-option-head">
+                              <div>
+                                <span className="daily-menu-option-badge">{opt.badge}</span>
+                                <h3 className="daily-menu-option-title">{opt.title}</h3>
                               </div>
-                              <ul className="daily-menu-includes-list">
-                                {opt.includes.map((line, i) => (
-                                  <li key={i}>
-                                    <CheckCircle2 size={15} />
-                                    <span>{line}</span>
-                                  </li>
-                                ))}
-                              </ul>
+                              <div className="daily-menu-price-box">
+                                <span className="daily-menu-price-value">
+                                  {opt.price.toLocaleString('es-AR')}
+                                </span>
+                              </div>
                             </div>
+                            <ul className="daily-menu-includes-list">
+                              {opt.includes.map((line, i) => (
+                                <li key={i}>
+                                  <CheckCircle2 size={15} />
+                                  <span>{line}</span>
+                                </li>
+                              ))}
+                            </ul>
                           </div>
                         </div>
-                      );
-                    })}
-                  </div>
+                      </div>
+                    );
+                  })}
+                </div>
 
-                  {/* CTA centrado con hook directo para consultar el plato del día */}
-                  <div className="daily-menu-cta-bar daily-menu-cta-centered">
+                {/* CTA centrado con hook directo para consultar el plato del día */}
+                <div className="daily-menu-cta-bar daily-menu-cta-centered">
+                  <div className="daily-menu-cta-copy">
                     <strong className="daily-menu-cta-hook">
                       ¿Todavía no sabés qué comer hoy?
                     </strong>
                     <p className="daily-menu-cta-hint">
                       De lunes a sábados elaboramos distintos platos ricos &amp; abundantes desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual para reservarlo.
                     </p>
-                    <a
-                      href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-daily-menu-wa"
-                      onClick={() => trackWhatsAppLead('menu_ejecutivo')}
-                    >
-                      <MessageCircle size={18} />
-                      <span>Preguntanos qué hay hoy</span>
-                      <ArrowUpRight size={16} />
-                    </a>
                   </div>
+                  <a
+                    href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-daily-menu-wa"
+                    onClick={() => trackWhatsAppLead('menu_ejecutivo')}
+                  >
+                    <MessageCircle size={18} />
+                    <span>Preguntanos qué hay hoy</span>
+                    <ArrowUpRight size={16} />
+                  </a>
+                </div>
 
-                  {/* Indicador sutil de scroll-reveal en escritorio */}
-                  <div className="daily-scroll-hint" aria-hidden="true">
-                    <span>
-                      {flippedMenuOptions.every(Boolean)
-                        ? 'Seguí bajando para ver qué dicen nuestros clientes ↓'
-                        : 'Deslizá despacio para revelar precios e incluidos ↓'}
-                    </span>
-                  </div>
+                {/* Indicador sutil de scroll-reveal en escritorio */}
+                <div className="daily-scroll-hint" aria-hidden="true">
+                  <span>
+                    {flippedMenuOptions.every(Boolean)
+                      ? 'Seguí bajando para ver qué dicen nuestros clientes ↓'
+                      : 'Deslizá despacio para revelar precios e incluidos ↓'}
+                  </span>
                 </div>
               </div>
             </div>
