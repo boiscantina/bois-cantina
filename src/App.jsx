@@ -714,15 +714,17 @@ export default function App() {
                         loading="lazy"
                         className="burger-delivery-img"
                       />
-                      {burger.badge && (
-                        <span className={`burger-delivery-badge-overlay ${burger.isNew ? 'is-new-badge' : ''}`}>
-                          {burger.badge}
-                        </span>
-                      )}
                     </button>
 
                     <div className="burger-delivery-info">
-                      <h3 className="burger-delivery-title">{burger.name}</h3>
+                      <div className="burger-delivery-title-line">
+                        <h3 className="burger-delivery-title">{burger.name}</h3>
+                        {burger.badge && (
+                          <span className={`burger-delivery-subtitle-light ${burger.isNew ? 'is-new-subtitle' : ''}`}>
+                            {burger.badge}
+                          </span>
+                        )}
+                      </div>
 
                       <div className="burger-delivery-meta-row">
                         <button

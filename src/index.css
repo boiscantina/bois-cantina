@@ -9487,3 +9487,35 @@ a {
   line-height: 1.5;
   color: var(--text-secondary);
 }
+
+/* Subtítulo light junto al nombre de cada burger (fotos 100% limpias sin badges encima) */
+.burger-delivery-title-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  line-height: 1.2;
+}
+
+.burger-delivery-subtitle-light {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+
+.burger-delivery-subtitle-light.is-new-subtitle {
+  color: #15803d;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .burger-delivery-title-line {
+    gap: 2px 5px;
+  }
+
+  .burger-delivery-subtitle-light {
+    font-size: 0.67rem;
+  }
+}
