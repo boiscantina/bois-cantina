@@ -485,9 +485,9 @@ export default function BurgerMenuDrawer({
                           <strong>{promo.name}</strong>
                           <span>
                             {promo.regularPrice && (
-                              <s>${promo.regularPrice.toLocaleString('es-AR')}</s>
+                              <s>{promo.regularPrice.toLocaleString('es-AR')}</s>
                             )}{' '}
-                            <b>${promo.price.toLocaleString('es-AR')}</b>
+                            <b>{promo.price.toLocaleString('es-AR')}</b>
                           </span>
                         </div>
                         <button
@@ -574,7 +574,7 @@ export default function BurgerMenuDrawer({
                                   {sizeKey.charAt(0).toUpperCase() + sizeKey.slice(1)}
                                 </span>
                                 <span className="size-price">
-                                  ${sizePrice.toLocaleString('es-AR')}
+                                  {sizePrice.toLocaleString('es-AR')}
                                 </span>
                               </button>
                             );
@@ -848,7 +848,7 @@ export default function BurgerMenuDrawer({
                                 <span className="extras-toggle-label">
                                   <Plus size={12} />
                                   {itemExtrasCount > 0
-                                    ? `Extras (${itemExtrasCount}) · +$${itemExtrasSum.toLocaleString('es-AR')}`
+                                    ? `Extras (${itemExtrasCount}) · +${itemExtrasSum.toLocaleString('es-AR')}`
                                     : 'Añadir extra'}
                                 </span>
                                 <ChevronDown size={13} className="extras-toggle-chevron" />
@@ -876,7 +876,7 @@ export default function BurgerMenuDrawer({
                                                 >
                                                   <span>{isOn ? '✓' : '+'} {extra.name}</span>
                                                   <span className="extra-chip-price">
-                                                    ${extra.price.toLocaleString('es-AR')}
+                                                    {extra.price.toLocaleString('es-AR')}
                                                   </span>
                                                 </button>
                                               );
@@ -899,7 +899,7 @@ export default function BurgerMenuDrawer({
                                         >
                                           <span>{isOn ? '✓' : '+'} {extra.name}</span>
                                           <span className="extra-chip-price">
-                                            ${extra.price.toLocaleString('es-AR')}
+                                            {extra.price.toLocaleString('es-AR')}
                                           </span>
                                         </button>
                                       );
@@ -929,7 +929,7 @@ export default function BurgerMenuDrawer({
                     <div className="checkout-promo-upsell-text">
                       <span className="checkout-promo-upsell-kicker">🔥 ¿Sabías? Promo de hoy {todayDayLabel}</span>
                       <strong>
-                        {todayPromos[0].name} (2 dobles con papas) por ${todayPromos[0].price.toLocaleString('es-AR')}
+                        {todayPromos[0].name} (2 dobles con papas) por {todayPromos[0].price.toLocaleString('es-AR')}
                       </strong>
                     </div>
                     <button

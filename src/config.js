@@ -348,7 +348,7 @@ export const SITE_CONFIG = {
       badge: "★ NUEVA · Ahumada y cremosa",
       isNew: true,
       recommendedExtra: "bacon",
-      recommendedExtraTip: "Recomendamos sumar extra Bacon (+$1.000)",
+      recommendedExtraTip: "Recomendamos sumar extra Bacon (+1.000)",
       image: "/images/burgers/tasty-bites.jpg",
       prices: { simple: 17000, doble: 21000, triple: 23000 },
       defaultSize: "doble",

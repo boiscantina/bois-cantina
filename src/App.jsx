@@ -699,7 +699,7 @@ export default function App() {
                             <h3 className="daily-promo-title">{promo.name}</h3>
                             {savings > 0 && (
                               <span className="daily-promo-save-badge">
-                                Ahorrás ${savings.toLocaleString('es-AR')}
+                                Ahorrás {savings.toLocaleString('es-AR')}
                               </span>
                             )}
                           </div>
@@ -710,11 +710,11 @@ export default function App() {
                           <div className="daily-promo-prices">
                             {promo.regularPrice && (
                               <span className="daily-promo-old-price">
-                                ${promo.regularPrice.toLocaleString('es-AR')}
+                                {promo.regularPrice.toLocaleString('es-AR')}
                               </span>
                             )}
                             <strong className="daily-promo-now-price">
-                              ${promo.price.toLocaleString('es-AR')}
+                              {promo.price.toLocaleString('es-AR')}
                             </strong>
                           </div>
 
@@ -729,7 +729,7 @@ export default function App() {
                                 <Minus size={14} />
                               </button>
                               <span className="stepper-count">
-                                {promoInCart.quantity} · ${(promoInCart.price * promoInCart.quantity).toLocaleString('es-AR')}
+                                {promoInCart.quantity} · <span className="price-editorial">{(promoInCart.price * promoInCart.quantity).toLocaleString('es-AR')}</span>
                               </span>
                               <button
                                 type="button"
@@ -878,7 +878,7 @@ export default function App() {
                               <Minus size={14} />
                             </button>
                             <span className="stepper-count">
-                              {cartItem.quantity} · ${(cartItem.price * cartItem.quantity).toLocaleString('es-AR')}
+                              {cartItem.quantity} · <span className="price-editorial">{(cartItem.price * cartItem.quantity).toLocaleString('es-AR')}</span>
                             </span>
                             <button
                               type="button"
@@ -896,7 +896,9 @@ export default function App() {
                             onClick={() => addBurgerInline(burger)}
                           >
                             <Plus size={14} />
-                            <span>Agregar · ${activePrice.toLocaleString('es-AR')}</span>
+                            <span>
+                              Agregar · <span className="price-editorial">{activePrice.toLocaleString('es-AR')}</span>
+                            </span>
                           </button>
                         )}
                       </div>
@@ -1016,7 +1018,7 @@ export default function App() {
                                 </div>
                                 <div className="daily-menu-price-box">
                                   <span className="daily-menu-price-value">
-                                    ${opt.price.toLocaleString('es-AR')}
+                                    {opt.price.toLocaleString('es-AR')}
                                   </span>
                                 </div>
                               </div>

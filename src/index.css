@@ -9887,3 +9887,38 @@ a {
     opacity: 0.85;
   }
 }
+
+/* ==========================================================================
+   TIPOGRAFÍA EDITORIAL (DISPLAY) EN PRECIOS DE CATÁLOGO Y "ARMÁ TU PEDIDO"
+   ========================================================================== */
+.price-editorial,
+.daily-promo-now-price,
+.daily-promo-old-price,
+.drawer-size-pill .size-price,
+.drawer-daily-promo-text span b,
+.drawer-daily-promo-text span s,
+.extra-chip-price {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.drawer-size-pill .size-price {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.drawer-daily-promo-text span b {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.btn-delivery-add .price-editorial,
+.stepper-count .price-editorial {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.extra-chip-price {
+  font-weight: 700;
+}
