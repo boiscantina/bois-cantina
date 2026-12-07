@@ -10795,6 +10795,89 @@ a {
   }
 }
 
+/* ==========================================================================
+   ANIMACIÓN EDITORIAL EN LA TARJETA DE PUNTAJE 4.9★ DE GOOGLE MAPS
+   ========================================================================== */
+@keyframes reviewsStarWave {
+  0%, 58%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 0 rgba(251, 188, 4, 0));
+  }
+  70% {
+    transform: scale(1.26) rotate(-8deg);
+    filter: drop-shadow(0 0 6px rgba(251, 188, 4, 0.72));
+  }
+  82% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 0 rgba(251, 188, 4, 0));
+  }
+}
+
+@keyframes reviewsScoreSheen {
+  0%, 62% {
+    transform: translateX(-160%) skewX(-22deg);
+    opacity: 0;
+  }
+  72% {
+    opacity: 0.75;
+  }
+  92% {
+    transform: translateX(280%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(280%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.reviews-score-hero-card.reviews-score-editorial {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
+}
+
+.reviews-score-hero-card.reviews-score-editorial:hover {
+  transform: translateY(-3px);
+  border-color: rgba(26, 72, 97, 0.28);
+  box-shadow: 0 18px 38px rgba(18, 52, 71, 0.12);
+}
+
+.reviews-score-hero-card.reviews-score-editorial::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 223, 165, 0.36) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  animation: reviewsScoreSheen 4.8s ease-in-out infinite;
+}
+
+.reviews-score-hero-card.reviews-score-editorial .stars-row-google svg {
+  animation: reviewsStarWave 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.reviews-score-hero-card.reviews-score-editorial .stars-row-google svg:nth-child(1) { animation-delay: 0s; }
+.reviews-score-hero-card.reviews-score-editorial .stars-row-google svg:nth-child(2) { animation-delay: 0.1s; }
+.reviews-score-hero-card.reviews-score-editorial .stars-row-google svg:nth-child(3) { animation-delay: 0.2s; }
+.reviews-score-hero-card.reviews-score-editorial .stars-row-google svg:nth-child(4) { animation-delay: 0.3s; }
+.reviews-score-hero-card.reviews-score-editorial .stars-row-google svg:nth-child(5) { animation-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-score-hero-card.reviews-score-editorial::after,
+  .reviews-score-hero-card.reviews-score-editorial .stars-row-google svg {
+    animation: none !important;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }

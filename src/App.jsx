@@ -371,6 +371,9 @@ export default function App() {
     const selectors = [
       'main section:not(.hero-section) .section-eyebrow',
       'main section:not(.hero-section) .section-title',
+      'main section:not(.hero-section) .reviews-section-title',
+      'main section:not(.hero-section) .reviews-section-subtitle',
+      'main section:not(.hero-section) .reviews-score-hero-card',
       'main section:not(.hero-section) .about-title',
       'main section:not(.hero-section) .schedule-box-title',
       'main section:not(.hero-section) .faq-title',
@@ -1168,7 +1171,7 @@ export default function App() {
                 </div>
 
                 <h2 className="reviews-section-title">
-                  Lo que dicen quienes ya pasaron por BOIS.
+                  Lo que dicen quienes ya vinieron
                 </h2>
                 <p className="reviews-section-subtitle">
                   {renderRichText(
