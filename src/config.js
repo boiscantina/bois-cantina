@@ -140,7 +140,7 @@ export const SITE_CONFIG = {
     eyebrow: "Armá tu pedido desde acá",
     title: "Si vas a darte el gusto,\nque valga la pena",
     description:
-      "Cocinamos con **ingredientes de primera**, **carne fresca** con un blend premium, **porciones abundantes** y **al mejor precio**.",
+      "Carne fresca con **blend de tapa de asado y roastbeef**, **pan estilo brioché de papa con cúrcuma** y **papas fritas crocantes incluidas** en todas. También tenés **pan sin TACC**, **medallón vegano opcional** y **promos todos los días**.",
     specs: [
       { icon: "beef", text: "Blend de tapa de asado y roastbeef" },
       { icon: "wheat", text: "Pan estilo brioché de papa con cúrcuma" },

@@ -585,31 +585,6 @@ export default function App() {
                 <p className="section-description burgers-delivery-lead">
                   {renderRichText(SITE_CONFIG.burgersSection.description)}
                 </p>
-
-                <div className="burgers-specs-marquee" aria-label="Diferenciales de nuestras hamburguesas">
-                  <div className="burgers-specs-pills">
-                    {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
-                      <div key={`spec-a-${idx}`} className={`burger-spec-pill spec-${spec.icon}`}>
-                        <span className="burger-spec-pill-icon" aria-hidden="true">
-                          {renderSpecIcon(spec.icon)}
-                        </span>
-                        <span>{spec.text}</span>
-                      </div>
-                    ))}
-                    {SITE_CONFIG.burgersSection.specs.map((spec, idx) => (
-                      <div
-                        key={`spec-b-${idx}`}
-                        className={`burger-spec-pill is-marquee-dup spec-${spec.icon}`}
-                        aria-hidden="true"
-                      >
-                        <span className="burger-spec-pill-icon" aria-hidden="true">
-                          {renderSpecIcon(spec.icon)}
-                        </span>
-                        <span>{spec.text}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
 
