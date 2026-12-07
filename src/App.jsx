@@ -913,11 +913,13 @@ export default function App() {
                 ))}
               </div>
 
-              {/* CTA directo para consultar el plato del día */}
-              <div className="daily-menu-cta-bar">
+              {/* CTA centrado con hook directo para consultar el plato del día */}
+              <div className="daily-menu-cta-bar daily-menu-cta-centered">
+                <strong className="daily-menu-cta-hook">
+                  ¿Todavía no sabés qué comer hoy?
+                </strong>
                 <p className="daily-menu-cta-hint">
-                  <Sparkles size={15} />
-                  <span>Cada día cambiamos la propuesta · Consultá el plato de hoy y reservalo sin esperas</span>
+                  Sacamos un plato casero distinto desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual y te contamos qué queda.
                 </p>
                 <a
                   href={getWhatsAppUrl(SITE_CONFIG.dailyMenuSection.ctaPrompt)}
@@ -927,7 +929,7 @@ export default function App() {
                   onClick={() => trackWhatsAppLead('menu_ejecutivo')}
                 >
                   <MessageCircle size={18} />
-                  <span>{SITE_CONFIG.dailyMenuSection.ctaText}</span>
+                  <span>Consultar qué salió hoy</span>
                   <ArrowUpRight size={16} />
                 </a>
               </div>
