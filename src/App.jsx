@@ -156,6 +156,7 @@ export default function App() {
   const [cartPulse, setCartPulse] = useState(false);
   const [flippedMoments, setFlippedMoments] = useState([false, false, false]);
   const momentRefs = useRef([]);
+  const aboutFlipGridRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
@@ -340,49 +341,60 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Activar giro 3D de las 3 tarjetas de "Especialistas en buenos planes" al scrollear
+  // Activar giro 3D de las 3 tarjetas 1 por 1 directamente vinculado al scroll
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      setFlippedMoments([true, true, true]);
-      return;
-    }
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setFlippedMoments([true, true, true]);
       return;
     }
 
-    const timers = [];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = Number(entry.target.getAttribute('data-moment-idx'));
-            const isDesktop = window.innerWidth > 860;
-            const delay = isDesktop ? idx * 240 : 120;
-            const t = setTimeout(() => {
-              setFlippedMoments((prev) => {
-                if (prev[idx]) return prev;
-                const next = [...prev];
-                next[idx] = true;
-                return next;
-              });
-            }, delay);
-            timers.push(t);
-            observer.unobserve(entry.target);
-          }
+    let rafId = null;
+    const updateFlipsFromScroll = () => {
+      rafId = null;
+      const vh = window.innerHeight || 800;
+      const isDesktop = window.innerWidth > 860;
+
+      if (isDesktop && aboutFlipGridRef.current) {
+        const rect = aboutFlipGridRef.current.getBoundingClientRect();
+        // Progreso 0 cuando el bloque asoma abajo -> 1 cuando ya subió al tercio superior
+        const progress = (vh * 0.86 - rect.top) / (vh * 0.62);
+        const next = [
+          progress >= 0.18,
+          progress >= 0.46,
+          progress >= 0.74,
+        ];
+        setFlippedMoments((prev) =>
+          prev[0] === next[0] && prev[1] === next[1] && prev[2] === next[2] ? prev : next
+        );
+      } else {
+        // En celular (apiladas): cada tarjeta gira al llegar al centro-bajo de la pantalla
+        const next = [0, 1, 2].map((idx) => {
+          const el = momentRefs.current[idx];
+          if (!el) return false;
+          const rect = el.getBoundingClientRect();
+          const cardCenter = rect.top + rect.height * 0.45;
+          return cardCenter < vh * 0.68;
         });
-      },
-      { threshold: 0.45, rootMargin: '0px 0px -8% 0px' }
-    );
+        setFlippedMoments((prev) =>
+          prev[0] === next[0] && prev[1] === next[1] && prev[2] === next[2] ? prev : next
+        );
+      }
+    };
 
-    momentRefs.current.forEach((el) => {
-      if (el) observer.observe(el);
-    });
+    const onScrollOrResize = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateFlipsFromScroll);
+      }
+    };
 
+    updateFlipsFromScroll();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
     return () => {
-      timers.forEach((t) => clearTimeout(t));
-      observer.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
     };
   }, []);
 
@@ -1280,7 +1292,12 @@ export default function App() {
                   <p className="about-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
                 )}
 
-                <div className="about-flip-grid" role="list" aria-label="Los 3 momentos del día en BOIS">
+                <div
+                  ref={aboutFlipGridRef}
+                  className="about-flip-grid"
+                  role="list"
+                  aria-label="Los 3 momentos del día en BOIS"
+                >
                   {SITE_CONFIG.about.moments.map((moment, idx) => {
                     const meta =
                       moment.icon === 'coffee'
