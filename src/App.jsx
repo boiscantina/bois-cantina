@@ -669,9 +669,9 @@ export default function App() {
             <div className="hero-direct">
               <h1 className="hero-title">
                 <span className="hero-title-main">
-                  <span className="hero-title-line">¿Te tienta probar</span>
+                  <span className="hero-title-line">La cantina con</span>
                   <span className="hero-title-line">las mejores <em>burgers</em></span>
-                  <span className="hero-title-line">de Mar del Plata?</span>
+                  <span className="hero-title-line">de Mar del Plata</span>
                 </span>
               </h1>
 
