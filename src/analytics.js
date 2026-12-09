@@ -1,4 +1,4 @@
-// Helper liviano para enviar eventos de clics e interacciones a Google Analytics 4 (G-MKD913NKDE), GTM y Meta Pixel (978053045172234)
+// Helper liviano para enviar eventos de clics e interacciones a Google Analytics 4 (G-MKD913NKDE), GTM y Meta Pixel (1168857825919367)
 function forwardToMetaPixel(eventName, params = {}) {
   if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
 
