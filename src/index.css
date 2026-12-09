@@ -10939,6 +10939,70 @@ a {
   }
 }
 
+/* ==========================================================================
+   ACORDEÓN HORIZONTAL CON SCROLL + LIGHTBOX EN FOTOS DE MENÚ DEL DÍA
+   ========================================================================== */
+.daily-menu-photo-card.daily-menu-accordion-panel {
+  border: 1px solid rgba(26, 72, 97, 0.14);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  background: var(--bois-blue-deep);
+}
+
+@media (min-width: 861px) {
+  .daily-menu-section.daily-menu-sticky-runway {
+    height: 265vh;
+  }
+
+  .daily-menu-photos-grid.daily-menu-accordion-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    height: clamp(148px, 20vh, 194px);
+  }
+
+  .daily-menu-photo-card.daily-menu-accordion-panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 16px;
+    overflow: hidden;
+    transition:
+      flex 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .daily-menu-accordion-panel .daily-menu-photo-img {
+    filter: brightness(0.76) saturate(0.92);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  }
+
+  .daily-menu-accordion-panel.is-active {
+    flex: 2.8 1 0;
+    border-color: var(--bois-blue);
+    box-shadow: 0 14px 30px rgba(18, 52, 71, 0.18);
+  }
+
+  .daily-menu-accordion-panel.is-active .daily-menu-photo-img {
+    filter: brightness(1) saturate(1.04);
+    transform: scale(1.02);
+  }
+
+  .daily-menu-accordion-panel .daily-menu-photo-caption {
+    opacity: 0.72;
+    transition: opacity 0.3s ease;
+  }
+
+  .daily-menu-accordion-panel.is-active .daily-menu-photo-caption {
+    opacity: 1;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }

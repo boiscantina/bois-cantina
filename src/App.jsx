@@ -139,6 +139,7 @@ export default function App() {
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [lightboxGallery, setLightboxGallery] = useState('venue');
   const [burgerCart, setBurgerCart] = useState([]);
   const [selectedBurgerSizes, setSelectedBurgerSizes] = useState(() => {
     const initial = {};
@@ -160,6 +161,7 @@ export default function App() {
   const momentRefs = useRef([]);
   const aboutRunwayRef = useRef(null);
   const [flippedMenuOptions, setFlippedMenuOptions] = useState([false, false]);
+  const [activeDailyPhotoIdx, setActiveDailyPhotoIdx] = useState(0);
   const dailyMenuCardRefs = useRef([]);
   const dailyMenuRunwayRef = useRef(null);
   const [activeCumplesIdx, setActiveCumplesIdx] = useState(0);
@@ -432,11 +434,13 @@ export default function App() {
 
   // Activar giro 3D y acordeón horizontal con Sticky Scroll Pinning en escritorio (#menu-del-dia, #cumples y #sobre-bois)
   useEffect(() => {
+    const dailyPhotoCount = (SITE_CONFIG.dailyMenuSection.photos || []).length;
     const galleryCount = (SITE_CONFIG.reservationTip.gallery || []).length;
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       setFlippedMoments([true, true, true]);
       setFlippedMenuOptions([true, true]);
+      setActiveDailyPhotoIdx(0);
       setActiveCumplesIdx(0);
       return;
     }
@@ -447,13 +451,18 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const isDesktop = window.innerWidth > 860;
 
-      // 1. Menú del Día (2 tarjetas: En Salón y Take Away)
+      // 1. Menú del Día (acordeón de 3 fotos + 2 tarjetas En Salón y Take Away)
       if (isDesktop && dailyMenuRunwayRef.current) {
         const rect = dailyMenuRunwayRef.current.getBoundingClientRect();
         const scrollableDist = Math.max(1, rect.height - vh);
         const scrolled = -rect.top;
         const progress = scrolled / scrollableDist;
-        const nextMenu = [progress >= 0.22, progress >= 0.56];
+        if (dailyPhotoCount > 0) {
+          const clamped = Math.max(0, Math.min(0.999, progress));
+          const nextPhotoIdx = Math.min(dailyPhotoCount - 1, Math.floor(clamped * dailyPhotoCount));
+          setActiveDailyPhotoIdx((prev) => (prev === nextPhotoIdx ? prev : nextPhotoIdx));
+        }
+        const nextMenu = [progress >= 0.25, progress >= 0.62];
         setFlippedMenuOptions((prev) =>
           prev[0] === nextMenu[0] && prev[1] === nextMenu[1] ? prev : nextMenu
         );
@@ -526,18 +535,20 @@ export default function App() {
     };
   }, []);
 
+  const dailyMenuPhotos = SITE_CONFIG.dailyMenuSection.photos || [];
   const venueGallery = SITE_CONFIG.reservationTip.gallery || [];
+  const activeLightboxItems = lightboxGallery === 'dailyMenu' ? dailyMenuPhotos : venueGallery;
 
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (lightboxIdx === null || activeLightboxItems.length === 0) return;
     document.body.style.overflow = 'hidden';
     const handleKey = (e) => {
       if (e.key === 'Escape') setLightboxIdx(null);
       if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) => (prev + 1) % venueGallery.length);
+        setLightboxIdx((prev) => (prev + 1) % activeLightboxItems.length);
       }
       if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) => (prev - 1 + venueGallery.length) % venueGallery.length);
+        setLightboxIdx((prev) => (prev - 1 + activeLightboxItems.length) % activeLightboxItems.length);
       }
     };
     window.addEventListener('keydown', handleKey);
@@ -545,7 +556,7 @@ export default function App() {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKey);
     };
-  }, [lightboxIdx, venueGallery.length]);
+  }, [lightboxIdx, activeLightboxItems.length]);
 
   const allReviews = SITE_CONFIG.reviews;
 
@@ -1043,21 +1054,37 @@ export default function App() {
                     </p>
                   </div>
 
-                  {/* Fotos reales de platos del mediodía */}
-                  <div className="daily-menu-photos-grid" role="list" aria-label="Ejemplos de platos del menú del día">
-                    {SITE_CONFIG.dailyMenuSection.photos.map((photo, idx) => (
-                      <figure key={idx} className="daily-menu-photo-card" role="listitem">
-                        <img
-                          src={photo.src}
-                          alt={photo.alt}
-                          loading="lazy"
-                          className="daily-menu-photo-img"
-                        />
-                        <figcaption className="daily-menu-photo-caption">
-                          {photo.caption}
-                        </figcaption>
-                      </figure>
-                    ))}
+                  {/* Acordeón horizontal de fotos reales de platos (guiado por scroll + ampliables en lightbox) */}
+                  <div className="daily-menu-photos-grid daily-menu-accordion-row" role="list" aria-label="Ejemplos de platos del menú del día">
+                    {dailyMenuPhotos.map((photo, idx) => {
+                      const isActive = activeDailyPhotoIdx === idx;
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          role="listitem"
+                          className={`daily-menu-photo-card daily-menu-accordion-panel ${isActive ? 'is-active' : ''}`}
+                          onMouseEnter={() => setActiveDailyPhotoIdx(idx)}
+                          onClick={() => {
+                            trackEvent('open_daily_menu_photo', { caption: photo.caption });
+                            setActiveDailyPhotoIdx(idx);
+                            setLightboxGallery('dailyMenu');
+                            setLightboxIdx(idx);
+                          }}
+                          aria-label={`Ampliar foto: ${photo.caption}`}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            loading="lazy"
+                            className="daily-menu-photo-img"
+                          />
+                          <span className="daily-menu-photo-caption">
+                            {photo.caption}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -1446,6 +1473,7 @@ export default function App() {
                                 return;
                               }
                               trackEvent('open_venue_photo', { caption: item.caption });
+                              setLightboxGallery('venue');
                               setLightboxIdx(idx);
                             }}
                             aria-label={`Ampliar foto: ${item.caption}`}
@@ -2043,8 +2071,8 @@ export default function App() {
         </div>
       )}
 
-      {/* LIGHTBOX DE GALERÍA DEL LUGAR */}
-      {lightboxIdx !== null && venueGallery[lightboxIdx] && (
+      {/* LIGHTBOX DE GALERÍA (MENÚ DEL DÍA Y FOTOS DEL LUGAR) */}
+      {lightboxIdx !== null && activeLightboxItems[lightboxIdx] && (
         <div
           className="venue-lightbox-backdrop"
           onClick={() => setLightboxIdx(null)}
@@ -2066,7 +2094,7 @@ export default function App() {
             className="venue-lightbox-nav prev"
             onClick={(e) => {
               e.stopPropagation();
-              setLightboxIdx((lightboxIdx - 1 + venueGallery.length) % venueGallery.length);
+              setLightboxIdx((lightboxIdx - 1 + activeLightboxItems.length) % activeLightboxItems.length);
             }}
             aria-label="Foto anterior"
           >
@@ -2078,14 +2106,14 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={venueGallery[lightboxIdx].src}
-              alt={venueGallery[lightboxIdx].alt}
+              src={activeLightboxItems[lightboxIdx].src}
+              alt={activeLightboxItems[lightboxIdx].alt}
               className="venue-lightbox-img"
             />
             <figcaption className="venue-lightbox-caption">
-              <span>{venueGallery[lightboxIdx].caption}</span>
+              <span>{activeLightboxItems[lightboxIdx].caption}</span>
               <span className="venue-lightbox-counter">
-                {lightboxIdx + 1} / {venueGallery.length}
+                {lightboxIdx + 1} / {activeLightboxItems.length}
               </span>
             </figcaption>
           </figure>
@@ -2095,7 +2123,7 @@ export default function App() {
             className="venue-lightbox-nav next"
             onClick={(e) => {
               e.stopPropagation();
-              setLightboxIdx((lightboxIdx + 1) % venueGallery.length);
+              setLightboxIdx((lightboxIdx + 1) % activeLightboxItems.length);
             }}
             aria-label="Siguiente foto"
           >
