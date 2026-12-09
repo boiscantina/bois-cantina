@@ -397,7 +397,7 @@ export default function BurgerMenuDrawer({
     msg += `\n¿Me confirman cuánto demora? ¡Gracias!`;
 
     const phone = SITE_CONFIG.contact.whatsappPhone || '5492234251674';
-    return `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+    return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
   };
 
   if (!isOpen) return null;
