@@ -1,4 +1,66 @@
-// Helper liviano para enviar eventos de clics e interacciones a Google Analytics 4 (G-MKD913NKDE) y GTM
+// Helper liviano para enviar eventos de clics e interacciones a Google Analytics 4 (G-MKD913NKDE), GTM y Meta Pixel (978053045172234)
+function forwardToMetaPixel(eventName, params = {}) {
+  if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
+
+  const firstItem = Array.isArray(params.items) && params.items.length > 0 ? params.items[0] : null;
+  const totalItemsQty = Array.isArray(params.items)
+    ? params.items.reduce((sum, i) => sum + (Number(i.quantity) || 1), 0)
+    : undefined;
+
+  switch (eventName) {
+    case 'open_carta_burgers':
+      window.fbq('track', 'ViewContent', {
+        content_name: 'Carta de Burgers BOIS',
+        content_category: 'Burgers',
+        source: params.source || 'web',
+      });
+      break;
+
+    case 'add_to_cart':
+      window.fbq('track', 'AddToCart', {
+        currency: params.currency || 'ARS',
+        value: Number(params.value) || 0,
+        content_name: firstItem?.item_name || 'Burger BOIS',
+        content_ids: firstItem?.item_id ? [String(firstItem.item_id)] : undefined,
+        content_type: 'product',
+      });
+      break;
+
+    case 'purchase':
+      window.fbq('track', 'InitiateCheckout', {
+        currency: params.currency || 'ARS',
+        value: Number(params.value) || 0,
+        num_items: totalItemsQty || 1,
+        content_type: 'product',
+      });
+      window.fbq('track', 'Purchase', {
+        currency: params.currency || 'ARS',
+        value: Number(params.value) || 0,
+        num_items: totalItemsQty || 1,
+        content_type: 'product',
+      });
+      break;
+
+    case 'generate_lead':
+      window.fbq('track', 'Lead', {
+        content_name: params.lead_source || 'whatsapp',
+      });
+      window.fbq('track', 'Contact', {
+        content_name: params.lead_source || 'whatsapp',
+      });
+      break;
+
+    case 'click_como_llegar':
+      window.fbq('track', 'FindLocation', {
+        content_name: params.location || 'mapa',
+      });
+      break;
+
+    default:
+      break;
+  }
+}
+
 export function trackEvent(eventName, params = {}) {
   try {
     if (typeof window === 'undefined') return;
@@ -12,12 +74,14 @@ export function trackEvent(eventName, params = {}) {
         ...params,
       });
     }
+
+    forwardToMetaPixel(eventName, params);
   } catch {
     // Nunca romper la navegación si el usuario tiene bloqueador de anuncios
   }
 }
 
-// Dispara únicamente el evento oficial de Google Ads / GA4 (generate_lead)
+// Dispara el evento oficial de Google Ads / GA4 (generate_lead) y Meta Pixel (Lead + Contact)
 export function trackWhatsAppLead(location) {
   trackEvent('generate_lead', {
     method: 'whatsapp',
