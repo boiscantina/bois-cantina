@@ -371,6 +371,9 @@ export default function BurgerMenuDrawer({
     });
 
     msg += `\n💰 *Total: $${totalPrice.toLocaleString('es-AR')}*\n`;
+    if (orderType === 'delivery') {
+      msg += `_(+ envío según zona)_\n`;
+    }
     msg += `🍟 _(Todas las burgers incluyen papas fritas)_\n\n`;
 
     if (orderType === 'delivery') {
@@ -710,17 +713,22 @@ export default function BurgerMenuDrawer({
                   </div>
 
                   {orderType === 'delivery' ? (
-                    <div className="drawer-address-input-wrapper">
-                      <MapPin size={15} className="drawer-address-icon" />
-                      <input
-                        type="text"
-                        placeholder="Dirección de entrega (calle, nro, piso/depto)..."
-                        value={deliveryAddress}
-                        onChange={(e) => setDeliveryAddress(e.target.value)}
-                        className="drawer-address-input"
-                        aria-label="Dirección de entrega"
-                      />
-                    </div>
+                    <>
+                      <div className="drawer-address-input-wrapper">
+                        <MapPin size={15} className="drawer-address-icon" />
+                        <input
+                          type="text"
+                          placeholder="Dirección de entrega (calle, nro, piso/depto)..."
+                          value={deliveryAddress}
+                          onChange={(e) => setDeliveryAddress(e.target.value)}
+                          className="drawer-address-input"
+                          aria-label="Dirección de entrega"
+                        />
+                      </div>
+                      <p className="drawer-delivery-fee-note">
+                        El envío se calcula según tu zona y te lo confirmamos por WhatsApp · Retiro por el local sin cargo.
+                      </p>
+                    </>
                   ) : (
                     <div className="drawer-pickup-location-info">
                       <MapPin size={14} className="drawer-pickup-icon" />
@@ -967,6 +975,9 @@ export default function BurgerMenuDrawer({
                   <strong className="drawer-footer-total-price">
                     ${totalPrice.toLocaleString('es-AR')}
                   </strong>
+                  <span className="drawer-footer-shipping-note">
+                    {orderType === 'delivery' ? '+ envío según zona' : 'Retiro sin cargo'}
+                  </span>
                 </div>
 
                 <a
