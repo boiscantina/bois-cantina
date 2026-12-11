@@ -157,7 +157,7 @@ export const SITE_CONFIG = {
     eyebrow: "LUNES A SÁBADOS · DESDE LAS 11 HS",
     title: "Menú del Día & Menú Ejecutivo",
     description:
-      "Resolvemos tu almuerzo en Mar del Plata con un **plato casero distinto cada día**: **rico, abundante y listo rápido**. Ideal para cortar la jornada laboral o comer bien sin cocinar.",
+      "Un **plato casero distinto cada jornada**: **rico, abundante y listo rápido** para cortar el día o comer bien sin cocinar.",
     options: [
       {
         id: "salon",

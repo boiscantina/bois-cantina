@@ -1079,9 +1079,6 @@ export default function App() {
                             loading="lazy"
                             className="daily-menu-photo-img"
                           />
-                          <span className="daily-menu-photo-caption">
-                            {photo.caption}
-                          </span>
                         </button>
                       );
                     })}
@@ -1164,7 +1161,7 @@ export default function App() {
                       ¿Todavía no sabés qué comer hoy?
                     </strong>
                     <p className="daily-menu-cta-hint">
-                      De lunes a sábados elaboramos distintos platos ricos &amp; abundantes desde las 11 hs hasta agotar stock — si venís más tarde, escribinos igual para reservarlo.
+                      Disponible hasta agotar stock — si venís más tarde, escribinos igual y te lo reservamos.
                     </p>
                   </div>
                   <a
