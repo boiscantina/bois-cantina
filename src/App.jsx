@@ -1117,7 +1117,7 @@ export default function App() {
                             <h3 className="daily-flip-front-title">{opt.title}</h3>
                             <span className="daily-flip-front-sub">
                               {isSalon
-                                ? 'Almuerza con buena compañía en nuestra esquina'
+                                ? 'Almorzar con buena compañía en nuestra esquina'
                                 : 'Listo para retirar y llevar'}
                             </span>
                           </div>
