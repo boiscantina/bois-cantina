@@ -410,7 +410,7 @@ export default function BurgerMenuDrawer({
       <div className="drawer-stepper-labels">
         <span className="drawer-step-pill is-done is-static">
           <span className="drawer-step-num">✓</span>
-          <span>Tentarte</span>
+          <span>Tentación</span>
         </span>
         <button
           type="button"
@@ -418,7 +418,7 @@ export default function BurgerMenuDrawer({
           onClick={() => setStep('catalog')}
         >
           <span className="drawer-step-num">{step === 'checkout' ? '✓' : '2'}</span>
-          <span>Elegí</span>
+          <span>Elegir</span>
         </button>
         <button
           type="button"
@@ -429,7 +429,7 @@ export default function BurgerMenuDrawer({
           disabled={cart.length === 0}
         >
           <span className="drawer-step-num">3</span>
-          <span>Confirmá</span>
+          <span>Confirmar</span>
         </button>
       </div>
       <div className="drawer-stepper-track" aria-hidden="true">
@@ -450,14 +450,14 @@ export default function BurgerMenuDrawer({
           <div className="drawer-header-info">
             {step === 'checkout' ? (
               <>
-                <h2 className="drawer-title">Confirmá tu pedido</h2>
+                <h2 className="drawer-title">Confirmar tu pedido</h2>
                 <p className="drawer-subtitle">
-                  Elegí entrega, forma de pago y envialo por WhatsApp
+                  Entrega, forma de pago y envío por WhatsApp
                 </p>
               </>
             ) : (
               <>
-                <h2 className="drawer-title">Armá tu pedido</h2>
+                <h2 className="drawer-title">Armar tu pedido</h2>
                 <p className="drawer-subtitle">
                   Todas nuestras burgers salen con papas
                 </p>
