@@ -1105,7 +1105,7 @@ export default function App() {
                             return next;
                           })
                         }
-                        title="Tocá para girar la tarjeta"
+                        title="Tocar para girar la tarjeta"
                       >
                         <div className="daily-flip-inner">
                           {/* FRENTE: Modalidad + ícono centrado antes del giro */}
@@ -1117,7 +1117,7 @@ export default function App() {
                             <h3 className="daily-flip-front-title">{opt.title}</h3>
                             <span className="daily-flip-front-sub">
                               {isSalon
-                                ? 'Almorzá tranquilo en nuestra esquina'
+                                ? 'Almuerza con buena compañía en nuestra esquina'
                                 : 'Listo para retirar y llevar'}
                             </span>
                           </div>
@@ -1172,7 +1172,7 @@ export default function App() {
                     onClick={() => trackWhatsAppLead('menu_ejecutivo')}
                   >
                     <MessageCircle size={18} />
-                    <span>Preguntanos qué hay hoy</span>
+                    <span>Preguntar qué hay hoy</span>
                     <ArrowUpRight size={16} />
                   </a>
                 </div>
@@ -1181,8 +1181,8 @@ export default function App() {
                 <div className="daily-scroll-hint" aria-hidden="true">
                   <span>
                     {flippedMenuOptions.every(Boolean)
-                      ? 'Seguí bajando para ver qué dicen nuestros clientes ↓'
-                      : 'Deslizá despacio para revelar precios e incluidos ↓'}
+                      ? 'Seguir bajando para ver qué dicen nuestros clientes ↓'
+                      : 'Deslizar despacio para revelar precios e incluidos ↓'}
                   </span>
                 </div>
               </div>
@@ -1493,8 +1493,8 @@ export default function App() {
                     <div className="cumples-scroll-hint" aria-hidden="true">
                       <span>
                         {activeCumplesIdx >= venueGallery.length - 1
-                          ? 'Tocá cualquier foto para ampliarla o seguí bajando ↓'
-                          : 'Deslizá despacio para recorrer cada rincón de BOIS ↓'}
+                          ? 'Tocar cualquier foto para ampliarla o seguir bajando ↓'
+                          : 'Deslizar despacio para recorrer cada rincón de BOIS ↓'}
                       </span>
                     </div>
                   </div>
@@ -1554,7 +1554,7 @@ export default function App() {
                             return next;
                           })
                         }
-                        title="Tocá para girar la tarjeta"
+                        title="Tocar para girar la tarjeta"
                       >
                         <div className="about-flip-inner">
                           {/* FRENTE: Ícono minimalista + Momento del día */}
@@ -1593,8 +1593,8 @@ export default function App() {
                   <div className="about-scroll-hint" aria-hidden="true">
                     <span>
                       {flippedMoments.every(Boolean)
-                        ? 'Seguí bajando para ver horarios y ubicación ↓'
-                        : 'Deslizá despacio para descubrir cada momento del día ↓'}
+                        ? 'Seguir bajando para ver horarios y ubicación ↓'
+                        : 'Deslizar despacio para descubrir cada momento del día ↓'}
                     </span>
                   </div>
                 </div>
@@ -1722,7 +1722,7 @@ export default function App() {
           <div className="container">
             <div className="faq-box">
               <h2 className="schedule-box-title">Dudas rápidas</h2>
-              <p className="schedule-box-detail">Tocá cualquier pregunta para ver la respuesta</p>
+              <p className="schedule-box-detail">Tocar cualquier pregunta para ver la respuesta</p>
               <div className="faq-list">
                 {SITE_CONFIG.faqs.map((item, idx) => (
                   <details key={idx} className="faq-item">
@@ -1936,7 +1936,7 @@ export default function App() {
         const totalAmt = burgerCart.reduce((s, i) => s + i.price * i.quantity, 0);
         const pillMessage =
           totalQty === 0
-            ? 'Tentate con una burger'
+            ? '¿Te tienta una rica burger?'
             : totalQty === 1
             ? '¡Qué buena elección!'
             : totalQty === 2
@@ -1957,7 +1957,7 @@ export default function App() {
               setDrawerInitialStep(totalQty > 0 ? 'checkout' : 'catalog');
               setIsBurgerDrawerOpen(true);
             }}
-            aria-label={totalQty > 0 ? `${pillMessage} — Ver mi pedido` : 'Tentate con una burger'}
+            aria-label={totalQty > 0 ? `${pillMessage} — Ver mi pedido` : '¿Te tienta una rica burger?'}
           >
             <div className="floating-cart-left">
               <div className="floating-cart-icon-wrap" aria-hidden="true">
