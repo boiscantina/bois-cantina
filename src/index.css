@@ -11505,6 +11505,30 @@ a {
   }
 }
 
+/* Centrado total de la banda Cumpleaños & Grupos (sin galería) */
+.quick-order-banner {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.quick-order-top-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto;
+  gap: 24px;
+}
+
+.quick-order-text {
+  margin: 0 auto;
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }
