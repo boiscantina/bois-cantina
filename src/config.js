@@ -178,7 +178,7 @@ export const SITE_CONFIG = {
         includes: [
           "Plato casero abundante del día",
           "Bebida incluida",
-          "Retirás desde las 11 hs por Tucumán 2900 (o delivery desde las 12 hs)",
+          "Retiro en el salón de Tucumán esq. Castelli desde las 11 hs",
         ],
       },
     ],
@@ -201,7 +201,7 @@ export const SITE_CONFIG = {
     ],
     ctaText: "Consultar el plato de hoy por WhatsApp",
     ctaPrompt:
-      "Hola chicos! 👋 Vi el menú del día en la web, ¿qué plato sale hoy al mediodía?",
+      "Hola chicos! 👋 Vi el menú del día en la web, ¿qué plato sale hoy?",
   },
 
   // Las 3 Hamburguesas Destacadas (con fotos 100% reales de BOIS)

@@ -11021,6 +11021,178 @@ a {
   margin-top: 1px;
 }
 
+/* ==========================================================================
+   REDISEÑO EDITORIAL DE MENÚ DEL DÍA (2 COLUMNAS BENTO · FOTOS GRANDES + FLIP)
+   ========================================================================== */
+.daily-menu-card.daily-menu-editorial-layout {
+  gap: 24px;
+}
+
+.daily-menu-bento-grid {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.daily-menu-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.daily-menu-options-grid.daily-menu-options-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.daily-flip-front-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.daily-flip-front-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.daily-menu-cta-bar.daily-menu-cta-editorial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  background: var(--bg-page);
+  border: 1px solid rgba(26, 72, 97, 0.12);
+  border-radius: 18px;
+  flex-wrap: nowrap;
+}
+
+.daily-menu-cta-editorial .daily-menu-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  min-width: 0;
+}
+
+.daily-menu-cta-editorial .daily-menu-cta-hook {
+  font-size: 1.05rem;
+}
+
+.daily-menu-cta-editorial .daily-menu-cta-hint {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: left;
+}
+
+.daily-menu-cta-editorial .btn-daily-menu-wa {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  font-size: 0.84rem;
+}
+
+@media (min-width: 861px) {
+  .daily-menu-editorial-layout .daily-menu-photos-grid.daily-menu-accordion-row {
+    height: auto;
+    flex: 1 1 0;
+    min-height: clamp(248px, 34vh, 320px);
+  }
+
+  .daily-menu-options-stack .daily-flip-card,
+  .daily-menu-options-stack .daily-flip-inner {
+    min-height: clamp(188px, 22vh, 212px);
+    flex: 1 1 0;
+  }
+
+  .daily-menu-options-stack .daily-flip-front {
+    padding: 20px 22px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .daily-menu-options-stack .daily-flip-icon-circle {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .daily-menu-options-stack .daily-flip-front-title {
+    font-size: 1.35rem;
+  }
+
+  .daily-menu-options-stack .daily-flip-front-sub {
+    font-size: 0.78rem;
+  }
+
+  .daily-menu-options-stack .daily-menu-option-card {
+    padding: 16px 20px;
+    gap: 10px;
+  }
+
+  .daily-menu-options-stack .daily-menu-option-head {
+    padding-bottom: 8px;
+  }
+
+  .daily-menu-options-stack .daily-menu-option-title {
+    font-size: 1.24rem;
+  }
+
+  .daily-menu-options-stack .daily-menu-price-value {
+    font-size: 1.55rem;
+  }
+
+  .daily-menu-options-stack .daily-menu-includes-list {
+    gap: 6px;
+  }
+
+  .daily-menu-options-stack .daily-menu-includes-list li {
+    font-size: 0.82rem;
+    line-height: 1.32;
+  }
+}
+
+@media (max-width: 860px) {
+  .daily-menu-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .daily-menu-options-stack .daily-flip-card,
+  .daily-menu-options-stack .daily-flip-inner {
+    min-height: 210px;
+  }
+
+  .daily-menu-cta-bar.daily-menu-cta-editorial {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 16px;
+    gap: 12px;
+  }
+
+  .daily-menu-cta-editorial .daily-menu-cta-copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .daily-menu-cta-editorial .daily-menu-cta-hint {
+    text-align: center;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }
