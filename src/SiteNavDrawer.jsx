@@ -19,7 +19,7 @@ import {
 import { SITE_CONFIG, getBoisLiveStatus, getWhatsAppUrl } from './config';
 import { trackEvent, trackWhatsAppLead } from './analytics';
 
-export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
+export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer, onOpenChristmasModal }) {
   const liveStatus = getBoisLiveStatus();
   const whatsappUrl = getWhatsAppUrl();
   const igBurgers =
@@ -92,6 +92,10 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
   const handleNavClick = (targetId) => (e) => {
     e.preventDefault();
     onClose();
+    if (targetId === 'navidad' && typeof onOpenChristmasModal === 'function') {
+      setTimeout(() => onOpenChristmasModal(), 140);
+      return;
+    }
     setTimeout(() => {
       const el = document.getElementById(targetId);
       if (el) {

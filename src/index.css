@@ -11935,46 +11935,233 @@ a {
 }
 
 /* ==========================================================================
-   SECCIÓN ESPECIAL: MESA NAVIDEÑA BOIS (#navidad)
+   BOTÓN FLOTANTE ARBOLITO NAVIDEÑO + MODAL EDITORIAL DE MESA NAVIDEÑA
    ========================================================================== */
-.christmas-section {
-  position: relative;
-  background: linear-gradient(155deg, #102a25 0%, #163a33 52%, #0e2420 100%);
+.floating-christmas-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 46, 39, 0.95) 0%, rgba(22, 62, 53, 0.96) 100%);
+  border: 1.5px solid rgba(243, 223, 176, 0.45);
   color: var(--bois-cream);
-  padding-top: var(--section-pad-y);
-  padding-bottom: var(--section-pad-y);
-  border-top: 1px solid rgba(232, 206, 146, 0.22);
-  border-bottom: 1px solid rgba(232, 206, 146, 0.22);
+  box-shadow: 0 14px 32px rgba(8, 24, 20, 0.34);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.28s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
-.christmas-header {
+.floating-christmas-pill:hover {
+  transform: translateY(-3px);
+  border-color: #f3dfb0;
+  box-shadow: 0 18px 38px rgba(8, 24, 20, 0.44);
+}
+
+.floating-christmas-pill.is-hidden-footer {
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  pointer-events: none;
+}
+
+.floating-christmas-tree {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(243, 223, 176, 0.16);
+  border: 1px solid rgba(243, 223, 176, 0.36);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.floating-christmas-copy {
   display: flex;
   flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.floating-christmas-copy strong {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #f3dfb0;
+  line-height: 1.15;
+}
+
+.floating-christmas-copy span {
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: rgba(252, 251, 228, 0.86);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.christmas-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10070;
+  background: rgba(8, 22, 19, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
   align-items: center;
-  text-align: center;
+  justify-content: center;
+  padding: 20px;
+  animation: siteNavFadeIn 0.2s ease-out;
+}
+
+.christmas-modal-card {
+  width: 100%;
   max-width: 720px;
-  margin: 0 auto 34px;
-}
-
-.christmas-eyebrow {
-  background: rgba(232, 206, 146, 0.14);
-  color: #f3dfb0;
-  border-color: rgba(232, 206, 146, 0.36);
-  margin-bottom: 12px;
-}
-
-.christmas-title {
+  max-height: 88vh;
+  background: linear-gradient(160deg, #102a25 0%, #163a33 55%, #0e2420 100%);
   color: var(--bois-cream);
-  margin-bottom: 10px;
+  border: 1.5px solid rgba(243, 223, 176, 0.32);
+  border-radius: 26px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.christmas-desc {
-  color: rgba(252, 251, 228, 0.82);
-  margin: 0 auto;
+.christmas-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid rgba(243, 223, 176, 0.16);
 }
 
-.christmas-desc .text-highlight {
+.christmas-modal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.christmas-modal-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #f3dfb0;
+}
+
+.christmas-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.8vw, 1.85rem);
+  font-weight: 700;
+  color: var(--bois-cream);
+  line-height: 1.12;
+  margin: 0;
+}
+
+.christmas-modal-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(252, 251, 228, 0.8);
+  margin: 2px 0 0;
+}
+
+.christmas-modal-desc .text-highlight {
+  color: #f3dfb0;
+}
+
+.christmas-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(252, 251, 228, 0.08);
+  border: 1px solid rgba(243, 223, 176, 0.28);
+  color: var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.christmas-modal-close:hover {
+  background: rgba(243, 223, 176, 0.22);
+  transform: scale(1.05);
+}
+
+.christmas-modal-body {
+  padding: 20px 26px;
+  overflow-y: auto;
+}
+
+.christmas-dishes-grid.christmas-modal-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.christmas-modal-footer {
+  padding: 16px 26px 22px;
+  border-top: 1px solid rgba(243, 223, 176, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .floating-christmas-pill {
+    bottom: 78px;
+    left: 14px;
+    padding: 7px 13px 7px 8px;
+    gap: 8px;
+  }
+
+  .floating-christmas-tree {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+  }
+
+  .floating-christmas-copy span {
+    display: none;
+  }
+
+  .floating-christmas-copy strong {
+    font-size: 0.8rem;
+  }
+
+  .christmas-modal-header {
+    padding: 18px 18px 14px;
+  }
+
+  .christmas-modal-body {
+    padding: 14px 18px;
+  }
+
+  .christmas-dishes-grid.christmas-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .christmas-modal-footer {
+    padding: 14px 18px 18px;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
 }
 
 .christmas-dishes-grid {

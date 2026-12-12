@@ -139,6 +139,10 @@ export default function App() {
   const [isBurgersVisible, setIsBurgersVisible] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isChristmasModalOpen, setIsChristmasModalOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return /^\/navidad\/?$/i.test(window.location.pathname) || window.location.hash === '#navidad';
+  });
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [lightboxGallery, setLightboxGallery] = useState('venue');
   const [burgerCart, setBurgerCart] = useState([]);
@@ -544,6 +548,28 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      const search = window.location.search || '';
+      if (isChristmasModalOpen && !/^\/navidad\/?$/i.test(window.location.pathname)) {
+        window.history.replaceState(null, '', `/navidad${search}`);
+      } else if (!isChristmasModalOpen && /^\/navidad\/?$/i.test(window.location.pathname)) {
+        window.history.replaceState(null, '', `/${search}`);
+      }
+    }
+
+    if (!isChristmasModalOpen) return;
+    document.body.style.overflow = 'hidden';
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setIsChristmasModalOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [isChristmasModalOpen]);
+
   const dailyMenuPhotos = SITE_CONFIG.dailyMenuSection.photos || [];
   const cocktailPhotos = SITE_CONFIG.cocktailsSection?.photos || [];
   const venueGallery = SITE_CONFIG.reservationTip.gallery || [];
@@ -766,95 +792,6 @@ export default function App() {
             </a>
           </div>
         </section>
-
-        {/* 1B. EDICIÓN ESPECIAL: MESA NAVIDEÑA BOIS (ENCARGOS POR WHATSAPP) */}
-        {SITE_CONFIG.christmasMenu && (() => {
-          const xmas = SITE_CONFIG.christmasMenu;
-          const toggleChristmasDish = (dishName) => {
-            setSelectedChristmasDishes((prev) =>
-              prev.includes(dishName)
-                ? prev.filter((d) => d !== dishName)
-                : [...prev, dishName]
-            );
-          };
-
-          const buildChristmasWhatsAppUrl = () => {
-            if (selectedChristmasDishes.length > 0) {
-              const listText = selectedChristmasDishes.map((d) => `• ${d}`).join('\n');
-              return getWhatsAppUrl(
-                `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quiero consultar precios y encargar para mi mesa navideña:\n\n${listText}\n\n¿Me pasan info de porciones, valores y fechas de retiro? ¡Gracias!`
-              );
-            }
-            return getWhatsAppUrl(
-              'Hola chicos! 🎄 Vi el Menú de Navidad en la web y quería consultar precios, porciones y disponibilidad para encargar mi mesa navideña.'
-            );
-          };
-
-          return (
-            <section
-              id="navidad"
-              className="christmas-section"
-              aria-label="Menú de Navidad BOIS para encargar en Mar del Plata"
-            >
-              <div className="container">
-                <div className="christmas-header">
-                  <span className="section-eyebrow christmas-eyebrow">
-                    <Sparkles size={14} /> {xmas.eyebrow}
-                  </span>
-                  <h2 className="section-title christmas-title">{xmas.title}</h2>
-                  <p className="section-description christmas-desc">
-                    {renderRichText(xmas.description)}
-                  </p>
-                </div>
-
-                <div className="christmas-dishes-grid" role="list" aria-label="Platos del Menú de Navidad">
-                  {xmas.dishes.map((dish) => {
-                    const isSelected = selectedChristmasDishes.includes(dish.name);
-                    return (
-                      <button
-                        key={dish.id}
-                        type="button"
-                        role="listitem"
-                        aria-pressed={isSelected}
-                        className={`christmas-dish-card ${isSelected ? 'is-selected' : ''}`}
-                        onClick={() => toggleChristmasDish(dish.name)}
-                      >
-                        <div className="christmas-dish-head">
-                          <h3 className="christmas-dish-name">{dish.name}</h3>
-                          <span className={`christmas-dish-check ${isSelected ? 'is-on' : ''}`} aria-hidden="true">
-                            {isSelected ? <CheckCircle2 size={18} /> : <Plus size={16} />}
-                          </span>
-                        </div>
-                        <p className="christmas-dish-detail">{dish.detail}</p>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="christmas-cta-wrap">
-                  <a
-                    href={buildChristmasWhatsAppUrl()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-christmas-wa"
-                    onClick={() => trackWhatsAppLead('menu_navidad')}
-                  >
-                    <MessageCircle size={18} />
-                    <span>
-                      {selectedChristmasDishes.length > 0
-                        ? `Encargar ${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato' : 'platos'} por WhatsApp`
-                        : xmas.ctaDefault}
-                    </span>
-                    <ArrowUpRight size={16} />
-                  </a>
-                  <span className="christmas-cta-note">
-                    Pedidos por encargo con retiro en nuestra esquina · Tucumán esq. Castelli
-                  </span>
-                </div>
-              </div>
-            </section>
-          );
-        })()}
 
         {/* 2. SECCIÓN BURGERS: FORMATO CATÁLOGO DELIVERY TIPO PEDIDOSYA */}
         <section
@@ -2257,6 +2194,25 @@ export default function App() {
         );
       })()}
 
+      {/* BOTÓN FLOTANTE NAVIDEÑO (ARBOLITO) QUE ABRE EL MODAL DE MESA NAVIDEÑA */}
+      {SITE_CONFIG.christmasMenu && !isBurgerDrawerOpen && !isChristmasModalOpen && (
+        <button
+          type="button"
+          className={`floating-christmas-pill ${isFooterVisible ? 'is-hidden-footer' : ''}`}
+          onClick={() => {
+            trackEvent('open_menu_navidad');
+            setIsChristmasModalOpen(true);
+          }}
+          aria-label="Disfrutá de nuestra comida en tu mesa navideña — Ver menú de Navidad"
+        >
+          <span className="floating-christmas-tree" aria-hidden="true">🎄</span>
+          <span className="floating-christmas-copy">
+            <strong>Mesa Navideña</strong>
+            <span>Disfrutá de nuestra comida en tu mesa navideña</span>
+          </span>
+        </button>
+      )}
+
       {/* MENÚ DE NAVEGACIÓN DE SECCIONES (DRAWER OFF-CANVAS HAMBURGUESA) */}
       <SiteNavDrawer
         isOpen={isSiteNavOpen}
@@ -2266,6 +2222,10 @@ export default function App() {
           setDrawerFocusBurgerId(null);
           setDrawerInitialStep('catalog');
           setIsBurgerDrawerOpen(true);
+        }}
+        onOpenChristmasModal={() => {
+          trackEvent('open_menu_navidad', { source: 'nav_drawer' });
+          setIsChristmasModalOpen(true);
         }}
       />
 
@@ -2279,6 +2239,112 @@ export default function App() {
         initialStep={drawerInitialStep}
         onItemAdded={showCartToast}
       />
+
+      {/* MODAL DE MESA NAVIDEÑA BOIS */}
+      {isChristmasModalOpen && SITE_CONFIG.christmasMenu && (() => {
+        const xmas = SITE_CONFIG.christmasMenu;
+        const toggleChristmasDish = (dishName) => {
+          setSelectedChristmasDishes((prev) =>
+            prev.includes(dishName)
+              ? prev.filter((d) => d !== dishName)
+              : [...prev, dishName]
+          );
+        };
+
+        const buildChristmasWhatsAppUrl = () => {
+          if (selectedChristmasDishes.length > 0) {
+            const listText = selectedChristmasDishes.map((d) => `• ${d}`).join('\n');
+            return getWhatsAppUrl(
+              `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quiero consultar precios y encargar para mi mesa navideña:\n\n${listText}\n\n¿Me pasan info de porciones, valores y fechas de retiro? ¡Gracias!`
+            );
+          }
+          return getWhatsAppUrl(
+            'Hola chicos! 🎄 Vi el Menú de Navidad en la web y quería consultar precios, porciones y disponibilidad para encargar mi mesa navideña.'
+          );
+        };
+
+        return (
+          <div
+            className="christmas-modal-backdrop"
+            onClick={() => setIsChristmasModalOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="christmas-modal-title"
+          >
+            <div
+              className="christmas-modal-card"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="christmas-modal-header">
+                <div className="christmas-modal-title-wrap">
+                  <span className="christmas-modal-eyebrow">🎄 {xmas.eyebrow}</span>
+                  <h2 id="christmas-modal-title" className="christmas-modal-title">
+                    {xmas.title}
+                  </h2>
+                  <p className="christmas-modal-desc">
+                    {renderRichText(xmas.description)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="christmas-modal-close"
+                  onClick={() => setIsChristmasModalOpen(false)}
+                  aria-label="Cerrar menú navideño"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="christmas-modal-body">
+                <div className="christmas-dishes-grid christmas-modal-grid" role="list" aria-label="Platos del Menú de Navidad">
+                  {xmas.dishes.map((dish) => {
+                    const isSelected = selectedChristmasDishes.includes(dish.name);
+                    return (
+                      <button
+                        key={dish.id}
+                        type="button"
+                        role="listitem"
+                        aria-pressed={isSelected}
+                        className={`christmas-dish-card ${isSelected ? 'is-selected' : ''}`}
+                        onClick={() => toggleChristmasDish(dish.name)}
+                      >
+                        <div className="christmas-dish-head">
+                          <h3 className="christmas-dish-name">{dish.name}</h3>
+                          <span className={`christmas-dish-check ${isSelected ? 'is-on' : ''}`} aria-hidden="true">
+                            {isSelected ? <CheckCircle2 size={17} /> : <Plus size={15} />}
+                          </span>
+                        </div>
+                        <p className="christmas-dish-detail">{dish.detail}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="christmas-modal-footer">
+                <span className="christmas-cta-note">
+                  Pedidos por encargo · Retiro en Tucumán esq. Castelli
+                </span>
+                <a
+                  href={buildChristmasWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-christmas-wa"
+                  onClick={() => trackWhatsAppLead('menu_navidad')}
+                >
+                  <MessageCircle size={18} />
+                  <span>
+                    {selectedChristmasDishes.length > 0
+                      ? `Encargar ${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato' : 'platos'} por WhatsApp`
+                      : xmas.ctaDefault}
+                  </span>
+                  <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* MODAL DE POLÍTICA DE PRIVACIDAD Y COOKIES (GOOGLE ADS / META / LEY 25.326) */}
       {isPrivacyOpen && (
