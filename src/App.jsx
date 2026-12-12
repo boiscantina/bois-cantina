@@ -875,6 +875,127 @@ export default function App() {
               </div>
             )}
 
+            {/* TARJETA DESTACADA DE LANZAMIENTO: BURGER NUEVA (TASTY BITES) */}
+            {(() => {
+              const newBurger = SITE_CONFIG.allBurgers.find((b) => b.isNew);
+              if (!newBurger) return null;
+              const sizes = Object.keys(newBurger.prices);
+              const activeSize = selectedBurgerSizes[newBurger.id] || newBurger.defaultSize || sizes[0];
+              const activePrice = newBurger.prices[activeSize];
+              const itemKey = `${newBurger.id}_${activeSize}`;
+              const cartItem = burgerCart.find((i) => i.key === itemKey);
+
+              return (
+                <article
+                  className={`new-burger-spotlight-card ${cartItem ? 'is-in-cart' : ''}`}
+                  aria-label={`Nuevo lanzamiento: ${newBurger.name}`}
+                >
+                  <button
+                    type="button"
+                    className="new-burger-spotlight-media"
+                    onClick={() => {
+                      trackEvent('open_carta_burgers', {
+                        source: 'spotlight_nueva',
+                        burger_name: newBurger.name,
+                      });
+                      setDrawerFocusBurgerId(newBurger.id);
+                      setDrawerInitialStep('catalog');
+                      setIsBurgerDrawerOpen(true);
+                    }}
+                    aria-label={`Ver detalle de ${newBurger.name}`}
+                  >
+                    <img
+                      src={newBurger.image}
+                      alt={`Burger ${newBurger.name} con papas fritas`}
+                      loading="lazy"
+                      className="new-burger-spotlight-img"
+                    />
+                  </button>
+
+                  <div className="new-burger-spotlight-body">
+                    <div className="new-burger-spotlight-top">
+                      <span className="new-burger-kicker">
+                        ★ NUEVO LANZAMIENTO · Ahumada y cremosa
+                      </span>
+                      <h3 className="new-burger-spotlight-title">{newBurger.name}</h3>
+                      <p className="new-burger-spotlight-desc">
+                        Blend de tapa de asado y roastbeef, {newBurger.ingredientsSuffix} Sale con papas fritas crocantes.
+                      </p>
+                      {newBurger.recommendedExtraTip && (
+                        <span className="new-burger-extra-tip">
+                          <Sparkles size={13} /> {newBurger.recommendedExtraTip}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="new-burger-spotlight-controls">
+                      <div className="new-burger-sizes-row" role="radiogroup" aria-label={`Tamaño de ${newBurger.name}`}>
+                        {sizes.map((sz) => {
+                          const label = sz.charAt(0).toUpperCase() + sz.slice(1);
+                          const isActive = activeSize === sz;
+                          return (
+                            <button
+                              key={sz}
+                              type="button"
+                              role="radio"
+                              aria-checked={isActive}
+                              className={`new-burger-size-btn ${isActive ? 'is-active' : ''}`}
+                              onClick={() => handleInlineSizeChange(newBurger.id, sz)}
+                            >
+                              <BurgerSizeIcon size={sz} />
+                              <span className="new-burger-size-meta">
+                                <strong>{label}</strong>
+                                <span className="price-editorial">
+                                  {newBurger.prices[sz].toLocaleString('es-AR')}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="new-burger-cta-wrap">
+                        {cartItem ? (
+                          <div className="delivery-qty-stepper new-burger-stepper" aria-label={`Cantidad de ${newBurger.name} ${activeSize}`}>
+                            <button
+                              type="button"
+                              className="btn-stepper"
+                              onClick={() => updateBurgerInlineQty(itemKey, -1)}
+                              aria-label="Quitar uno"
+                            >
+                              <Minus size={15} />
+                            </button>
+                            <span className="stepper-count">
+                              {cartItem.quantity} · <span className="price-editorial">{(cartItem.price * cartItem.quantity).toLocaleString('es-AR')}</span>
+                            </span>
+                            <button
+                              type="button"
+                              className="btn-stepper is-plus"
+                              onClick={() => addBurgerInline(newBurger)}
+                              aria-label="Sumar uno"
+                            >
+                              <Plus size={15} />
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn-delivery-add new-burger-add-btn"
+                            onClick={() => addBurgerInline(newBurger)}
+                          >
+                            <Plus size={16} />
+                            <span>
+                              Agregar {newBurger.name} · <span className="price-editorial">{activePrice.toLocaleString('es-AR')}</span>
+                            </span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })()}
+
             {/* Carrusel horizontal de 3 tarjetas completas + asomo de la 4ta con flechas sobre las tarjetas */}
             <div className="burgers-delivery-slider-wrap">
               <button
@@ -888,7 +1009,7 @@ export default function App() {
               </button>
 
               <div className="burgers-delivery-slider" ref={burgerCarouselRef}>
-              {SITE_CONFIG.allBurgers.map((burger) => {
+              {SITE_CONFIG.allBurgers.filter((b) => !b.isNew).map((burger) => {
                 const sizes = Object.keys(burger.prices);
                 const activeSize = selectedBurgerSizes[burger.id] || sizes[0];
                 const activePrice = burger.prices[activeSize];
