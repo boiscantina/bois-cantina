@@ -173,6 +173,7 @@ export default function App() {
   const [activeCocktailTab, setActiveCocktailTab] = useState('especiales');
   const [activeCocktailPhotoIdx, setActiveCocktailPhotoIdx] = useState(0);
   const [selectedChristmasDishes, setSelectedChristmasDishes] = useState([]);
+  const [christmasGuests, setChristmasGuests] = useState(4);
   const [burgersScrollPct, setBurgersScrollPct] = useState(0);
   const burgersRunwayRef = useRef(null);
   const burgersStageRef = useRef(null);
@@ -2295,11 +2296,11 @@ export default function App() {
           if (selectedChristmasDishes.length > 0) {
             const listText = selectedChristmasDishes.map((d) => `• ${d}`).join('\n');
             return getWhatsAppUrl(
-              `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quiero consultar precios y encargar para mi mesa navideña:\n\n${listText}\n\n¿Me pasan info de porciones, valores y fechas de retiro? ¡Gracias!`
+              `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quiero consultar precios y encargar para mi mesa navideña:\n\n👥 *Cantidad*: Para ${christmasGuests} personas\n\n🍽️ *Platos elegidos*:\n${listText}\n\n📍 *Retiro*: 24 de diciembre en el local (Tucumán esq. Castelli)\n\n¿Me confirman valores y disponibilidad? ¡Gracias!`
             );
           }
           return getWhatsAppUrl(
-            'Hola chicos! 🎄 Vi el Menú de Navidad en la web y quería consultar precios, porciones y disponibilidad para encargar mi mesa navideña.'
+            `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quería consultar precios y disponibilidad para ${christmasGuests} personas (retiro el 24 de diciembre en el local).`
           );
         };
 
@@ -2336,6 +2337,38 @@ export default function App() {
               </div>
 
               <div className="christmas-modal-body">
+                {/* Aviso destacado bien visible de retiro el 24 en el local */}
+                <div className="christmas-pickup-banner" role="note">
+                  <MapPin size={18} className="christmas-pickup-icon" aria-hidden="true" />
+                  <div className="christmas-pickup-text">
+                    <strong>SE RETIRAN EL 24 DE DICIEMBRE EN EL LOCAL</strong>
+                    <span>Tucumán esq. Castelli · Mar del Plata</span>
+                  </div>
+                </div>
+
+                {/* Selector de tamaño de mesa: 2, 4 o 6 personas */}
+                <div className="christmas-guests-block">
+                  <span className="christmas-guests-label">¿Para cuántas personas?</span>
+                  <div className="christmas-guests-tabs" role="radiogroup" aria-label="Cantidad de personas">
+                    {[2, 4, 6].map((count) => {
+                      const isActive = christmasGuests === count;
+                      return (
+                        <button
+                          key={count}
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          className={`christmas-guest-btn ${isActive ? 'is-active' : ''}`}
+                          onClick={() => setChristmasGuests(count)}
+                        >
+                          <strong>{count}</strong>
+                          <span>personas</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div className="christmas-dishes-grid christmas-modal-grid" role="list" aria-label="Platos del Menú de Navidad">
                   {xmas.dishes.map((dish) => {
                     const isSelected = selectedChristmasDishes.includes(dish.name);
@@ -2363,7 +2396,7 @@ export default function App() {
 
               <div className="christmas-modal-footer">
                 <span className="christmas-cta-note">
-                  Pedidos por encargo · Retiro en Tucumán esq. Castelli
+                  Mesa para <strong>{christmasGuests} personas</strong> · Retiro el 24/12 en el local
                 </span>
                 <a
                   href={buildChristmasWhatsAppUrl()}
@@ -2375,8 +2408,8 @@ export default function App() {
                   <MessageCircle size={18} />
                   <span>
                     {selectedChristmasDishes.length > 0
-                      ? `Encargar ${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato' : 'platos'} por WhatsApp`
-                      : xmas.ctaDefault}
+                      ? `Encargar para ${christmasGuests} (${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato' : 'platos'})`
+                      : `Consultar menú para ${christmasGuests} personas`}
                   </span>
                   <ArrowUpRight size={16} />
                 </a>

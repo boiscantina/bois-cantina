@@ -12099,8 +12099,113 @@ a {
 }
 
 .christmas-modal-body {
-  padding: 20px 26px;
+  padding: 18px 26px 20px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.christmas-pickup-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(243, 223, 176, 0.2) 0%, rgba(232, 185, 73, 0.14) 100%);
+  border: 1.5px solid rgba(243, 223, 176, 0.58);
+  color: var(--bois-cream);
+}
+
+.christmas-pickup-icon {
+  color: #f3dfb0;
+  flex-shrink: 0;
+}
+
+.christmas-pickup-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.christmas-pickup-text strong {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #f3dfb0;
+  line-height: 1.2;
+}
+
+.christmas-pickup-text span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(252, 251, 228, 0.84);
+}
+
+.christmas-guests-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.christmas-guests-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(243, 223, 176, 0.88);
+}
+
+.christmas-guests-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.christmas-guest-btn {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(252, 251, 228, 0.06);
+  border: 1.5px solid rgba(243, 223, 176, 0.24);
+  color: var(--bois-cream);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.christmas-guest-btn strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.christmas-guest-btn span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.christmas-guest-btn:hover {
+  border-color: rgba(243, 223, 176, 0.55);
+  background: rgba(252, 251, 228, 0.1);
+}
+
+.christmas-guest-btn.is-active {
+  background: #f3dfb0;
+  border-color: #f3dfb0;
+  color: #102a25;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.christmas-guest-btn.is-active span {
+  opacity: 1;
+  font-weight: 700;
 }
 
 .christmas-dishes-grid.christmas-modal-grid {
