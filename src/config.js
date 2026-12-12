@@ -269,11 +269,6 @@ export const SITE_CONFIG = {
         alt: "Aperol Spritz con rodaja de naranja fresca preparado al momento en BOIS Cantina",
         caption: "Aperol Spritz · After Office",
       },
-      {
-        src: "/images/lugar/cocteleria.jpg",
-        alt: "Barra de madera cálida y botellas de destilados seleccionados en BOIS Mar del Plata",
-        caption: "Destilados & barra de cantina",
-      },
     ],
     ctaText: "Consultar promos & mesas",
     ctaPrompt:

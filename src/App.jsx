@@ -1229,39 +1229,34 @@ export default function App() {
                 </div>
 
                 <div className="cocktails-bento-grid">
-                  {/* Columna izquierda: Galería vertical de barra (acordeón interactivo + lightbox) */}
+                  {/* Columna izquierda: Díptico vertical limpio de las 2 copas (ampliables en lightbox) */}
                   <div className="cocktails-visual-col">
                     <div
-                      className="cocktails-accordion-row"
+                      className="cocktails-diptych-grid"
                       role="list"
                       aria-label="Fotos de coctelería y barra de BOIS"
                     >
-                      {cocktailPhotos.map((photo, idx) => {
-                        const isActive = activeCocktailPhotoIdx === idx;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            role="listitem"
-                            className={`cocktails-accordion-panel ${isActive ? 'is-active' : ''}`}
-                            onMouseEnter={() => setActiveCocktailPhotoIdx(idx)}
-                            onClick={() => {
-                              trackEvent('open_cocktail_photo', { caption: photo.caption });
-                              setActiveCocktailPhotoIdx(idx);
-                              setLightboxGallery('cocktails');
-                              setLightboxIdx(idx);
-                            }}
-                            aria-label={`Ampliar foto: ${photo.caption}`}
-                          >
-                            <img
-                              src={photo.src}
-                              alt={photo.alt}
-                              loading="lazy"
-                              className="cocktails-photo-img"
-                            />
-                          </button>
-                        );
-                      })}
+                      {cocktailPhotos.map((photo, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          role="listitem"
+                          className={`cocktails-diptych-card ${idx === 1 ? 'is-offset' : ''}`}
+                          onClick={() => {
+                            trackEvent('open_cocktail_photo', { caption: photo.caption });
+                            setLightboxGallery('cocktails');
+                            setLightboxIdx(idx);
+                          }}
+                          aria-label={`Ampliar foto: ${photo.caption}`}
+                        >
+                          <img
+                            src={photo.src}
+                            alt={photo.alt}
+                            loading="lazy"
+                            className="cocktails-photo-img"
+                          />
+                        </button>
+                      ))}
                     </div>
                   </div>
 
