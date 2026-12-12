@@ -204,6 +204,82 @@ export const SITE_CONFIG = {
       "Hola chicos! 👋 Vi el menú del día en la web, ¿qué plato sale hoy?",
   },
 
+  // Sección: Coctelería de Autor & Barra de Cantina
+  cocktailsSection: {
+    eyebrow: "JUEVES A DOMINGO · AFTER OFFICE & HAPPY HOURS",
+    title: "Coctelería de Autor & Barra",
+    description:
+      "**Aperitivos, tragos clásicos y especiales** preparados al momento en nuestra barra. **Promos de jueves a domingo**, **After Office** y **Happy Hours** para cortar el día o arrancar la noche.",
+    highlights: [
+      "Promos de jueves a domingo",
+      "After Office",
+      "Happy Hours",
+    ],
+    categories: [
+      {
+        id: "especiales",
+        label: "Especiales",
+        subtitle: "De autor & firma de la barra",
+        drinks: [
+          "Penicillin",
+          "Whisky Sour",
+          "Espresso Martini",
+          "Negroni Cantinero",
+          "Trago de la semana",
+          "Tom Collins",
+        ],
+      },
+      {
+        id: "clasicos",
+        label: "Clásicos",
+        subtitle: "Los infaltables de cada noche",
+        drinks: [
+          "Fernet",
+          "Campari",
+          "Cuba Libre",
+          "Gin Tonic",
+          "Negroni",
+          "Aperol Spritz",
+          "Mojito",
+          "Cynar Julep",
+          "Jagger Julep",
+        ],
+      },
+      {
+        id: "aperitivos",
+        label: "Aperitivos",
+        subtitle: "Para arrancar el After Office",
+        drinks: [
+          "Vermouth Rosso",
+          "Amargo Obrero",
+          "Cynar Pomelo",
+          "Ferroviario",
+          "Gancia batido",
+        ],
+      },
+    ],
+    photos: [
+      {
+        src: "/images/cocteleria/gin-tonic.jpg",
+        alt: "Gin Tonic servido en copa balón con láminas de pepino en la barra de BOIS Mar del Plata",
+        caption: "Gin Tonic en nuestra barra",
+      },
+      {
+        src: "/images/cocteleria/aperol-spritz.jpg",
+        alt: "Aperol Spritz con rodaja de naranja fresca preparado al momento en BOIS Cantina",
+        caption: "Aperol Spritz · After Office",
+      },
+      {
+        src: "/images/lugar/cocteleria.jpg",
+        alt: "Barra de madera cálida y botellas de destilados seleccionados en BOIS Mar del Plata",
+        caption: "Destilados & barra de cantina",
+      },
+    ],
+    ctaText: "Consultar promos & mesas",
+    ctaPrompt:
+      "Hola chicos! 👋 Vi la carta de coctelería en la web, quería consultar por las promos de barra / Happy Hours o reservar mesa.",
+  },
+
   // Las 3 Hamburguesas Destacadas (con fotos 100% reales de BOIS)
   starBurgers: [
     {

@@ -11193,6 +11193,292 @@ a {
   }
 }
 
+/* ==========================================================================
+   SECCIÓN NOCTURNA: COCTELERÍA DE AUTOR & BARRA DE CANTINA (#cocteleria)
+   ========================================================================== */
+.cocktails-section {
+  background: linear-gradient(160deg, #0d2636 0%, #163d52 55%, #0b202e 100%);
+  color: var(--bois-cream);
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+  border-top: 1px solid rgba(217, 223, 165, 0.14);
+  border-bottom: 1px solid rgba(217, 223, 165, 0.14);
+}
+
+.cocktails-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.cocktails-eyebrow {
+  background: rgba(217, 223, 165, 0.14);
+  color: var(--bois-sage);
+  border-color: rgba(217, 223, 165, 0.3);
+  margin-bottom: 12px;
+}
+
+.cocktails-title {
+  color: var(--bois-cream);
+  margin-bottom: 10px;
+}
+
+.cocktails-desc {
+  color: rgba(252, 251, 228, 0.8);
+  margin: 0 auto;
+}
+
+.cocktails-desc .text-highlight {
+  color: var(--bois-sage);
+}
+
+.cocktails-bento-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.cocktails-visual-col {
+  display: flex;
+  min-width: 0;
+}
+
+.cocktails-accordion-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  min-height: 410px;
+}
+
+.cocktails-accordion-panel {
+  position: relative;
+  flex: 0.9 1 0;
+  min-width: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(252, 251, 228, 0.18);
+  background: #091a25;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.34);
+  transition:
+    flex 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.cocktails-accordion-panel .cocktails-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  filter: brightness(0.75) saturate(0.92);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.cocktails-accordion-panel.is-active {
+  flex: 2.35 1 0;
+  border-color: var(--bois-sage);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
+}
+
+.cocktails-accordion-panel.is-active .cocktails-photo-img {
+  filter: brightness(1) saturate(1.05);
+  transform: scale(1.02);
+}
+
+.cocktails-menu-card {
+  background: rgba(252, 251, 228, 0.05);
+  border: 1px solid rgba(217, 223, 165, 0.22);
+  border-radius: 24px;
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.cocktails-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  background: rgba(9, 24, 34, 0.55);
+  border: 1px solid rgba(252, 251, 228, 0.12);
+  border-radius: 999px;
+}
+
+.cocktails-tab-btn {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: rgba(252, 251, 228, 0.72);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cocktails-tab-btn:hover {
+  color: var(--bois-cream);
+}
+
+.cocktails-tab-btn.is-active {
+  background: var(--bois-sage);
+  color: var(--bois-blue-deep);
+}
+
+.cocktails-category-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(252, 251, 228, 0.18);
+}
+
+.cocktails-category-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bois-cream);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.cocktails-category-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--bois-sage);
+}
+
+.cocktails-drinks-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 16px;
+  flex: 1 1 auto;
+  align-content: start;
+}
+
+.cocktails-drink-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--bois-cream);
+  line-height: 1.25;
+}
+
+.cocktails-drink-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bois-sage);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.cocktails-highlights-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(252, 251, 228, 0.12);
+}
+
+.cocktails-highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(217, 223, 165, 0.12);
+  border: 1px solid rgba(217, 223, 165, 0.28);
+  color: var(--bois-sage);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.cocktails-cta-row {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-cocktails-wa {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--wa-green);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.28);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-cocktails-wa:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-2px);
+}
+
+@media (min-width: 861px) {
+  .cocktails-section {
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .cocktails-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cocktails-accordion-row {
+    min-height: 260px;
+    height: 270px;
+  }
+
+  .cocktails-accordion-panel {
+    flex: 1 1 0;
+  }
+
+  .cocktails-accordion-panel.is-active {
+    flex: 1.5 1 0;
+  }
+
+  .cocktails-menu-card {
+    padding: 20px 18px;
+  }
+
+  .cocktails-drinks-grid {
+    gap: 10px 12px;
+  }
+
+  .cocktails-drink-item {
+    font-size: 0.95rem;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }

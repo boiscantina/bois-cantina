@@ -165,6 +165,8 @@ export default function App() {
   const dailyMenuCardRefs = useRef([]);
   const dailyMenuRunwayRef = useRef(null);
   const [activeCumplesIdx, setActiveCumplesIdx] = useState(0);
+  const [activeCocktailTab, setActiveCocktailTab] = useState('especiales');
+  const [activeCocktailPhotoIdx, setActiveCocktailPhotoIdx] = useState(0);
   const cumplesRunwayRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
@@ -536,8 +538,14 @@ export default function App() {
   }, []);
 
   const dailyMenuPhotos = SITE_CONFIG.dailyMenuSection.photos || [];
+  const cocktailPhotos = SITE_CONFIG.cocktailsSection?.photos || [];
   const venueGallery = SITE_CONFIG.reservationTip.gallery || [];
-  const activeLightboxItems = lightboxGallery === 'dailyMenu' ? dailyMenuPhotos : venueGallery;
+  const activeLightboxItems =
+    lightboxGallery === 'dailyMenu'
+      ? dailyMenuPhotos
+      : lightboxGallery === 'cocktails'
+      ? cocktailPhotos
+      : venueGallery;
 
   useEffect(() => {
     if (lightboxIdx === null || activeLightboxItems.length === 0) return;
@@ -1188,7 +1196,7 @@ export default function App() {
                 <div className="daily-scroll-hint" aria-hidden="true">
                   <span>
                     {flippedMenuOptions.every(Boolean)
-                      ? 'Seguir bajando para ver qué dicen nuestros clientes ↓'
+                      ? 'Seguir bajando para descubrir nuestra barra y coctelería ↓'
                       : 'Deslizar despacio para recorrer los platos y precios ↓'}
                   </span>
                 </div>
@@ -1196,6 +1204,128 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* 2C. COCTELERÍA DE AUTOR & BARRA DE CANTINA */}
+        {SITE_CONFIG.cocktailsSection && (() => {
+          const cs = SITE_CONFIG.cocktailsSection;
+          const currentCategory =
+            cs.categories.find((c) => c.id === activeCocktailTab) || cs.categories[0];
+
+          return (
+            <section
+              id="cocteleria"
+              className="cocktails-section"
+              aria-label="Coctelería de autor, aperitivos y barra de BOIS en Mar del Plata"
+            >
+              <div className="container">
+                <div className="cocktails-header">
+                  <span className="section-eyebrow cocktails-eyebrow">
+                    <Wine size={14} /> {cs.eyebrow}
+                  </span>
+                  <h2 className="section-title cocktails-title">{cs.title}</h2>
+                  <p className="section-description cocktails-desc">
+                    {renderRichText(cs.description)}
+                  </p>
+                </div>
+
+                <div className="cocktails-bento-grid">
+                  {/* Columna izquierda: Galería vertical de barra (acordeón interactivo + lightbox) */}
+                  <div className="cocktails-visual-col">
+                    <div
+                      className="cocktails-accordion-row"
+                      role="list"
+                      aria-label="Fotos de coctelería y barra de BOIS"
+                    >
+                      {cocktailPhotos.map((photo, idx) => {
+                        const isActive = activeCocktailPhotoIdx === idx;
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            role="listitem"
+                            className={`cocktails-accordion-panel ${isActive ? 'is-active' : ''}`}
+                            onMouseEnter={() => setActiveCocktailPhotoIdx(idx)}
+                            onClick={() => {
+                              trackEvent('open_cocktail_photo', { caption: photo.caption });
+                              setActiveCocktailPhotoIdx(idx);
+                              setLightboxGallery('cocktails');
+                              setLightboxIdx(idx);
+                            }}
+                            aria-label={`Ampliar foto: ${photo.caption}`}
+                          >
+                            <img
+                              src={photo.src}
+                              alt={photo.alt}
+                              loading="lazy"
+                              className="cocktails-photo-img"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Columna derecha: Carta nocturna interactiva por categoría + Promos + CTA */}
+                  <div className="cocktails-menu-card">
+                    <div className="cocktails-tabs" role="tablist" aria-label="Categorías de tragos">
+                      {cs.categories.map((cat) => {
+                        const isSelected = cat.id === currentCategory.id;
+                        return (
+                          <button
+                            key={cat.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            className={`cocktails-tab-btn ${isSelected ? 'is-active' : ''}`}
+                            onClick={() => setActiveCocktailTab(cat.id)}
+                          >
+                            {cat.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="cocktails-category-head">
+                      <h3 className="cocktails-category-title">{currentCategory.label}</h3>
+                      <span className="cocktails-category-sub">{currentCategory.subtitle}</span>
+                    </div>
+
+                    <ul className="cocktails-drinks-grid" aria-label={`Tragos ${currentCategory.label}`}>
+                      {currentCategory.drinks.map((drink, i) => (
+                        <li key={i} className="cocktails-drink-item">
+                          <span className="cocktails-drink-dot" aria-hidden="true" />
+                          <span>{drink}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="cocktails-highlights-row" aria-label="Beneficios de barra">
+                      {cs.highlights.map((tag, i) => (
+                        <span key={i} className="cocktails-highlight-pill">
+                          <Sparkles size={12} /> {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="cocktails-cta-row">
+                      <a
+                        href={getWhatsAppUrl(cs.ctaPrompt)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-cocktails-wa"
+                        onClick={() => trackWhatsAppLead('cocteleria')}
+                      >
+                        <MessageCircle size={17} />
+                        <span>{cs.ctaText}</span>
+                        <ArrowUpRight size={15} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* 3. PRUEBA SOCIAL EDITORIAL: GOOGLE MAPS REVIEWS (4.9★ · +294 OPINIONES) */}
         <section id="resenas" className="reviews-section reviews-section-editorial" aria-label="Reseñas reales en Google Maps">

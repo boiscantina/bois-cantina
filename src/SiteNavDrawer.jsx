@@ -3,6 +3,7 @@ import {
   X,
   Beef,
   Utensils,
+  Wine,
   Star,
   PartyPopper,
   Coffee,
@@ -53,6 +54,11 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer }) {
       id: 'menu-del-dia',
       title: 'Menú del Día',
       icon: Utensils,
+    },
+    {
+      id: 'cocteleria',
+      title: 'Coctelería & Barra',
+      icon: Wine,
     },
     {
       id: 'resenas',
