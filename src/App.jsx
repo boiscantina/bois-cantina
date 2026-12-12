@@ -2017,12 +2017,12 @@ export default function App() {
         const totalAmt = burgerCart.reduce((s, i) => s + i.price * i.quantity, 0);
         const pillMessage =
           totalQty === 0
-            ? '¿Te tienta una rica burger?'
+            ? '¿Te tienta una burger?'
             : totalQty === 1
-            ? '¡Qué buena elección!'
+            ? 'Arrancamos muy bien'
             : totalQty === 2
-            ? '¿Para compartir o para el bajón?'
-            : '¡Planes que sí!';
+            ? '¿Para compartir o puro bajón?'
+            : 'Planes que sí';
 
         const pillSub =
           totalQty === 0
@@ -2038,7 +2038,7 @@ export default function App() {
               setDrawerInitialStep(totalQty > 0 ? 'checkout' : 'catalog');
               setIsBurgerDrawerOpen(true);
             }}
-            aria-label={totalQty > 0 ? `${pillMessage} — Ver mi pedido` : '¿Te tienta una rica burger?'}
+            aria-label={totalQty > 0 ? `${pillMessage} — Ver mi pedido` : '¿Te tienta una burger?'}
           >
             <div className="floating-cart-left">
               <div className="floating-cart-icon-wrap" aria-hidden="true">
