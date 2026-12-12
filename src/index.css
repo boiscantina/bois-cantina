@@ -11785,8 +11785,8 @@ a {
   font-size: 0.68rem;
 }
 
-.burgers-grid-5col .burger-delivery-details-link {
-  font-size: 0.7rem;
+.burgers-grid-5col .burger-delivery-meta-row {
+  justify-content: flex-start;
 }
 
 .burgers-grid-5col .btn-delivery-size-icon {

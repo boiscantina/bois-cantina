@@ -1051,26 +1051,6 @@ export default function App() {
                       </div>
 
                       <div className="burger-delivery-meta-row">
-                        <button
-                          type="button"
-                          className="btn-burger-ingredients"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            trackEvent('open_carta_burgers', {
-                              source: 'ver_ingredientes',
-                              burger_name: burger.name,
-                            });
-                            setDrawerFocusBurgerId(burger.id);
-                            setDrawerInitialStep('catalog');
-                            setIsBurgerDrawerOpen(true);
-                          }}
-                        >
-                          <span>
-                            <span className="hide-mobile">Ver </span>ingredientes
-                          </span>
-                          <ChevronRight size={12} />
-                        </button>
-
                         {sizes.length > 1 ? (
                           <div className="burger-delivery-sizes burger-sizes-inline" role="radiogroup" aria-label={`Tamaño de ${burger.name}`}>
                             {sizes.map((sz) => {
