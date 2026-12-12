@@ -12203,9 +12203,138 @@ a {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
 }
 
-.christmas-guest-btn.is-active span {
-  opacity: 1;
+.christmas-modal-v2 {
+  max-width: 620px;
+}
+
+.christmas-modal-v2 .christmas-modal-header {
+  align-items: center;
+  padding: 20px 24px 16px;
+}
+
+.christmas-modal-v2 .christmas-modal-title {
+  font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+}
+
+.christmas-modal-v2 .christmas-modal-body {
+  padding: 16px 24px 20px;
+  gap: 18px;
+}
+
+.christmas-modal-v2 .christmas-pickup-banner {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f3dfb0;
+  border: none;
+  color: #102a25;
+}
+
+.christmas-modal-v2 .christmas-pickup-icon {
+  color: #102a25;
+}
+
+.christmas-modal-v2 .christmas-pickup-banner strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #102a25;
+  line-height: 1.25;
+}
+
+.christmas-step-block {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.christmas-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.christmas-step-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(243, 223, 176, 0.9);
+}
+
+.christmas-select-all-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 700;
+  color: #f3dfb0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s ease;
+}
+
+.christmas-select-all-btn:hover {
+  opacity: 1;
+}
+
+.christmas-modal-v2 .christmas-dish-card {
+  padding: 14px 15px;
+  border-radius: 14px;
+  gap: 5px;
+  justify-content: center;
+}
+
+.christmas-modal-v2 .christmas-dish-name {
+  font-size: 1.05rem;
+}
+
+.christmas-modal-v2 .christmas-dish-detail {
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.christmas-modal-v2 .christmas-dish-check {
+  width: 26px;
+  height: 26px;
+}
+
+.christmas-footer-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+}
+
+.christmas-footer-summary strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--bois-cream);
+  line-height: 1.15;
+}
+
+.christmas-footer-summary span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(243, 223, 176, 0.85);
+}
+
+@media (max-width: 768px) {
+  .christmas-modal-v2 .christmas-modal-header {
+    padding: 16px 18px 14px;
+  }
+
+  .christmas-modal-v2 .christmas-modal-body {
+    padding: 14px 18px 16px;
+    gap: 14px;
+  }
+
+  .christmas-footer-summary {
+    align-items: center;
+    text-align: center;
+  }
 }
 
 .christmas-dishes-grid.christmas-modal-grid {

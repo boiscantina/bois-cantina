@@ -2292,15 +2292,23 @@ export default function App() {
           );
         };
 
+        const allDishNames = xmas.dishes.map((d) => d.name);
+        const allSelected =
+          allDishNames.length > 0 && selectedChristmasDishes.length === allDishNames.length;
+
+        const toggleAllChristmasDishes = () => {
+          setSelectedChristmasDishes(allSelected ? [] : allDishNames);
+        };
+
         const buildChristmasWhatsAppUrl = () => {
           if (selectedChristmasDishes.length > 0) {
             const listText = selectedChristmasDishes.map((d) => `• ${d}`).join('\n');
             return getWhatsAppUrl(
-              `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quiero consultar precios y encargar para mi mesa navideña:\n\n👥 *Cantidad*: Para ${christmasGuests} personas\n\n🍽️ *Platos elegidos*:\n${listText}\n\n📍 *Retiro*: 24 de diciembre en el local (Tucumán esq. Castelli)\n\n¿Me confirman valores y disponibilidad? ¡Gracias!`
+              `Hola BOIS! 🎄 Quiero encargar mi mesa navideña:\n\n👥 *Para ${christmasGuests} personas*\n\n🍽️ *Platos:*\n${listText}\n\n📍 Retiro el 24/12 en el local.\n¿Me pasan precios y disponibilidad?`
             );
           }
           return getWhatsAppUrl(
-            `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quería consultar precios y disponibilidad para ${christmasGuests} personas (retiro el 24 de diciembre en el local).`
+            `Hola BOIS! 🎄 Quiero consultar precios del Menú de Navidad para ${christmasGuests} personas (retiro el 24/12 en el local).`
           );
         };
 
@@ -2313,42 +2321,36 @@ export default function App() {
             aria-labelledby="christmas-modal-title"
           >
             <div
-              className="christmas-modal-card"
+              className="christmas-modal-card christmas-modal-v2"
               onClick={(e) => e.stopPropagation()}
             >
+              {/* Cabecera limpia y directa */}
               <div className="christmas-modal-header">
-                <div className="christmas-modal-title-wrap">
-                  <span className="christmas-modal-eyebrow">🎄 {xmas.eyebrow}</span>
-                  <h2 id="christmas-modal-title" className="christmas-modal-title">
-                    {xmas.title}
-                  </h2>
-                  <p className="christmas-modal-desc">
-                    {renderRichText(xmas.description)}
-                  </p>
-                </div>
+                <h2 id="christmas-modal-title" className="christmas-modal-title">
+                  {xmas.title}
+                </h2>
                 <button
                   type="button"
                   className="christmas-modal-close"
                   onClick={() => setIsChristmasModalOpen(false)}
                   aria-label="Cerrar menú navideño"
                 >
-                  <X size={20} />
+                  <X size={19} />
                 </button>
               </div>
 
               <div className="christmas-modal-body">
-                {/* Aviso destacado bien visible de retiro el 24 en el local */}
+                {/* Dato clave en grande, una sola vez y sin relleno */}
                 <div className="christmas-pickup-banner" role="note">
-                  <MapPin size={18} className="christmas-pickup-icon" aria-hidden="true" />
-                  <div className="christmas-pickup-text">
-                    <strong>SE RETIRAN EL 24 DE DICIEMBRE EN EL LOCAL</strong>
-                    <span>Tucumán esq. Castelli · Mar del Plata</span>
-                  </div>
+                  <MapPin size={19} className="christmas-pickup-icon" aria-hidden="true" />
+                  <strong>{xmas.pickupNotice}</strong>
                 </div>
 
-                {/* Selector de tamaño de mesa: 2, 4 o 6 personas */}
-                <div className="christmas-guests-block">
-                  <span className="christmas-guests-label">¿Para cuántas personas?</span>
+                {/* Paso 1: Cantidad de personas */}
+                <div className="christmas-step-block">
+                  <div className="christmas-step-head">
+                    <span className="christmas-step-label">1. Cantidad de personas</span>
+                  </div>
                   <div className="christmas-guests-tabs" role="radiogroup" aria-label="Cantidad de personas">
                     {[2, 4, 6].map((count) => {
                       const isActive = christmasGuests === count;
@@ -2369,35 +2371,57 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="christmas-dishes-grid christmas-modal-grid" role="list" aria-label="Platos del Menú de Navidad">
-                  {xmas.dishes.map((dish) => {
-                    const isSelected = selectedChristmasDishes.includes(dish.name);
-                    return (
-                      <button
-                        key={dish.id}
-                        type="button"
-                        role="listitem"
-                        aria-pressed={isSelected}
-                        className={`christmas-dish-card ${isSelected ? 'is-selected' : ''}`}
-                        onClick={() => toggleChristmasDish(dish.name)}
-                      >
-                        <div className="christmas-dish-head">
-                          <h3 className="christmas-dish-name">{dish.name}</h3>
-                          <span className={`christmas-dish-check ${isSelected ? 'is-on' : ''}`} aria-hidden="true">
-                            {isSelected ? <CheckCircle2 size={17} /> : <Plus size={15} />}
-                          </span>
-                        </div>
-                        <p className="christmas-dish-detail">{dish.detail}</p>
-                      </button>
-                    );
-                  })}
+                {/* Paso 2: Selección de platos */}
+                <div className="christmas-step-block">
+                  <div className="christmas-step-head">
+                    <span className="christmas-step-label">2. Platos para encargar</span>
+                    <button
+                      type="button"
+                      className="christmas-select-all-btn"
+                      onClick={toggleAllChristmasDishes}
+                    >
+                      {allSelected ? 'Quitar todos' : 'Seleccionar todos'}
+                    </button>
+                  </div>
+
+                  <div className="christmas-dishes-grid christmas-modal-grid" role="list" aria-label="Platos del Menú de Navidad">
+                    {xmas.dishes.map((dish) => {
+                      const isSelected = selectedChristmasDishes.includes(dish.name);
+                      return (
+                        <button
+                          key={dish.id}
+                          type="button"
+                          role="listitem"
+                          aria-pressed={isSelected}
+                          className={`christmas-dish-card ${isSelected ? 'is-selected' : ''}`}
+                          onClick={() => toggleChristmasDish(dish.name)}
+                        >
+                          <div className="christmas-dish-head">
+                            <h3 className="christmas-dish-name">{dish.name}</h3>
+                            <span className={`christmas-dish-check ${isSelected ? 'is-on' : ''}`} aria-hidden="true">
+                              {isSelected ? <CheckCircle2 size={16} /> : <Plus size={14} />}
+                            </span>
+                          </div>
+                          {dish.detail && (
+                            <p className="christmas-dish-detail">{dish.detail}</p>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
 
+              {/* Pie de acción limpio en 2 zonas */}
               <div className="christmas-modal-footer">
-                <span className="christmas-cta-note">
-                  Mesa para <strong>{christmasGuests} personas</strong> · Retiro el 24/12 en el local
-                </span>
+                <div className="christmas-footer-summary">
+                  <strong>Mesa para {christmasGuests}</strong>
+                  <span>
+                    {selectedChristmasDishes.length > 0
+                      ? `${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato elegido' : 'platos elegidos'}`
+                      : 'Consulta general de precios'}
+                  </span>
+                </div>
                 <a
                   href={buildChristmasWhatsAppUrl()}
                   target="_blank"
@@ -2408,8 +2432,8 @@ export default function App() {
                   <MessageCircle size={18} />
                   <span>
                     {selectedChristmasDishes.length > 0
-                      ? `Encargar para ${christmasGuests} (${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato' : 'platos'})`
-                      : `Consultar menú para ${christmasGuests} personas`}
+                      ? 'Encargar por WhatsApp'
+                      : 'Consultar precios'}
                   </span>
                   <ArrowUpRight size={16} />
                 </a>
