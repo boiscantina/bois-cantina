@@ -415,7 +415,7 @@ export const SITE_CONFIG = {
     {
       id: "tasty-bites",
       name: "Tasty Bites",
-      ingredientsSuffix: "salsa cremosa ahumada, queso cheddar fundido, lechuga fresca y tomate.",
+      ingredientsSuffix: "salsa de crema ahumada, queso cheddar fundido, lechuga fresca y tomate.",
       badge: "★ NUEVA · Ahumada y cremosa",
       isNew: true,
       recommendedExtra: "bacon",

@@ -933,7 +933,7 @@ export default function App() {
                       </span>
                       <h3 className="new-burger-spotlight-title">{newBurger.name}</h3>
                       <p className="new-burger-spotlight-desc">
-                        Blend de tapa de asado y roastbeef, {newBurger.ingredientsSuffix} Sale con papas fritas crocantes.
+                        {newBurger.ingredientsSuffix.charAt(0).toUpperCase() + newBurger.ingredientsSuffix.slice(1)} Sale con papas fritas crocantes.
                       </p>
                       {newBurger.recommendedExtraTip && (
                         <span className="new-burger-extra-tip">
