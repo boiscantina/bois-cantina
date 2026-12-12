@@ -2021,7 +2021,7 @@ export default function App() {
             : totalQty === 1
             ? '¡Qué buena elección!'
             : totalQty === 2
-            ? '¡Ya se armó el plan!'
+            ? '¿Para compartir o para el bajón?'
             : '¡Planes que sí!';
 
         const pillSub =
