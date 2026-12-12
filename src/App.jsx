@@ -168,6 +168,7 @@ export default function App() {
   const [activeCumplesIdx, setActiveCumplesIdx] = useState(0);
   const [activeCocktailTab, setActiveCocktailTab] = useState('especiales');
   const [activeCocktailPhotoIdx, setActiveCocktailPhotoIdx] = useState(0);
+  const [selectedChristmasDishes, setSelectedChristmasDishes] = useState([]);
   const [burgersScrollPct, setBurgersScrollPct] = useState(0);
   const burgersRunwayRef = useRef(null);
   const burgersStageRef = useRef(null);
@@ -765,6 +766,95 @@ export default function App() {
             </a>
           </div>
         </section>
+
+        {/* 1B. EDICIÓN ESPECIAL: MESA NAVIDEÑA BOIS (ENCARGOS POR WHATSAPP) */}
+        {SITE_CONFIG.christmasMenu && (() => {
+          const xmas = SITE_CONFIG.christmasMenu;
+          const toggleChristmasDish = (dishName) => {
+            setSelectedChristmasDishes((prev) =>
+              prev.includes(dishName)
+                ? prev.filter((d) => d !== dishName)
+                : [...prev, dishName]
+            );
+          };
+
+          const buildChristmasWhatsAppUrl = () => {
+            if (selectedChristmasDishes.length > 0) {
+              const listText = selectedChristmasDishes.map((d) => `• ${d}`).join('\n');
+              return getWhatsAppUrl(
+                `Hola chicos! 🎄 Vi el Menú de Navidad en la web y quiero consultar precios y encargar para mi mesa navideña:\n\n${listText}\n\n¿Me pasan info de porciones, valores y fechas de retiro? ¡Gracias!`
+              );
+            }
+            return getWhatsAppUrl(
+              'Hola chicos! 🎄 Vi el Menú de Navidad en la web y quería consultar precios, porciones y disponibilidad para encargar mi mesa navideña.'
+            );
+          };
+
+          return (
+            <section
+              id="navidad"
+              className="christmas-section"
+              aria-label="Menú de Navidad BOIS para encargar en Mar del Plata"
+            >
+              <div className="container">
+                <div className="christmas-header">
+                  <span className="section-eyebrow christmas-eyebrow">
+                    <Sparkles size={14} /> {xmas.eyebrow}
+                  </span>
+                  <h2 className="section-title christmas-title">{xmas.title}</h2>
+                  <p className="section-description christmas-desc">
+                    {renderRichText(xmas.description)}
+                  </p>
+                </div>
+
+                <div className="christmas-dishes-grid" role="list" aria-label="Platos del Menú de Navidad">
+                  {xmas.dishes.map((dish) => {
+                    const isSelected = selectedChristmasDishes.includes(dish.name);
+                    return (
+                      <button
+                        key={dish.id}
+                        type="button"
+                        role="listitem"
+                        aria-pressed={isSelected}
+                        className={`christmas-dish-card ${isSelected ? 'is-selected' : ''}`}
+                        onClick={() => toggleChristmasDish(dish.name)}
+                      >
+                        <div className="christmas-dish-head">
+                          <h3 className="christmas-dish-name">{dish.name}</h3>
+                          <span className={`christmas-dish-check ${isSelected ? 'is-on' : ''}`} aria-hidden="true">
+                            {isSelected ? <CheckCircle2 size={18} /> : <Plus size={16} />}
+                          </span>
+                        </div>
+                        <p className="christmas-dish-detail">{dish.detail}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="christmas-cta-wrap">
+                  <a
+                    href={buildChristmasWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-christmas-wa"
+                    onClick={() => trackWhatsAppLead('menu_navidad')}
+                  >
+                    <MessageCircle size={18} />
+                    <span>
+                      {selectedChristmasDishes.length > 0
+                        ? `Encargar ${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato' : 'platos'} por WhatsApp`
+                        : xmas.ctaDefault}
+                    </span>
+                    <ArrowUpRight size={16} />
+                  </a>
+                  <span className="christmas-cta-note">
+                    Pedidos por encargo con retiro en nuestra esquina · Tucumán esq. Castelli
+                  </span>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* 2. SECCIÓN BURGERS: FORMATO CATÁLOGO DELIVERY TIPO PEDIDOSYA */}
         <section

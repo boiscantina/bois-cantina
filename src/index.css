@@ -11934,6 +11934,196 @@ a {
   }
 }
 
+/* ==========================================================================
+   SECCIÓN ESPECIAL: MESA NAVIDEÑA BOIS (#navidad)
+   ========================================================================== */
+.christmas-section {
+  position: relative;
+  background: linear-gradient(155deg, #102a25 0%, #163a33 52%, #0e2420 100%);
+  color: var(--bois-cream);
+  padding-top: var(--section-pad-y);
+  padding-bottom: var(--section-pad-y);
+  border-top: 1px solid rgba(232, 206, 146, 0.22);
+  border-bottom: 1px solid rgba(232, 206, 146, 0.22);
+}
+
+.christmas-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 34px;
+}
+
+.christmas-eyebrow {
+  background: rgba(232, 206, 146, 0.14);
+  color: #f3dfb0;
+  border-color: rgba(232, 206, 146, 0.36);
+  margin-bottom: 12px;
+}
+
+.christmas-title {
+  color: var(--bois-cream);
+  margin-bottom: 10px;
+}
+
+.christmas-desc {
+  color: rgba(252, 251, 228, 0.82);
+  margin: 0 auto;
+}
+
+.christmas-desc .text-highlight {
+  color: #f3dfb0;
+}
+
+.christmas-dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.christmas-dish-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  padding: 20px 20px 18px;
+  border-radius: 18px;
+  background: rgba(252, 251, 228, 0.06);
+  border: 1px solid rgba(232, 206, 146, 0.22);
+  color: var(--bois-cream);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.christmas-dish-card:hover {
+  transform: translateY(-2px);
+  background: rgba(252, 251, 228, 0.1);
+  border-color: rgba(232, 206, 146, 0.52);
+}
+
+.christmas-dish-card.is-selected {
+  background: rgba(232, 206, 146, 0.16);
+  border-color: #f3dfb0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+.christmas-dish-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.christmas-dish-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--bois-cream);
+  line-height: 1.18;
+  margin: 0;
+}
+
+.christmas-dish-check {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(252, 251, 228, 0.08);
+  border: 1px solid rgba(232, 206, 146, 0.32);
+  color: #f3dfb0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.christmas-dish-check svg {
+  display: block;
+}
+
+.christmas-dish-check.is-on {
+  background: #f3dfb0;
+  border-color: #f3dfb0;
+  color: #102a25;
+}
+
+.christmas-dish-detail {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: rgba(252, 251, 228, 0.76);
+  margin: 0;
+}
+
+.christmas-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.btn-christmas-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--wa-green);
+  color: #ffffff;
+  font-size: 0.94rem;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(22, 163, 74, 0.34);
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-christmas-wa:hover {
+  background: var(--wa-green-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(22, 163, 74, 0.42);
+}
+
+.christmas-cta-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(243, 223, 176, 0.8);
+}
+
+@media (max-width: 860px) {
+  .christmas-dishes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .christmas-dish-card {
+    padding: 15px 14px;
+  }
+
+  .christmas-dish-name {
+    font-size: 1.04rem;
+  }
+
+  .christmas-dish-detail {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .christmas-dishes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-christmas-wa {
+    width: 100%;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }

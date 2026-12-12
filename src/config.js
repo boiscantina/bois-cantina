@@ -152,6 +152,47 @@ export const SITE_CONFIG = {
     ctaPrompt: "¡Hola BOIS! Quiero ver el menú y hacer un pedido de burgers 🍔🍟",
   },
 
+  // Sección Especial de Temporada: Mesa Navideña BOIS (encargos por WhatsApp)
+  christmasMenu: {
+    eyebrow: "EDICIÓN ESPECIAL · FIESTAS EN MAR DEL PLATA",
+    title: "Disfrutá de nuestra comida en tu mesa navideña",
+    description:
+      "Elaboramos clásicos caseros hechos como en casa para que disfrutes las fiestas sin pasar horas en la cocina. **Seleccioná los platos que te interesan** y encargalos directo por WhatsApp.",
+    dishes: [
+      {
+        id: "vitel-tone",
+        name: "Vitel Toné",
+        detail: "Clásico navideño casero",
+      },
+      {
+        id: "torre-fiambres",
+        name: "Torre de fiambres",
+        detail: "Ideal para compartir en la mesa",
+      },
+      {
+        id: "pionono-primavera",
+        name: "Pionono primavera",
+        detail: "Jamón, queso, lechuga, tomate y huevo",
+      },
+      {
+        id: "ensalada-rusa",
+        name: "Ensalada rusa",
+        detail: "Cremosa y casera, el infaltable de las fiestas",
+      },
+      {
+        id: "tomates-rellenos",
+        name: "Tomates rellenos",
+        detail: "Arroz, atún y aceitunas",
+      },
+      {
+        id: "matambre-relleno",
+        name: "Matambre de carne relleno",
+        detail: "Tierno, sabroso y listo para servir",
+      },
+    ],
+    ctaDefault: "Consultar y encargar por WhatsApp",
+  },
+
   // Sección: Menú del Día / Menú Ejecutivo (SEO Local + GEO + Conversión Mediodía)
   dailyMenuSection: {
     eyebrow: "LUNES A SÁBADOS · DESDE LAS 11 HS",
