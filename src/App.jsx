@@ -789,7 +789,7 @@ export default function App() {
               <div className="daily-promo-banner-wrap" aria-label={`Promo exclusiva de hoy ${todayDayLabel}`}>
                 <div className="daily-promo-header-row">
                   <span className="daily-promo-pill">
-                    🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}
+                    🔥 {todayPromos.length > 1 ? 'PROMOS DE HOY' : 'PROMO DE HOY'} · {todayDayLabel.toUpperCase()}
                   </span>
                   <span className="daily-promo-caption">
                     Válido en Take Away &amp; Delivery
