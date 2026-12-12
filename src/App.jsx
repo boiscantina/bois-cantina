@@ -169,6 +169,7 @@ export default function App() {
   const [activeCocktailPhotoIdx, setActiveCocktailPhotoIdx] = useState(0);
   const [burgersScrollPct, setBurgersScrollPct] = useState(0);
   const burgersRunwayRef = useRef(null);
+  const burgersStageRef = useRef(null);
   const cumplesRunwayRef = useRef(null);
   const toastTimerRef = useRef(null);
   const pulseTimerRef = useRef(null);
@@ -458,8 +459,10 @@ export default function App() {
       // 0. Burgers: carrusel horizontal (3 visibles + 1 entrante) guiado por scroll vertical en escritorio
       if (isDesktop && burgersRunwayRef.current && burgerCarouselRef.current) {
         const rect = burgersRunwayRef.current.getBoundingClientRect();
-        const scrollableDist = Math.max(1, rect.height - vh);
-        const rawProgress = (-rect.top) / scrollableDist;
+        const stickyTop = 92;
+        const stageHeight = burgersStageRef.current ? burgersStageRef.current.offsetHeight : 520;
+        const scrollableDist = Math.max(1, rect.height - stageHeight);
+        const rawProgress = (stickyTop - rect.top) / scrollableDist;
         const clamped = Math.max(0, Math.min(1, rawProgress));
         const maxScroll = Math.max(0, burgerCarouselRef.current.scrollWidth - burgerCarouselRef.current.clientWidth);
         burgerCarouselRef.current.scrollLeft = clamped * maxScroll;
@@ -1012,7 +1015,7 @@ export default function App() {
 
             {/* Carrusel horizontal de 3 tarjetas completas + 1 entrante guiado por scroll en escritorio (Scrollytelling) */}
             <div ref={burgersRunwayRef} className="burgers-carousel-sticky-runway">
-              <div className="burgers-carousel-sticky-stage">
+              <div ref={burgersStageRef} className="burgers-carousel-sticky-stage">
                 <div className="burgers-carousel-stage-head">
                   <span className="burgers-carousel-kicker">Toda la carta · 12 clásicos de la plancha</span>
                   <div className="burgers-scroll-progress-track" aria-hidden="true">
