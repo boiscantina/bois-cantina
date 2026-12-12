@@ -11732,6 +11732,86 @@ a {
   }
 }
 
+/* ==========================================================================
+   SCROLLYTELLING HORIZONTAL EN CARTA DE BURGERS (3 VISIBLES + 1 ENTRANTE)
+   ========================================================================== */
+.burgers-carousel-stage-head,
+.burgers-scroll-hint {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .burgers-section {
+    padding-bottom: 0;
+  }
+
+  .burgers-carousel-sticky-runway {
+    position: relative;
+    height: 340vh;
+  }
+
+  .burgers-carousel-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding-top: 54px;
+  }
+
+  .burgers-carousel-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .burgers-carousel-kicker {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--bois-blue);
+  }
+
+  .burgers-scroll-progress-track {
+    width: 140px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(26, 72, 97, 0.14);
+    overflow: hidden;
+  }
+
+  .burgers-scroll-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--bois-blue);
+    transition: width 0.12s linear;
+  }
+
+  /* 3 tarjetas completas + 4ta entrante asomando; scroll-behavior auto para seguir 1:1 al scroll */
+  .burgers-carousel-sticky-stage .burgers-delivery-slider {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  .burgers-carousel-sticky-stage .burger-carousel-card {
+    flex: 0 0 calc((100% - 46px) / 3.22);
+  }
+
+  .burgers-scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.01em;
+    opacity: 0.85;
+  }
+}
+
 .floating-cart-pill.is-pulsing .floating-cart-count {
   transform: scale(1.22);
 }
