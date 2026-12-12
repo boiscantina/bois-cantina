@@ -1548,89 +1548,38 @@ export default function App() {
           </div>
         </section>
 
-        {/* 4. BANNER DE CUMPLEAÑOS, GRUPOS Y GALERÍA DEL LUGAR (STICKY FULL-SCREEN + GIRO 3D) */}
+        {/* 4. BANNER DE CUMPLEAÑOS Y GRUPOS */}
         <section
           id="cumples"
-          ref={cumplesRunwayRef}
-          className="quick-order-section cumples-sticky-runway"
-          aria-label="Reservas de cumpleaños, grupos y galería del lugar"
+          className="quick-order-section"
+          aria-label="Reservas de cumpleaños y grupos"
         >
-          <div className="cumples-sticky-stage">
-            <div className="container">
-              <div className="quick-order-banner has-gallery">
-                <div className="quick-order-top-row">
-                  <div className="quick-order-text">
-                    <img
-                      src={SITE_CONFIG.logos.monogramCream}
-                      alt="BS"
-                      className="banner-mini-logo"
-                    />
-                    <div>
-                      <strong>{SITE_CONFIG.reservationTip.title}</strong>
-                      <span>{renderRichText(SITE_CONFIG.reservationTip.subtitle)}</span>
-                    </div>
-                  </div>
-                  <div className="quick-order-buttons">
-                    <a
-                      href={getWhatsAppUrl(SITE_CONFIG.reservationTip.ctaPrompt)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-whatsapp-inline"
-                      onClick={() => trackWhatsAppLead('cumples_reserva')}
-                    >
-                      <MessageCircle size={18} />
-                      <span>{SITE_CONFIG.reservationTip.ctaText}</span>
-                    </a>
+          <div className="container">
+            <div className="quick-order-banner">
+              <div className="quick-order-top-row">
+                <div className="quick-order-text">
+                  <img
+                    src={SITE_CONFIG.logos.monogramCream}
+                    alt="BS"
+                    className="banner-mini-logo"
+                  />
+                  <div>
+                    <strong>{SITE_CONFIG.reservationTip.title}</strong>
+                    <span>{renderRichText(SITE_CONFIG.reservationTip.subtitle)}</span>
                   </div>
                 </div>
-
-                {venueGallery.length > 0 && (
-                  <div className="cumples-gallery-wrap">
-                    <div className="cumples-accordion-row" role="list" aria-label="Fotos de BOIS Café y Cantina">
-                      {venueGallery.map((item, idx) => {
-                        const isActive = activeCumplesIdx === idx;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            role="listitem"
-                            className={`cumples-accordion-panel ${isActive ? 'is-active' : ''}`}
-                            onMouseEnter={() => setActiveCumplesIdx(idx)}
-                            onClick={() => {
-                              if (!isActive && window.innerWidth > 860) {
-                                setActiveCumplesIdx(idx);
-                                return;
-                              }
-                              trackEvent('open_venue_photo', { caption: item.caption });
-                              setLightboxGallery('venue');
-                              setLightboxIdx(idx);
-                            }}
-                            aria-label={`Ampliar foto: ${item.caption}`}
-                          >
-                            <img
-                              src={item.src}
-                              alt={item.alt}
-                              loading="lazy"
-                              className="cumples-gallery-img"
-                              style={{ objectPosition: item.objectPosition || 'center center' }}
-                            />
-                            <div className="cumples-gallery-overlay">
-                              <span className="cumples-gallery-caption">{item.caption}</span>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <div className="cumples-scroll-hint" aria-hidden="true">
-                      <span>
-                        {activeCumplesIdx >= venueGallery.length - 1
-                          ? 'Tocar cualquier foto para ampliarla o seguir bajando ↓'
-                          : 'Deslizar despacio para recorrer cada rincón de BOIS ↓'}
-                      </span>
-                    </div>
-                  </div>
-                )}
+                <div className="quick-order-buttons">
+                  <a
+                    href={getWhatsAppUrl(SITE_CONFIG.reservationTip.ctaPrompt)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-whatsapp-inline"
+                    onClick={() => trackWhatsAppLead('cumples_reserva')}
+                  >
+                    <MessageCircle size={18} />
+                    <span>{SITE_CONFIG.reservationTip.ctaText}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
