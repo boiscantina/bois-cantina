@@ -11788,29 +11788,85 @@ a {
   align-self: stretch;
 }
 
-.burgers-grid-5col .burger-delivery-body {
-  padding: 11px 11px 12px;
-  gap: 8px;
+/* Ojito sutil en esquina inferior derecha de la foto (indica clic para ver ingredientes) */
+.burger-photo-eye-pill {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(14, 40, 56, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(252, 251, 228, 0.34);
+  color: var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  pointer-events: none;
+}
+
+.burger-photo-eye-pill svg {
+  display: block;
+}
+
+.burger-delivery-thumb:hover .burger-photo-eye-pill,
+.new-burger-spotlight-media:hover .burger-photo-eye-pill {
+  background: var(--bois-blue);
+  border-color: var(--bois-sage);
+  color: var(--bois-sage);
+  transform: scale(1.08);
+}
+
+.burgers-grid-5col .burger-delivery-info {
+  padding: 12px 12px 13px;
+  gap: 9px;
   display: flex;
   flex-direction: column;
   flex: 1 1 auto;
   justify-content: space-between;
 }
 
+.burgers-grid-5col .burger-delivery-title-line {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 38px;
+}
+
 .burgers-grid-5col .burger-delivery-title {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
+  line-height: 1.15;
 }
 
 .burgers-grid-5col .burger-delivery-subtitle-light {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
+  line-height: 1.2;
 }
 
 .burgers-grid-5col .burger-delivery-meta-row {
-  justify-content: flex-start;
+  width: 100%;
+  display: flex;
+  justify-content: stretch;
 }
 
-.burgers-grid-5col .btn-delivery-size-icon {
-  padding: 3px 4px;
+.burgers-grid-5col .burger-sizes-inline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+.burgers-grid-5col .btn-delivery-size.btn-delivery-size-icon {
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 9px;
 }
 
 .burgers-grid-5col .burger-size-svg {
@@ -11818,14 +11874,44 @@ a {
   height: 18px;
 }
 
+.burgers-grid-5col .burger-delivery-single-size {
+  width: 100%;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 9px;
+  padding: 6px 8px;
+}
+
+.burgers-grid-5col .burger-delivery-bottom {
+  width: 100%;
+  margin-top: auto;
+}
+
 .burgers-grid-5col .btn-delivery-add {
-  padding: 8px 8px;
-  font-size: 0.76rem;
-  gap: 4px;
+  width: 100%;
+  justify-content: center;
+  padding: 9px 10px;
+  font-size: 0.78rem;
+  gap: 5px;
+  white-space: nowrap;
 }
 
 .burgers-grid-5col .btn-delivery-add .price-editorial {
-  font-size: 0.84rem;
+  font-size: 0.88rem;
+}
+
+.burgers-grid-5col .delivery-qty-stepper {
+  width: 100%;
+  justify-content: space-between;
+  padding: 3px 5px;
+}
+
+.burgers-grid-5col .stepper-count {
+  font-size: 0.76rem;
 }
 
 @media (min-width: 1120px) {

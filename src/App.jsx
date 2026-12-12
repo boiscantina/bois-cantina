@@ -31,6 +31,7 @@ import {
   X,
   Plus,
   Minus,
+  Eye,
 } from 'lucide-react';
 import { SITE_CONFIG, getWhatsAppUrl, getBoisLiveStatus } from './config';
 import BurgerMenuDrawer from './BurgerMenuDrawer';
@@ -915,6 +916,9 @@ export default function App() {
                       loading="lazy"
                       className="new-burger-spotlight-img"
                     />
+                    <span className="burger-photo-eye-pill" aria-hidden="true" title="Ver ingredientes">
+                      <Eye size={15} />
+                    </span>
                   </button>
 
                   <div className="new-burger-spotlight-body">
@@ -1038,6 +1042,9 @@ export default function App() {
                         loading="lazy"
                         className="burger-delivery-img"
                       />
+                      <span className="burger-photo-eye-pill" aria-hidden="true" title="Ver ingredientes">
+                        <Eye size={14} />
+                      </span>
                     </button>
 
                     <div className="burger-delivery-info">
