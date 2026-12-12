@@ -11733,115 +11733,98 @@ a {
 }
 
 /* ==========================================================================
-   SCROLLYTELLING HORIZONTAL EN CARTA DE BURGERS (3 VISIBLES + 1 ENTRANTE)
+   GRILLA COMPLETA DE BURGERS VISIBLES (5 COLUMNAS EN ESCRITORIO · 2 EN MOBILE)
    ========================================================================== */
-.burgers-carousel-stage-head,
-.burgers-scroll-hint {
-  display: none;
+.burgers-full-grid-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-@media (min-width: 861px) {
-  .burgers-section {
-    padding-bottom: 32px;
-  }
+.burgers-full-grid-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
 
-  .burgers-carousel-sticky-runway {
-    position: relative;
-    height: 195vh;
-  }
+.burgers-carousel-kicker {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bois-blue);
+}
 
-  .burgers-carousel-sticky-stage {
-    position: sticky;
-    top: 78px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 4px;
-    padding-bottom: 12px;
-  }
+.burgers-grid-5col {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
 
-  .burgers-two-rows-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-    min-width: 0;
-  }
+.burgers-grid-5col .burger-delivery-card {
+  width: 100%;
+  min-width: 0;
+  flex: initial;
+}
 
-  .burgers-two-rows-stack .burger-delivery-thumb {
-    aspect-ratio: 16 / 10;
-  }
+.burgers-grid-5col .burger-delivery-thumb {
+  aspect-ratio: 1 / 1;
+}
 
-  .burgers-two-rows-stack .burger-delivery-body {
-    padding: 10px 12px 11px;
-    gap: 7px;
-  }
+.burgers-grid-5col .burger-delivery-body {
+  padding: 10px 10px 11px;
+  gap: 7px;
+}
 
-  .burgers-two-rows-stack .burger-delivery-title {
-    font-size: 1rem;
-  }
+.burgers-grid-5col .burger-delivery-title {
+  font-size: 0.96rem;
+}
 
-  .burgers-two-rows-stack .btn-delivery-add {
-    padding: 8px 10px;
-    font-size: 0.8rem;
-  }
+.burgers-grid-5col .burger-delivery-subtitle-light {
+  font-size: 0.68rem;
+}
 
-  .burgers-carousel-stage-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
+.burgers-grid-5col .burger-delivery-details-link {
+  font-size: 0.7rem;
+}
 
-  .burgers-carousel-kicker {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--bois-blue);
-  }
+.burgers-grid-5col .btn-delivery-size-icon {
+  padding: 3px 4px;
+}
 
-  .burgers-scroll-progress-track {
-    width: 140px;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(26, 72, 97, 0.14);
-    overflow: hidden;
-  }
+.burgers-grid-5col .burger-size-svg {
+  width: 18px;
+  height: 18px;
+}
 
-  .burgers-scroll-progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: var(--bois-blue);
-    transition: width 0.12s linear;
-  }
+.burgers-grid-5col .btn-delivery-add {
+  padding: 8px 8px;
+  font-size: 0.76rem;
+  gap: 4px;
+}
 
-  /* 3 tarjetas completas + 4ta entrante asomando; scroll-behavior auto para seguir 1:1 al scroll */
-  .burgers-carousel-sticky-stage .burgers-delivery-slider {
-    scroll-behavior: auto;
-    scroll-snap-type: none;
-  }
+.burgers-grid-5col .btn-delivery-add .price-editorial {
+  font-size: 0.84rem;
+}
 
-  .burgers-carousel-sticky-stage .burger-carousel-card {
-    flex: 0 0 calc((100% - 46px) / 3.22);
-  }
-
-  .burgers-scroll-hint {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    letter-spacing: 0.01em;
-    opacity: 0.85;
+@media (min-width: 1120px) {
+  .burgers-section .container {
+    max-width: 1180px;
   }
 }
 
-@media (max-width: 860px) {
-  .burgers-two-rows-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+@media (max-width: 1080px) {
+  .burgers-grid-5col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .burgers-grid-5col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }
 
