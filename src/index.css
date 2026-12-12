@@ -11742,22 +11742,22 @@ a {
 
 @media (min-width: 861px) {
   .burgers-section {
-    padding-bottom: 48px;
+    padding-bottom: 24px;
   }
 
   .burgers-carousel-sticky-runway {
     position: relative;
-    height: 290vh;
+    height: 250vh;
   }
 
   .burgers-carousel-sticky-stage {
     position: sticky;
-    top: 92px;
+    top: clamp(96px, 17vh, 175px);
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding-top: 6px;
-    padding-bottom: 24px;
+    padding-top: 4px;
+    padding-bottom: 12px;
   }
 
   .burgers-carousel-stage-head {

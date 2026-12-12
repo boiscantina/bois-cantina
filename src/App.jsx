@@ -459,7 +459,9 @@ export default function App() {
       // 0. Burgers: carrusel horizontal (3 visibles + 1 entrante) guiado por scroll vertical en escritorio
       if (isDesktop && burgersRunwayRef.current && burgerCarouselRef.current) {
         const rect = burgersRunwayRef.current.getBoundingClientRect();
-        const stickyTop = 92;
+        const stickyTop = burgersStageRef.current
+          ? parseFloat(window.getComputedStyle(burgersStageRef.current).top) || 120
+          : 120;
         const stageHeight = burgersStageRef.current ? burgersStageRef.current.offsetHeight : 520;
         const scrollableDist = Math.max(1, rect.height - stageHeight);
         const rawProgress = (stickyTop - rect.top) / scrollableDist;
