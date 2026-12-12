@@ -175,6 +175,7 @@ export default function App() {
   const pulseTimerRef = useRef(null);
   const reviewsTrackRef = useRef(null);
   const burgerCarouselRef = useRef(null);
+  const burgerCarouselRow2Ref = useRef(null);
   const burgersSectionRef = useRef(null);
   const footerRef = useRef(null);
 
@@ -344,14 +345,15 @@ export default function App() {
   };
 
   const scrollBurgerCarousel = (direction) => {
-    if (burgerCarouselRef.current) {
-      const card = burgerCarouselRef.current.querySelector('.burger-carousel-card');
-      const step = card ? (card.offsetWidth + 18) : (burgerCarouselRef.current.clientWidth * 0.85);
-      burgerCarouselRef.current.scrollBy({
+    [burgerCarouselRef.current, burgerCarouselRow2Ref.current].forEach((track) => {
+      if (!track) return;
+      const card = track.querySelector('.burger-carousel-card');
+      const step = card ? card.offsetWidth + 16 : track.clientWidth * 0.85;
+      track.scrollBy({
         left: direction === 'left' ? -step : step,
         behavior: 'smooth',
       });
-    }
+    });
   };
 
   useEffect(() => {
@@ -456,18 +458,21 @@ export default function App() {
       const vh = window.innerHeight || 800;
       const isDesktop = window.innerWidth > 860;
 
-      // 0. Burgers: carrusel horizontal (3 visibles + 1 entrante) guiado por scroll vertical en escritorio
+      // 0. Burgers: 2 filas horizontales (6 + 6, 3 visibles + 1 entrante por fila) guiadas por scroll vertical en escritorio
       if (isDesktop && burgersRunwayRef.current && burgerCarouselRef.current) {
         const rect = burgersRunwayRef.current.getBoundingClientRect();
         const stickyTop = burgersStageRef.current
-          ? parseFloat(window.getComputedStyle(burgersStageRef.current).top) || 120
-          : 120;
-        const stageHeight = burgersStageRef.current ? burgersStageRef.current.offsetHeight : 520;
+          ? parseFloat(window.getComputedStyle(burgersStageRef.current).top) || 80
+          : 80;
+        const stageHeight = burgersStageRef.current ? burgersStageRef.current.offsetHeight : 640;
         const scrollableDist = Math.max(1, rect.height - stageHeight);
         const rawProgress = (stickyTop - rect.top) / scrollableDist;
         const clamped = Math.max(0, Math.min(1, rawProgress));
-        const maxScroll = Math.max(0, burgerCarouselRef.current.scrollWidth - burgerCarouselRef.current.clientWidth);
-        burgerCarouselRef.current.scrollLeft = clamped * maxScroll;
+        [burgerCarouselRef.current, burgerCarouselRow2Ref.current].forEach((track) => {
+          if (!track) return;
+          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          track.scrollLeft = clamped * maxScroll;
+        });
         const nextPct = Math.round(clamped * 100);
         setBurgersScrollPct((prev) => (prev === nextPct ? prev : nextPct));
       }
@@ -1015,32 +1020,16 @@ export default function App() {
               );
             })()}
 
-            {/* Carrusel horizontal de 3 tarjetas completas + 1 entrante guiado por scroll en escritorio (Scrollytelling) */}
-            <div ref={burgersRunwayRef} className="burgers-carousel-sticky-runway">
-              <div ref={burgersStageRef} className="burgers-carousel-sticky-stage">
-                <div className="burgers-carousel-stage-head">
-                  <span className="burgers-carousel-kicker">Toda la carta · 12 clásicos de la plancha</span>
-                  <div className="burgers-scroll-progress-track" aria-hidden="true">
-                    <div
-                      className="burgers-scroll-progress-fill"
-                      style={{ width: `${Math.max(8, burgersScrollPct)}%` }}
-                    />
-                  </div>
-                </div>
+            {/* 2 Filas Horizontales (6 + 6) de 3 tarjetas completas + 1 entrante guiadas por scroll en escritorio */}
+            {(() => {
+              const regularBurgers = SITE_CONFIG.allBurgers.filter((b) => !b.isNew);
+              const splitAt = Math.ceil(regularBurgers.length / 2);
+              const burgerRows = [
+                { list: regularBurgers.slice(0, splitAt), ref: burgerCarouselRef },
+                { list: regularBurgers.slice(splitAt), ref: burgerCarouselRow2Ref },
+              ];
 
-                <div className="burgers-delivery-slider-wrap">
-                  <button
-                    type="button"
-                    className="burgers-slider-peek-btn is-prev"
-                    onClick={() => scrollBurgerCarousel('left')}
-                    aria-label="Ver hamburguesas anteriores"
-                    title="Ver anteriores"
-                  >
-                    <ChevronLeft size={22} />
-                  </button>
-
-                  <div className="burgers-delivery-slider" ref={burgerCarouselRef}>
-                  {SITE_CONFIG.allBurgers.filter((b) => !b.isNew).map((burger) => {
+              const renderBurgerCard = (burger) => {
                 const sizes = Object.keys(burger.prices);
                 const activeSize = selectedBurgerSizes[burger.id] || sizes[0];
                 const activePrice = burger.prices[activeSize];
@@ -1174,28 +1163,66 @@ export default function App() {
                     </div>
                   </article>
                 );
-              })}
-              </div>
-                  <button
-                    type="button"
-                    className="burgers-slider-peek-btn"
-                    onClick={() => scrollBurgerCarousel('right')}
-                    aria-label="Deslizar para ver más hamburguesas"
-                    title="Ver más hamburguesas"
-                  >
-                    <ChevronRight size={22} />
-                  </button>
-                </div>
+              };
 
-                <div className="burgers-scroll-hint" aria-hidden="true">
-                  <span>
-                    {burgersScrollPct >= 95
-                      ? 'Seguir bajando para ver el Menú del Día ↓'
-                      : 'Deslizar despacio para recorrer las 12 burgers ↓'}
-                  </span>
+              return (
+                <div ref={burgersRunwayRef} className="burgers-carousel-sticky-runway">
+                  <div ref={burgersStageRef} className="burgers-carousel-sticky-stage">
+                    <div className="burgers-carousel-stage-head">
+                      <span className="burgers-carousel-kicker">HAMBURGUESAS</span>
+                      <div className="burgers-scroll-progress-track" aria-hidden="true">
+                        <div
+                          className="burgers-scroll-progress-fill"
+                          style={{ width: `${Math.max(8, burgersScrollPct)}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="burgers-delivery-slider-wrap burgers-two-rows-wrap">
+                      <button
+                        type="button"
+                        className="burgers-slider-peek-btn is-prev"
+                        onClick={() => scrollBurgerCarousel('left')}
+                        aria-label="Ver hamburguesas anteriores"
+                        title="Ver anteriores"
+                      >
+                        <ChevronLeft size={22} />
+                      </button>
+
+                      <div className="burgers-two-rows-stack">
+                        {burgerRows.map((row, rowIdx) => (
+                          <div
+                            key={rowIdx}
+                            className="burgers-delivery-slider burgers-row-track"
+                            ref={row.ref}
+                          >
+                            {row.list.map(renderBurgerCard)}
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        className="burgers-slider-peek-btn"
+                        onClick={() => scrollBurgerCarousel('right')}
+                        aria-label="Deslizar para ver más hamburguesas"
+                        title="Ver más hamburguesas"
+                      >
+                        <ChevronRight size={22} />
+                      </button>
+                    </div>
+
+                    <div className="burgers-scroll-hint" aria-hidden="true">
+                      <span>
+                        {burgersScrollPct >= 95
+                          ? 'Seguir bajando para ver el Menú del Día ↓'
+                          : 'Deslizar despacio para recorrer las 12 burgers ↓'}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
+              );
+            })()}
           </div>
         </section>
 

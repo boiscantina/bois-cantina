@@ -11742,22 +11742,48 @@ a {
 
 @media (min-width: 861px) {
   .burgers-section {
-    padding-bottom: 24px;
+    padding-bottom: 32px;
   }
 
   .burgers-carousel-sticky-runway {
     position: relative;
-    height: 250vh;
+    height: 195vh;
   }
 
   .burgers-carousel-sticky-stage {
     position: sticky;
-    top: clamp(96px, 17vh, 175px);
+    top: 78px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     padding-top: 4px;
     padding-bottom: 12px;
+  }
+
+  .burgers-two-rows-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .burgers-two-rows-stack .burger-delivery-thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  .burgers-two-rows-stack .burger-delivery-body {
+    padding: 10px 12px 11px;
+    gap: 7px;
+  }
+
+  .burgers-two-rows-stack .burger-delivery-title {
+    font-size: 1rem;
+  }
+
+  .burgers-two-rows-stack .btn-delivery-add {
+    padding: 8px 10px;
+    font-size: 0.8rem;
   }
 
   .burgers-carousel-stage-head {
@@ -11808,6 +11834,14 @@ a {
     color: var(--text-muted);
     letter-spacing: 0.01em;
     opacity: 0.85;
+  }
+}
+
+@media (max-width: 860px) {
+  .burgers-two-rows-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 }
 
