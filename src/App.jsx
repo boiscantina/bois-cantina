@@ -1213,7 +1213,7 @@ export default function App() {
                 </h2>
                 <p className="reviews-section-subtitle">
                   {renderRichText(
-                    'Ya seas **local o turista** — sea tu **permitido de la semana** o para **resolver sin cocinar** — sabemos que salir a comer es un mimo que tiene que valer la pena. **Cuidamos cada detalle** en la comida, el ambiente y la atención para que **siempre quieras volver**. ¡Gracias por recomendarnos!'
+                    'Ya seas **local o turista** — sea **el gustito que te vas a dar esta semana** o para **resolver sin cocinar** — sabemos que salir a comer es un mimo que tiene que valer la pena. **Cuidamos cada detalle** en la comida, el ambiente y la atención para que **siempre quieras volver**. ¡Gracias por recomendarnos!'
                   )}
                 </p>
 
