@@ -12347,6 +12347,22 @@ a {
   }
 }
 
+/* Logo de BOIS en la cabecera del drawer Armar / Confirmar tu pedido */
+.drawer-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.drawer-brand-logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
 .christmas-dishes-grid.christmas-modal-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;

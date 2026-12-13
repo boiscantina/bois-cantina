@@ -447,22 +447,29 @@ export default function BurgerMenuDrawer({
       >
         {/* CABECERA DEL MENÚ LATERAL (SE ADAPTA AL PASO 1 O PASO 2) */}
         <header className="drawer-header">
-          <div className="drawer-header-info">
-            {step === 'checkout' ? (
-              <>
-                <h2 className="drawer-title">Confirmar tu pedido</h2>
-                <p className="drawer-subtitle">
-                  Entrega, forma de pago y envío por WhatsApp
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="drawer-title">Armar tu pedido</h2>
-                <p className="drawer-subtitle">
-                  Todas nuestras burgers salen con papas
-                </p>
-              </>
-            )}
+          <div className="drawer-header-brand">
+            <img
+              src={SITE_CONFIG.logos.monogramCream}
+              alt="BOIS"
+              className="drawer-brand-logo"
+            />
+            <div className="drawer-header-info">
+              {step === 'checkout' ? (
+                <>
+                  <h2 className="drawer-title">Confirmar tu pedido</h2>
+                  <p className="drawer-subtitle">
+                    Entrega, forma de pago y envío por WhatsApp
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="drawer-title">Armar tu pedido</h2>
+                  <p className="drawer-subtitle">
+                    Todas nuestras burgers salen con papas
+                  </p>
+                </>
+              )}
+            </div>
           </div>
           <button
             type="button"
