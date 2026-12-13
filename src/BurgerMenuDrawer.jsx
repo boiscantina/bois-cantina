@@ -397,7 +397,10 @@ export default function BurgerMenuDrawer({
       msg += `📝 *Nota adicional*: ${generalNote.trim()}\n`;
     }
 
-    msg += `\n¿Me confirman cuánto demora? ¡Gracias!`;
+    msg +=
+      orderType === 'delivery'
+        ? `\n¿Me confirman cuánto sale el envío? ¡Gracias!`
+        : `\n¿Me confirman cuándo puedo pasar a retirar? ¡Gracias!`;
 
     const phone = SITE_CONFIG.contact.whatsappPhone || '5492234251674';
     return `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(msg)}`;
