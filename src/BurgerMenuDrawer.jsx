@@ -677,7 +677,14 @@ export default function BurgerMenuDrawer({
                   <button
                     type="button"
                     className="btn-drawer-continue-pill"
-                    onClick={() => setStep('checkout')}
+                    onClick={() => {
+                      trackEvent('begin_checkout', {
+                        currency: 'ARS',
+                        value: totalPrice,
+                        items_count: totalItems,
+                      });
+                      setStep('checkout');
+                    }}
                   >
                     <span>Continuar pedido</span>
                     <ArrowRight size={18} />

@@ -1,4 +1,13 @@
 // Helper liviano para enviar eventos de clics e interacciones a Google Analytics 4 (G-MKD913NKDE), GTM y Meta Pixel (1168857825919367)
+function isInternalNoTrack() {
+  try {
+    if (typeof window === 'undefined') return true;
+    return window.__BOIS_NO_TRACK__ === true || window.localStorage.getItem('bois_no_track') === '1';
+  } catch {
+    return false;
+  }
+}
+
 function forwardToMetaPixel(eventName, params = {}) {
   if (typeof window === 'undefined' || typeof window.fbq !== 'function') return;
 
@@ -26,17 +35,20 @@ function forwardToMetaPixel(eventName, params = {}) {
       });
       break;
 
-    case 'purchase':
+    case 'begin_checkout':
       window.fbq('track', 'InitiateCheckout', {
         currency: params.currency || 'ARS',
         value: Number(params.value) || 0,
-        num_items: totalItemsQty || 1,
+        num_items: totalItemsQty || Number(params.items_count) || 1,
         content_type: 'product',
       });
+      break;
+
+    case 'purchase':
       window.fbq('track', 'Purchase', {
         currency: params.currency || 'ARS',
         value: Number(params.value) || 0,
-        num_items: totalItemsQty || 1,
+        num_items: totalItemsQty || Number(params.items_count) || 1,
         content_type: 'product',
       });
       break;
@@ -63,7 +75,7 @@ function forwardToMetaPixel(eventName, params = {}) {
 
 export function trackEvent(eventName, params = {}) {
   try {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || isInternalNoTrack()) return;
 
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, params);

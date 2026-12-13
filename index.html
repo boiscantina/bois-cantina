@@ -1,30 +1,59 @@
 <!doctype html>
 <html lang="es-AR">
   <head>
-    <!-- Google tag (gtag.js: GA4 + Google Ads) & Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MKD913NKDE"></script>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NJ6S9BD8"></script>
+    <!-- Modo Interno (?no_track=1 / ?no_track=0) para excluir dispositivos del equipo de BOIS -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('no_track') === '1') {
+            localStorage.setItem('bois_no_track', '1');
+          } else if (params.get('no_track') === '0') {
+            localStorage.removeItem('bois_no_track');
+          }
+          window.__BOIS_NO_TRACK__ = localStorage.getItem('bois_no_track') === '1';
+        } catch (e) {
+          window.__BOIS_NO_TRACK__ = false;
+        }
+      })();
+    </script>
 
-      gtag('config', 'G-MKD913NKDE');
-      gtag('config', 'AW-18570352388');
+    <!-- Google tag (gtag.js: GA4 + Google Ads) & Google Tag Manager -->
+    <script>
+      if (!window.__BOIS_NO_TRACK__) {
+        var gtagScript = document.createElement('script');
+        gtagScript.async = true;
+        gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-MKD913NKDE';
+        document.head.appendChild(gtagScript);
+
+        var gtmScript = document.createElement('script');
+        gtmScript.async = true;
+        gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NJ6S9BD8';
+        document.head.appendChild(gtmScript);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-MKD913NKDE');
+        gtag('config', 'AW-18570352388');
+      }
     </script>
 
     <!-- Meta Pixel Code -->
     <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1168857825919367');
-      fbq('track', 'PageView');
+      if (!window.__BOIS_NO_TRACK__) {
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1168857825919367');
+        fbq('track', 'PageView');
+      }
     </script>
     <!-- End Meta Pixel Code -->
 
