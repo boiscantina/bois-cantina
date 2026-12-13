@@ -12363,6 +12363,26 @@ a {
   display: block;
 }
 
+/* Badge ★ NUEVA en el margen superior derecho de la tarjeta (foto 100% limpia) */
+.drawer-burger-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.drawer-new-badge.drawer-new-badge-corner {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-size: 0.64rem;
+}
+
 .christmas-dishes-grid.christmas-modal-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;

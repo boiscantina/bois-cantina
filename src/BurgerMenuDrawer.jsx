@@ -560,14 +560,14 @@ export default function BurgerMenuDrawer({
                             loading="lazy"
                             className="drawer-burger-img"
                           />
-                          {burger.isNew && (
-                            <span className="drawer-new-badge">★ NUEVA</span>
-                          )}
                         </div>
 
                         <div className="drawer-burger-details">
                           <div className="drawer-burger-top">
                             <h3 className="drawer-burger-name">{burger.name}</h3>
+                            {burger.isNew && (
+                              <span className="drawer-new-badge drawer-new-badge-corner">★ NUEVA</span>
+                            )}
                           </div>
 
                           <p className="drawer-burger-desc">
