@@ -2195,7 +2195,7 @@ export default function App() {
         );
       })()}
 
-      {/* STICKER FLOTANTE ILUSTRADO (ARBOLITO + MESA NAVIDEÑA) QUE ABRE EL MODAL */}
+      {/* STICKER DIE-CUT SILUETA DE ARBOLITO + CINTA MESA NAVIDEÑA */}
       {SITE_CONFIG.christmasMenu && !isBurgerDrawerOpen && !isChristmasModalOpen && (
         <button
           type="button"
@@ -2207,49 +2207,57 @@ export default function App() {
           aria-label="Mesa Navideña — Disfrutá de nuestra comida en tu mesa navideña"
           title="Disfrutá de nuestra comida en tu mesa navideña"
         >
-          <span className="christmas-sticker-badge" aria-hidden="true">
-            <svg
-              viewBox="0 0 88 86"
-              width="62"
-              height="60"
-              className="christmas-tree-svg"
-              aria-hidden="true"
+          <svg
+            viewBox="-8 -8 104 102"
+            width="76"
+            height="74"
+            className="christmas-tree-svg"
+            aria-hidden="true"
+          >
+            {/* Contorno blanco die-cut siguiendo exactamente la silueta del arbolito */}
+            <g
+              fill="#FFFFFF"
+              stroke="#FFFFFF"
+              strokeWidth="10"
+              strokeLinejoin="round"
+              strokeLinecap="round"
             >
-              {/* Estrella dorada */}
-              <path
-                d="M44 4 L46.8 11.2 L54.4 11.6 L48.4 16.4 L50.4 23.8 L44 19.6 L37.6 23.8 L39.6 16.4 L33.6 11.6 L41.2 11.2 Z"
-                fill="#E8B949"
-              />
-              {/* Copa superior */}
-              <path
-                d="M44 20 L62 42 C63 43.3 62.1 45 60.5 45 L27.5 45 C25.9 45 25 43.3 26 42 Z"
-                fill="#1D5A4B"
-              />
-              {/* Copa media */}
-              <path
-                d="M44 33 L68 58 C69 59.3 68.1 61 66.5 61 L21.5 61 C19.9 61 19 59.3 20 58 Z"
-                fill="#15473B"
-              />
-              {/* Copa inferior */}
-              <path
-                d="M44 47 L74 73 C75.2 74.1 74.4 76 72.8 76 L15.2 76 C13.6 76 12.8 74.1 14 73 Z"
-                fill="#0F372E"
-              />
-              {/* Tronco */}
-              <rect x="38.5" y="75" width="11" height="9" rx="2.5" fill="#8A5A3B" />
-              {/* Esferas / luces champagne y rojas sutiles */}
-              <circle cx="38" cy="37" r="2.6" fill="#F3DFB0" />
-              <circle cx="51" cy="40" r="2.2" fill="#D9534F" />
-              <circle cx="32" cy="53" r="2.6" fill="#D9534F" />
-              <circle cx="45" cy="52" r="2.8" fill="#F3DFB0" />
-              <circle cx="57" cy="56" r="2.3" fill="#F3DFB0" />
-              <circle cx="27" cy="68" r="2.6" fill="#F3DFB0" />
-              <circle cx="42" cy="67" r="2.5" fill="#D9534F" />
-              <circle cx="58" cy="69" r="2.8" fill="#F3DFB0" />
-            </svg>
-            <span className="christmas-sticker-ribbon">
-              MESA NAVIDEÑA
-            </span>
+              <path d="M44 4 L46.8 11.2 L54.4 11.6 L48.4 16.4 L50.4 23.8 L44 19.6 L37.6 23.8 L39.6 16.4 L33.6 11.6 L41.2 11.2 Z" />
+              <path d="M44 20 L62 42 C63 43.3 62.1 45 60.5 45 L27.5 45 C25.9 45 25 43.3 26 42 Z" />
+              <path d="M44 33 L68 58 C69 59.3 68.1 61 66.5 61 L21.5 61 C19.9 61 19 59.3 20 58 Z" />
+              <path d="M44 47 L74 73 C75.2 74.1 74.4 76 72.8 76 L15.2 76 C13.6 76 12.8 74.1 14 73 Z" />
+              <rect x="38.5" y="75" width="11" height="9" rx="2.5" />
+            </g>
+
+            {/* Ilustración del arbolito encima del contorno blanco */}
+            <path
+              d="M44 4 L46.8 11.2 L54.4 11.6 L48.4 16.4 L50.4 23.8 L44 19.6 L37.6 23.8 L39.6 16.4 L33.6 11.6 L41.2 11.2 Z"
+              fill="#E8B949"
+            />
+            <path
+              d="M44 20 L62 42 C63 43.3 62.1 45 60.5 45 L27.5 45 C25.9 45 25 43.3 26 42 Z"
+              fill="#1D5A4B"
+            />
+            <path
+              d="M44 33 L68 58 C69 59.3 68.1 61 66.5 61 L21.5 61 C19.9 61 19 59.3 20 58 Z"
+              fill="#15473B"
+            />
+            <path
+              d="M44 47 L74 73 C75.2 74.1 74.4 76 72.8 76 L15.2 76 C13.6 76 12.8 74.1 14 73 Z"
+              fill="#0F372E"
+            />
+            <rect x="38.5" y="75" width="11" height="9" rx="2.5" fill="#8A5A3B" />
+            <circle cx="38" cy="37" r="2.6" fill="#F3DFB0" />
+            <circle cx="51" cy="40" r="2.2" fill="#D9534F" />
+            <circle cx="32" cy="53" r="2.6" fill="#D9534F" />
+            <circle cx="45" cy="52" r="2.8" fill="#F3DFB0" />
+            <circle cx="57" cy="56" r="2.3" fill="#F3DFB0" />
+            <circle cx="27" cy="68" r="2.6" fill="#F3DFB0" />
+            <circle cx="42" cy="67" r="2.5" fill="#D9534F" />
+            <circle cx="58" cy="69" r="2.8" fill="#F3DFB0" />
+          </svg>
+          <span className="christmas-sticker-ribbon">
+            MESA NAVIDEÑA
           </span>
         </button>
       )}
