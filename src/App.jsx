@@ -134,7 +134,10 @@ export default function App() {
   const [activeReviewIdx, setActiveReviewIdx] = useState(0);
   const [expandedReviewIds, setExpandedReviewIds] = useState({});
   const [isSiteNavOpen, setIsSiteNavOpen] = useState(false);
-  const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(false);
+  const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return /^\/pedir\/?$/i.test(window.location.pathname) || window.location.hash === '#pedir';
+  });
   const [drawerInitialStep, setDrawerInitialStep] = useState('catalog');
   const [isBurgersVisible, setIsBurgersVisible] = useState(false);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
@@ -548,6 +551,16 @@ export default function App() {
       window.removeEventListener('resize', onScrollOrResize);
     };
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.history?.replaceState) return;
+    const search = window.location.search || '';
+    if (isBurgerDrawerOpen && !/^\/pedir\/?$/i.test(window.location.pathname)) {
+      window.history.replaceState(null, '', `/pedir${search}`);
+    } else if (!isBurgerDrawerOpen && /^\/pedir\/?$/i.test(window.location.pathname)) {
+      window.history.replaceState(null, '', `/${search}`);
+    }
+  }, [isBurgerDrawerOpen]);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && window.history?.replaceState) {
