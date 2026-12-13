@@ -2198,6 +2198,7 @@ export default function App() {
       {/* STICKER DIE-CUT SILUETA DE ARBOLITO + CINTA MESA NAVIDEÑA */}
       {SITE_CONFIG.christmasMenu && !isBurgerDrawerOpen && !isChristmasModalOpen && (
         <button
+          key={isHeaderScrolled ? 'xmas-sticker-scrolled' : 'xmas-sticker-hero'}
           type="button"
           className={`floating-christmas-sticker ${isFooterVisible ? 'is-hidden-footer' : ''}`}
           onClick={() => {
@@ -2209,8 +2210,8 @@ export default function App() {
         >
           <svg
             viewBox="-8 -8 104 102"
-            width="76"
-            height="74"
+            width="102"
+            height="98"
             className="christmas-tree-svg"
             aria-hidden="true"
           >

@@ -11937,15 +11937,30 @@ a {
 /* ==========================================================================
    STICKER FLOTANTE ILUSTRADO (ARBOLITO + MESA NAVIDEÑA) + MODAL EDITORIAL
    ========================================================================== */
+@keyframes stickerPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.55) rotate(-16deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.08) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-4deg);
+  }
+}
+
 @keyframes stickerGentleRock {
   0%, 100% { transform: rotate(-4deg) translateY(0); }
-  50% { transform: rotate(-2deg) translateY(-4px); }
+  50% { transform: rotate(-1.5deg) translateY(-5px); }
 }
 
 .floating-christmas-sticker {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: 22px;
+  left: 22px;
   z-index: 9998;
   display: inline-flex;
   flex-direction: column;
@@ -11954,8 +11969,10 @@ a {
   border: none;
   padding: 0;
   cursor: pointer;
-  animation: stickerGentleRock 3.8s ease-in-out infinite;
-  filter: drop-shadow(0 10px 18px rgba(10, 32, 26, 0.34));
+  animation:
+    stickerPopIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both,
+    stickerGentleRock 3.6s ease-in-out 0.65s infinite;
+  filter: drop-shadow(0 12px 22px rgba(10, 32, 26, 0.38));
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
               opacity 0.28s ease,
               filter 0.22s ease;
@@ -11963,8 +11980,8 @@ a {
 
 .floating-christmas-sticker:hover {
   animation: none;
-  transform: rotate(0deg) scale(1.08) translateY(-4px);
-  filter: drop-shadow(0 16px 26px rgba(10, 32, 26, 0.44));
+  transform: rotate(0deg) scale(1.08) translateY(-5px);
+  filter: drop-shadow(0 18px 28px rgba(10, 32, 26, 0.46));
 }
 
 .floating-christmas-sticker.is-hidden-footer {
@@ -11976,7 +11993,7 @@ a {
 
 .christmas-tree-svg {
   display: block;
-  margin-bottom: -8px;
+  margin-bottom: -10px;
   position: relative;
   z-index: 1;
 }
@@ -11985,18 +12002,18 @@ a {
   position: relative;
   z-index: 2;
   display: inline-block;
-  padding: 4px 11px;
+  padding: 5px 14px;
   border-radius: 999px;
   background: #102a25;
   color: #f3dfb0;
   font-family: var(--font-display);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.1;
   white-space: nowrap;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  border: 2.8px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
 }
 
 .christmas-modal-backdrop {
@@ -12348,22 +12365,21 @@ a {
 
 @media (max-width: 768px) {
   .floating-christmas-sticker {
-    bottom: 76px;
+    bottom: 78px;
     left: 12px;
-    animation: none;
-    transform: rotate(-3deg);
+    animation: stickerPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .christmas-tree-svg {
-    width: 56px;
-    height: 54px;
-    margin-bottom: -6px;
+    width: 72px;
+    height: 70px;
+    margin-bottom: -8px;
   }
 
   .christmas-sticker-ribbon {
-    font-size: 0.56rem;
-    padding: 3px 8px;
-    border-width: 2px;
+    font-size: 0.62rem;
+    padding: 4px 10px;
+    border-width: 2.2px;
   }
 
   .christmas-modal-header {
