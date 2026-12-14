@@ -12383,6 +12383,18 @@ a {
   font-size: 0.64rem;
 }
 
+/* Evitar auto-zoom de Safari iOS / mobile al tocar inputs (requiere >= 16px) */
+@media (max-width: 768px) {
+  .drawer-address-input,
+  .cart-item-note-input,
+  .general-note-input,
+  .drawer-panel input,
+  .drawer-panel textarea {
+    font-size: 16px !important;
+    line-height: 1.35;
+  }
+}
+
 .christmas-dishes-grid.christmas-modal-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
