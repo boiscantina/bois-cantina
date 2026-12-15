@@ -47,7 +47,7 @@ export const SITE_CONFIG = {
   // Datos de reputación reales de Google Maps (Social Proof)
   googleRating: {
     score: "4.9",
-    reviewsCount: "294",
+    reviewsCount: "297",
     label: "Calificación en Google Maps",
     writeReviewUrl: "https://g.page/r/CU6jp6tPXN98EBM/review",
     highlights: [

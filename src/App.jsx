@@ -1505,7 +1505,7 @@ export default function App() {
           );
         })()}
 
-        {/* 3. PRUEBA SOCIAL EDITORIAL: GOOGLE MAPS REVIEWS (4.9★ · +294 OPINIONES) */}
+        {/* 3. PRUEBA SOCIAL EDITORIAL: GOOGLE MAPS REVIEWS (4.9★ · +297 OPINIONES) */}
         <section id="resenas" className="reviews-section reviews-section-editorial" aria-label="Reseñas reales en Google Maps">
           <div className="container">
             {/* Header Principal Limpio + Bloque 4.9★ */}
