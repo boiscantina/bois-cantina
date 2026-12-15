@@ -562,6 +562,43 @@ export default function App() {
     }
   }, [isBurgerDrawerOpen]);
 
+  // Enlaces directos con barra (/burgers, /menu-del-dia, /cocteleria, /resenas, /cumples, /sobre-bois, /horarios, /dudas, /ubicacion)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const slug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+    const sectionRouteMap = {
+      burgers: 'burgers',
+      hamburguesas: 'burgers',
+      'menu-del-dia': 'menu-del-dia',
+      menu: 'menu-del-dia',
+      cocteleria: 'cocteleria',
+      barra: 'cocteleria',
+      tragos: 'cocteleria',
+      resenas: 'resenas',
+      cumples: 'cumples',
+      cumpleanos: 'cumples',
+      reservas: 'cumples',
+      'sobre-bois': 'sobre-bois',
+      nosotros: 'sobre-bois',
+      horarios: 'horarios-faq',
+      dudas: 'dudas-rapidas',
+      faq: 'dudas-rapidas',
+      ubicacion: 'ubicacion',
+      mapa: 'ubicacion',
+    };
+
+    const targetId = sectionRouteMap[slug];
+    if (!targetId) return;
+
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     if (typeof window !== 'undefined' && window.history?.replaceState) {
       const search = window.location.search || '';
