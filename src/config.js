@@ -154,6 +154,7 @@ export const SITE_CONFIG = {
 
   // Mesa Navideña BOIS (encargos por WhatsApp — /navidad)
   christmasMenu: {
+    showFloatingSticker: false,
     title: "Disfrutá de nuestra comida en tu mesa navideña",
     pickupNotice: "Se retira el 24 de diciembre en el local · Tucumán esq. Castelli",
     dishes: [

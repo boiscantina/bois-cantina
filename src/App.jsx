@@ -2246,7 +2246,7 @@ export default function App() {
       })()}
 
       {/* STICKER DIE-CUT SILUETA DE ARBOLITO + CINTA MESA NAVIDEÑA */}
-      {SITE_CONFIG.christmasMenu && !isBurgerDrawerOpen && !isChristmasModalOpen && (
+      {SITE_CONFIG.christmasMenu?.showFloatingSticker && !isBurgerDrawerOpen && !isChristmasModalOpen && (
         <button
           key={isHeaderScrolled ? 'xmas-sticker-scrolled' : 'xmas-sticker-hero'}
           type="button"
