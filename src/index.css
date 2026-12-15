@@ -12641,3 +12641,125 @@ a {
     transition: none !important;
   }
 }
+
+/* ============================================================================
+   MODAL DE FOTO AMPLIADA DE BURGER DENTRO DEL DRAWER DE PEDIDO
+   ============================================================================ */
+.drawer-burger-img-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  display: block;
+}
+
+.drawer-burger-zoom-badge {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(13, 37, 51, 0.78);
+  border: 1px solid rgba(252, 251, 228, 0.35);
+  color: var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.drawer-burger-img-btn:hover .drawer-burger-zoom-badge,
+.drawer-burger-img-btn:focus-visible .drawer-burger-zoom-badge {
+  transform: scale(1.1);
+  background: rgba(26, 72, 97, 0.96);
+}
+
+.drawer-cart-item-img-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  flex-shrink: 0;
+  display: inline-flex;
+  border-radius: 10px;
+}
+
+.drawer-photo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100100;
+  background: rgba(7, 19, 27, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: siteNavFadeIn 0.18s ease-out;
+}
+
+.drawer-photo-modal-card {
+  position: relative;
+  width: min(92vw, 520px);
+  background: #102a39;
+  border: 1px solid rgba(252, 251, 228, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-photo-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 251, 228, 0.35);
+  background: rgba(11, 28, 39, 0.78);
+  color: var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.drawer-photo-modal-close:hover {
+  background: rgba(26, 72, 97, 0.95);
+  transform: scale(1.06);
+}
+
+.drawer-photo-modal-img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  display: block;
+}
+
+.drawer-photo-modal-caption {
+  padding: 16px 20px 18px;
+  background: linear-gradient(180deg, #133244 0%, #0d2533 100%);
+  color: var(--bois-cream);
+}
+
+.drawer-photo-modal-caption h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--bois-cream);
+}
+
+.drawer-photo-modal-caption p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(252, 251, 228, 0.84);
+}

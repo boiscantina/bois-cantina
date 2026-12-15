@@ -17,6 +17,7 @@ import {
   Banknote,
   Landmark,
   ChevronDown,
+  ZoomIn,
 } from 'lucide-react';
 import { SITE_CONFIG } from './config';
 import { trackEvent } from './analytics';
@@ -74,6 +75,7 @@ export default function BurgerMenuDrawer({
   const [addedAnimationId, setAddedAnimationId] = useState(null);
   const [activeBurgerId, setActiveBurgerId] = useState(null);
   const [openCartExtrasMap, setOpenCartExtrasMap] = useState({});
+  const [zoomedBurger, setZoomedBurger] = useState(null);
   const allExtras = SITE_CONFIG.burgerExtras || [];
 
   // Promo exclusiva del día en Argentina
@@ -185,7 +187,13 @@ export default function BurgerMenuDrawer({
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       const handleKeyDown = (e) => {
-        if (e.key === 'Escape') onClose();
+        if (e.key === 'Escape') {
+          if (zoomedBurger) {
+            setZoomedBurger(null);
+          } else {
+            onClose();
+          }
+        }
       };
       window.addEventListener('keydown', handleKeyDown);
       return () => {
@@ -194,8 +202,9 @@ export default function BurgerMenuDrawer({
       };
     } else {
       document.body.style.overflow = '';
+      setZoomedBurger(null);
     }
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, zoomedBurger]);
 
   // Si abrieron el drawer para una burger específica, hacer scroll hasta ella
   useEffect(() => {
@@ -556,14 +565,30 @@ export default function BurgerMenuDrawer({
                     >
                       {/* NIVEL 1: Foto + Nombre e Ingredientes en 2 columnas */}
                       <div className="drawer-burger-top-tier">
-                        <div className="drawer-burger-img-box">
+                        <button
+                          type="button"
+                          className="drawer-burger-img-box drawer-burger-img-btn"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setZoomedBurger({
+                              name: burger.name,
+                              image: burger.image,
+                              description: formatBurgerIngredients(burger),
+                            });
+                          }}
+                          aria-label={`Ver foto grande de ${burger.name}`}
+                          title={`Ver foto grande de ${burger.name}`}
+                        >
                           <img
                             src={burger.image}
                             alt={burger.name}
                             loading="lazy"
                             className="drawer-burger-img"
                           />
-                        </div>
+                          <span className="drawer-burger-zoom-badge" aria-hidden="true">
+                            <ZoomIn size={12} />
+                          </span>
+                        </button>
 
                         <div className="drawer-burger-details">
                           <div className="drawer-burger-top">
@@ -821,11 +846,26 @@ export default function BurgerMenuDrawer({
                     return (
                       <div key={item.key} className="drawer-cart-item drawer-cart-item-stacked">
                         <div className="drawer-cart-item-top-row">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="drawer-cart-item-img"
-                          />
+                          <button
+                            type="button"
+                            className="drawer-cart-item-img-btn"
+                            onClick={() =>
+                              setZoomedBurger({
+                                name: item.name,
+                                image: item.image,
+                                description: matchingBurger
+                                  ? formatBurgerIngredients(matchingBurger)
+                                  : 'Incluye papas fritas crocantes.',
+                              })
+                            }
+                            aria-label={`Ver foto grande de ${item.name}`}
+                          >
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              className="drawer-cart-item-img"
+                            />
+                          </button>
                           <div className="drawer-cart-item-title-block">
                             <span className="cart-item-name">
                               {item.name} <span className="cart-item-variant-inline">- {sizeDisplay} con papas</span>
@@ -1031,6 +1071,43 @@ export default function BurgerMenuDrawer({
           </>
         )}
       </div>
+
+      {/* MODAL DE FOTO GRANDE DE BURGER */}
+      {zoomedBurger && (
+        <div
+          className="drawer-photo-modal-backdrop"
+          onClick={(e) => {
+            e.stopPropagation();
+            setZoomedBurger(null);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Foto de ${zoomedBurger.name}`}
+        >
+          <div
+            className="drawer-photo-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="drawer-photo-modal-close"
+              onClick={() => setZoomedBurger(null)}
+              aria-label="Cerrar foto"
+            >
+              <X size={20} />
+            </button>
+            <img
+              src={zoomedBurger.image}
+              alt={zoomedBurger.name}
+              className="drawer-photo-modal-img"
+            />
+            <div className="drawer-photo-modal-caption">
+              <h3>{zoomedBurger.name}</h3>
+              {zoomedBurger.description && <p>{zoomedBurger.description}</p>}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

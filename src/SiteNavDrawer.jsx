@@ -63,7 +63,7 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer, onOp
     },
     {
       id: 'cocteleria',
-      title: 'Coctelería & Barra',
+      title: 'Coctelería de Autor',
       icon: Wine,
     },
     {

@@ -227,10 +227,10 @@ export const SITE_CONFIG = {
       "Hola chicos! 👋 Vi el menú del día en la web, ¿qué plato sale hoy?",
   },
 
-  // Sección: Coctelería de Autor & Barra de Cantina
+  // Sección: Coctelería de Autor
   cocktailsSection: {
     eyebrow: "JUEVES A DOMINGO · AFTER OFFICE & HAPPY HOURS",
-    title: "Coctelería de Autor & Barra",
+    title: "Coctelería de Autor",
     description:
       "**Aperitivos, tragos clásicos y especiales** preparados al momento en nuestra barra. **Promos de jueves a domingo**, **After Office** y **Happy Hours** para cortar el día o arrancar la noche.",
     highlights: [
