@@ -2,6 +2,8 @@
 function isInternalNoTrack() {
   try {
     if (typeof window === 'undefined') return true;
+    const host = window.location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') return true;
     return window.__BOIS_NO_TRACK__ === true || window.localStorage.getItem('bois_no_track') === '1';
   } catch {
     return false;

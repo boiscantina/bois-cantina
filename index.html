@@ -11,7 +11,8 @@
           } else if (params.get('no_track') === '0') {
             localStorage.removeItem('bois_no_track');
           }
-          window.__BOIS_NO_TRACK__ = localStorage.getItem('bois_no_track') === '1';
+          var isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+          window.__BOIS_NO_TRACK__ = isLocal || localStorage.getItem('bois_no_track') === '1';
         } catch (e) {
           window.__BOIS_NO_TRACK__ = false;
         }
