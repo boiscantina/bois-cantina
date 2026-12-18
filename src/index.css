@@ -12834,7 +12834,7 @@ a {
 .daily-promo-popup-media {
   position: relative;
   width: 100%;
-  height: 225px;
+  height: 295px;
   display: grid;
   overflow: hidden;
   background: #091a24;
@@ -12853,7 +12853,13 @@ a {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 22, 31, 0.42) 0%, rgba(8, 22, 31, 0.05) 45%, rgba(13, 37, 51, 0.85) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(8, 22, 31, 0.36) 0%,
+    rgba(8, 22, 31, 0) 28%,
+    rgba(8, 22, 31, 0) 80%,
+    rgba(13, 37, 51, 0.55) 100%
+  );
   pointer-events: none;
 }
 
@@ -12861,6 +12867,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 85%;
   display: block;
 }
 
@@ -12928,9 +12935,21 @@ a {
 
 .daily-promo-popup-price-row {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 18px;
+}
+
+.daily-promo-popup-save-inline {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(217, 223, 165, 0.16);
+  border: 1px solid rgba(217, 223, 165, 0.42);
+  color: var(--bois-sage);
+  font-size: 0.74rem;
+  font-weight: 800;
 }
 
 .daily-promo-popup-old {
@@ -13077,7 +13096,7 @@ a {
 
 @media (max-width: 520px) {
   .daily-promo-popup-media {
-    height: 190px;
+    height: 250px;
   }
 
   .daily-promo-popup-title {
@@ -13087,4 +13106,41 @@ a {
   .daily-promo-popup-now {
     font-size: 1.85rem;
   }
+}
+
+/* Ajustes del Menú Festivo (24 y 31 de diciembre) */
+.christmas-modal-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.christmas-modal-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--bois-sage);
+  text-transform: uppercase;
+}
+
+.christmas-pickup-banner-stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.christmas-pickup-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.christmas-pickup-line strong {
+  line-height: 1.35;
+}
+
+.christmas-date-tabs {
+  grid-template-columns: repeat(2, 1fr);
 }

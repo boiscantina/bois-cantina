@@ -181,6 +181,7 @@ export default function App() {
   const [activeCocktailPhotoIdx, setActiveCocktailPhotoIdx] = useState(0);
   const [selectedChristmasDishes, setSelectedChristmasDishes] = useState([]);
   const [christmasGuests, setChristmasGuests] = useState(4);
+  const [christmasDate, setChristmasDate] = useState('24/12');
   const [burgersScrollPct, setBurgersScrollPct] = useState(0);
   const burgersRunwayRef = useRef(null);
   const burgersStageRef = useRef(null);
@@ -2406,14 +2407,15 @@ export default function App() {
         };
 
         const buildChristmasWhatsAppUrl = () => {
+          const dateLabel = christmasDate === '31/12' ? '31/12 (Año Nuevo)' : '24/12 (Navidad)';
           if (selectedChristmasDishes.length > 0) {
             const listText = selectedChristmasDishes.map((d) => `• ${d}`).join('\n');
             return getWhatsAppUrl(
-              `Hola BOIS! 🎄 Quiero encargar mi mesa navideña:\n\n👥 *Para ${christmasGuests} personas*\n\n🍽️ *Platos:*\n${listText}\n\n📍 Retiro el 24/12 en el local.\n¿Me pasan precios y disponibilidad?`
+              `Hola BOIS! 🎄 Quiero encargar el Menú Festivo para llevar:\n\n📅 *Retiro:* ${dateLabel}, de 12 a 16 hs en el local\n👥 *Para ${christmasGuests} personas*\n\n🍽️ *Platos:*\n${listText}\n\n¿Me pasan precios y disponibilidad?`
             );
           }
           return getWhatsAppUrl(
-            `Hola BOIS! 🎄 Quiero consultar precios del Menú de Navidad para ${christmasGuests} personas (retiro el 24/12 en el local).`
+            `Hola BOIS! 🎄 Quiero consultar precios del Menú Festivo para llevar (${dateLabel}, ${christmasGuests} personas · retiro de 12 a 16 hs en el local).`
           );
         };
 
@@ -2431,30 +2433,69 @@ export default function App() {
             >
               {/* Cabecera limpia y directa */}
               <div className="christmas-modal-header">
-                <h2 id="christmas-modal-title" className="christmas-modal-title">
-                  {xmas.title}
-                </h2>
+                <div className="christmas-modal-header-text">
+                  {xmas.eyebrow && (
+                    <span className="christmas-modal-eyebrow">{xmas.eyebrow}</span>
+                  )}
+                  <h2 id="christmas-modal-title" className="christmas-modal-title">
+                    {xmas.title}
+                  </h2>
+                </div>
                 <button
                   type="button"
                   className="christmas-modal-close"
                   onClick={() => setIsChristmasModalOpen(false)}
-                  aria-label="Cerrar menú navideño"
+                  aria-label="Cerrar menú festivo"
                 >
                   <X size={19} />
                 </button>
               </div>
 
               <div className="christmas-modal-body">
-                {/* Dato clave en grande, una sola vez y sin relleno */}
-                <div className="christmas-pickup-banner" role="note">
-                  <MapPin size={19} className="christmas-pickup-icon" aria-hidden="true" />
-                  <strong>{xmas.pickupNotice}</strong>
+                {/* Datos clave del flyer: plazo de pedidos + retiro 24 y 31 de 12 a 16hs */}
+                <div className="christmas-pickup-banner christmas-pickup-banner-stacked" role="note">
+                  <div className="christmas-pickup-line">
+                    <Clock size={17} className="christmas-pickup-icon" aria-hidden="true" />
+                    <strong>{xmas.orderDeadline || 'Pedidos hasta 48 hs antes de cada fiesta'}</strong>
+                  </div>
+                  <div className="christmas-pickup-line">
+                    <MapPin size={17} className="christmas-pickup-icon" aria-hidden="true" />
+                    <strong>{xmas.pickupNotice}</strong>
+                  </div>
                 </div>
 
-                {/* Paso 1: Cantidad de personas */}
+                {/* Paso 1: Fecha de retiro (24 o 31) */}
                 <div className="christmas-step-block">
                   <div className="christmas-step-head">
-                    <span className="christmas-step-label">1. Cantidad de personas</span>
+                    <span className="christmas-step-label">1. Fecha de retiro (12 a 16 hs)</span>
+                  </div>
+                  <div className="christmas-guests-tabs christmas-date-tabs" role="radiogroup" aria-label="Fecha de retiro">
+                    {[
+                      { id: '24/12', label: '24 de dic', sub: 'Navidad' },
+                      { id: '31/12', label: '31 de dic', sub: 'Año Nuevo' },
+                    ].map((opt) => {
+                      const isActive = christmasDate === opt.id;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isActive}
+                          className={`christmas-guest-btn ${isActive ? 'is-active' : ''}`}
+                          onClick={() => setChristmasDate(opt.id)}
+                        >
+                          <strong>{opt.label}</strong>
+                          <span>{opt.sub}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Paso 2: Cantidad de personas */}
+                <div className="christmas-step-block">
+                  <div className="christmas-step-head">
+                    <span className="christmas-step-label">2. Cantidad de personas</span>
                   </div>
                   <div className="christmas-guests-tabs" role="radiogroup" aria-label="Cantidad de personas">
                     {[2, 4, 6].map((count) => {
@@ -2476,10 +2517,10 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Paso 2: Selección de platos */}
+                {/* Paso 3: Selección de platos */}
                 <div className="christmas-step-block">
                   <div className="christmas-step-head">
-                    <span className="christmas-step-label">2. Platos para encargar</span>
+                    <span className="christmas-step-label">3. Platos para encargar</span>
                     <button
                       type="button"
                       className="christmas-select-all-btn"
@@ -2520,7 +2561,7 @@ export default function App() {
               {/* Pie de acción limpio en 2 zonas */}
               <div className="christmas-modal-footer">
                 <div className="christmas-footer-summary">
-                  <strong>Mesa para {christmasGuests}</strong>
+                  <strong>Mesa para {christmasGuests} · {christmasDate}</strong>
                   <span>
                     {selectedChristmasDishes.length > 0
                       ? `${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato elegido' : 'platos elegidos'}`
@@ -2650,11 +2691,6 @@ export default function App() {
                     <span className="daily-promo-popup-eyebrow">
                       🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}
                     </span>
-                    {savings > 0 && (
-                      <span className="daily-promo-popup-save-pill">
-                        Ahorrás {savings.toLocaleString('es-AR')}
-                      </span>
-                    )}
                   </div>
 
                   <div className="daily-promo-popup-body">
@@ -2674,6 +2710,11 @@ export default function App() {
                       <strong className="daily-promo-popup-now">
                         {p.price.toLocaleString('es-AR')}
                       </strong>
+                      {savings > 0 && (
+                        <span className="daily-promo-popup-save-inline">
+                          Ahorrás {savings.toLocaleString('es-AR')}
+                        </span>
+                      )}
                     </div>
 
                     <button

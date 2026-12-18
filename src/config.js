@@ -152,26 +152,28 @@ export const SITE_CONFIG = {
     ctaPrompt: "¡Hola BOIS! Quiero ver el menú y hacer un pedido de burgers 🍔🍟",
   },
 
-  // Mesa Navideña BOIS (encargos por WhatsApp — /navidad)
+  // Menú Festivo BOIS (encargos por WhatsApp — /navidad)
   christmasMenu: {
     showFloatingSticker: false,
-    title: "Disfrutá de nuestra comida en tu mesa navideña",
-    pickupNotice: "Se retira el 24 de diciembre en el local · Tucumán esq. Castelli",
+    eyebrow: "MENÚ FESTIVO · PARA LLEVAR",
+    title: "Disfrutá nuestra comida en tu mesa navideña",
+    orderDeadline: "Pedidos hasta 48 hs antes de cada fiesta",
+    pickupNotice: "Retiro el 24 y 31 de diciembre, de 12 a 16 hs · Tucumán esq. Castelli",
     dishes: [
       { id: "vitel-tone", name: "Vitel Toné" },
+      { id: "matambre-relleno", name: "Matambre de carne relleno" },
       { id: "torre-fiambres", name: "Torre de fiambres" },
+      {
+        id: "tomates-rellenos",
+        name: "Tomates rellenos",
+        detail: "Arroz, atún y aceitunas",
+      },
       {
         id: "pionono-primavera",
         name: "Pionono primavera",
         detail: "Jamón, queso, lechuga, tomate y huevo",
       },
       { id: "ensalada-rusa", name: "Ensalada rusa" },
-      {
-        id: "tomates-rellenos",
-        name: "Tomates rellenos",
-        detail: "Arroz, atún y aceitunas",
-      },
-      { id: "matambre-relleno", name: "Matambre de carne relleno" },
     ],
   },
 
