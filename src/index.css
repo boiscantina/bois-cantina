@@ -12763,3 +12763,328 @@ a {
   line-height: 1.45;
   color: rgba(252, 251, 228, 0.84);
 }
+
+/* ============================================================================
+   POP-UP MODAL: PROMO EXCLUSIVA DEL DÍA
+   ============================================================================ */
+.daily-promo-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100020;
+  background: rgba(7, 19, 27, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: siteNavFadeIn 0.22s ease-out;
+}
+
+.daily-promo-popup-card {
+  position: relative;
+  width: min(94vw, 430px);
+  background: linear-gradient(180deg, #133244 0%, #0d2533 100%);
+  border: 1px solid rgba(217, 223, 165, 0.28);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58);
+  color: var(--bois-cream);
+  animation: promoPopupIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.daily-promo-popup-card.has-multiple {
+  width: min(94vw, 480px);
+}
+
+@keyframes promoPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.daily-promo-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 251, 228, 0.34);
+  background: rgba(10, 27, 38, 0.78);
+  color: var(--bois-cream);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.daily-promo-popup-close:hover {
+  background: rgba(26, 72, 97, 0.96);
+  transform: scale(1.06);
+}
+
+.daily-promo-popup-media {
+  position: relative;
+  width: 100%;
+  height: 225px;
+  display: grid;
+  overflow: hidden;
+  background: #091a24;
+}
+
+.daily-promo-popup-media.is-single {
+  grid-template-columns: 1fr;
+}
+
+.daily-promo-popup-media.is-split {
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.daily-promo-popup-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 22, 31, 0.42) 0%, rgba(8, 22, 31, 0.05) 45%, rgba(13, 37, 51, 0.85) 100%);
+  pointer-events: none;
+}
+
+.daily-promo-popup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.daily-promo-popup-eyebrow {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(13, 37, 51, 0.86);
+  border: 1px solid rgba(217, 223, 165, 0.42);
+  color: var(--bois-sage);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.daily-promo-popup-eyebrow.is-inline {
+  position: static;
+  margin-bottom: 10px;
+}
+
+.daily-promo-popup-save-pill {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bois-sage);
+  color: var(--bois-blue);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.daily-promo-popup-body {
+  padding: 20px 22px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.daily-promo-popup-body.is-multi {
+  padding-top: 26px;
+}
+
+.daily-promo-popup-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  line-height: 1.12;
+  color: var(--bois-cream);
+}
+
+.daily-promo-popup-sub {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: rgba(252, 251, 228, 0.8);
+}
+
+.daily-promo-popup-price-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.daily-promo-popup-old {
+  font-size: 1rem;
+  text-decoration: line-through;
+  color: rgba(252, 251, 228, 0.48);
+  font-weight: 600;
+}
+
+.daily-promo-popup-now {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--bois-sage);
+  font-weight: 700;
+}
+
+.btn-daily-promo-popup-cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--bois-sage);
+  color: var(--bois-blue);
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.btn-daily-promo-popup-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.btn-daily-promo-popup-dismiss {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: rgba(252, 251, 228, 0.65);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.btn-daily-promo-popup-dismiss:hover {
+  color: var(--bois-cream);
+}
+
+.daily-promo-popup-multi-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.daily-promo-popup-multi-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(252, 251, 228, 0.06);
+  border: 1px solid rgba(252, 251, 228, 0.14);
+  text-align: left;
+}
+
+.daily-promo-popup-multi-thumbs {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.daily-promo-popup-multi-thumbs img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1.5px solid #0d2533;
+}
+
+.daily-promo-popup-multi-thumbs img:last-child {
+  margin-left: -14px;
+}
+
+.daily-promo-popup-multi-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.daily-promo-popup-multi-info strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--bois-cream);
+  margin-bottom: 2px;
+}
+
+.daily-promo-popup-multi-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 0.82rem;
+}
+
+.daily-promo-popup-multi-prices s {
+  color: rgba(252, 251, 228, 0.45);
+}
+
+.daily-promo-popup-multi-prices span {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--bois-sage);
+}
+
+.daily-promo-popup-multi-prices em {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #86efac;
+}
+
+.btn-daily-promo-popup-mini {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--bois-sage);
+  color: var(--bois-blue);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .daily-promo-popup-media {
+    height: 190px;
+  }
+
+  .daily-promo-popup-title {
+    font-size: 1.48rem;
+  }
+
+  .daily-promo-popup-now {
+    font-size: 1.85rem;
+  }
+}
