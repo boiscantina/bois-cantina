@@ -144,7 +144,10 @@ export default function App() {
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isChristmasModalOpen, setIsChristmasModalOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return /^\/navidad\/?$/i.test(window.location.pathname) || window.location.hash === '#navidad';
+    return (
+      /^\/(navidad|menufestivo|menu-festivo)\/?$/i.test(window.location.pathname) ||
+      /^#(navidad|menufestivo|menu-festivo)$/i.test(window.location.hash)
+    );
   });
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [lightboxGallery, setLightboxGallery] = useState('venue');
@@ -603,9 +606,10 @@ export default function App() {
   useEffect(() => {
     if (typeof window !== 'undefined' && window.history?.replaceState) {
       const search = window.location.search || '';
-      if (isChristmasModalOpen && !/^\/navidad\/?$/i.test(window.location.pathname)) {
-        window.history.replaceState(null, '', `/navidad${search}`);
-      } else if (!isChristmasModalOpen && /^\/navidad\/?$/i.test(window.location.pathname)) {
+      const festivePathRe = /^\/(navidad|menufestivo|menu-festivo)\/?$/i;
+      if (isChristmasModalOpen && !festivePathRe.test(window.location.pathname)) {
+        window.history.replaceState(null, '', `/menufestivo${search}`);
+      } else if (!isChristmasModalOpen && festivePathRe.test(window.location.pathname)) {
         window.history.replaceState(null, '', `/${search}`);
       }
     }

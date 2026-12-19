@@ -47,7 +47,7 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer, onOp
   const navItems = [
     {
       id: 'navidad',
-      title: 'Menú Navidad',
+      title: 'Menú Festivo',
       icon: Utensils,
       badge: 'Especial',
     },
