@@ -2428,18 +2428,17 @@ export default function App() {
             aria-labelledby="christmas-modal-title"
           >
             <div
-              className="christmas-modal-card christmas-modal-v2"
+              className="christmas-modal-card christmas-modal-v2 christmas-modal-flyer"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Cabecera limpia y directa */}
+              {/* Cabecera estilo flyer Menú Festivo */}
               <div className="christmas-modal-header">
                 <div className="christmas-modal-header-text">
-                  {xmas.eyebrow && (
-                    <span className="christmas-modal-eyebrow">{xmas.eyebrow}</span>
-                  )}
                   <h2 id="christmas-modal-title" className="christmas-modal-title">
-                    {xmas.title}
+                    Menú Festivo
                   </h2>
+                  <span className="christmas-modal-eyebrow">PARA LLEVAR</span>
+                  <p className="christmas-modal-flyer-sub">{xmas.title}</p>
                 </div>
                 <button
                   type="button"
@@ -2558,15 +2557,22 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Pie de acción limpio en 2 zonas */}
+              {/* Pie de acción limpio estilo flyer (logo BOIS + resumen + CTA) */}
               <div className="christmas-modal-footer">
-                <div className="christmas-footer-summary">
-                  <strong>Mesa para {christmasGuests} · {christmasDate}</strong>
-                  <span>
-                    {selectedChristmasDishes.length > 0
-                      ? `${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato elegido' : 'platos elegidos'}`
-                      : 'Consulta general de precios'}
-                  </span>
+                <div className="christmas-footer-brand">
+                  <img
+                    src={SITE_CONFIG.logos.monogramCream}
+                    alt="BOIS"
+                    className="christmas-footer-logo"
+                  />
+                  <div className="christmas-footer-summary">
+                    <strong>Mesa para {christmasGuests} · {christmasDate}</strong>
+                    <span>
+                      {selectedChristmasDishes.length > 0
+                        ? `${selectedChristmasDishes.length} ${selectedChristmasDishes.length === 1 ? 'plato elegido' : 'platos elegidos'}`
+                        : 'Consulta general de precios'}
+                    </span>
+                  </div>
                 </div>
                 <a
                   href={buildChristmasWhatsAppUrl()}
@@ -2579,7 +2585,7 @@ export default function App() {
                   <span>
                     {selectedChristmasDishes.length > 0
                       ? 'Encargar por WhatsApp'
-                      : 'Consultar precios'}
+                      : 'Consultas & reservas'}
                   </span>
                   <ArrowUpRight size={16} />
                 </a>

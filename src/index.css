@@ -13144,3 +13144,204 @@ a {
 .christmas-date-tabs {
   grid-template-columns: repeat(2, 1fr);
 }
+
+/* ============================================================================
+   ESTÉTICA FLYER "MENÚ FESTIVO" PARA /navidad (VERDE PINO + DORADO + BORGOÑA)
+   ============================================================================ */
+.christmas-modal-card.christmas-modal-flyer {
+  background:
+    radial-gradient(circle at 16% 14%, rgba(168, 28, 34, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 84% 26%, rgba(168, 28, 34, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 50% 42%, rgba(234, 210, 146, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 22% 76%, rgba(234, 210, 146, 0.1) 0%, transparent 34%),
+    radial-gradient(circle at 82% 82%, rgba(234, 210, 146, 0.11) 0%, transparent 34%),
+    linear-gradient(180deg, #0b1c12 0%, #102819 48%, #09170f 100%);
+  border: 1px solid rgba(234, 216, 166, 0.32);
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(252, 251, 228, 0.14);
+}
+
+.christmas-modal-flyer .christmas-modal-header {
+  position: relative;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 46px 18px;
+  border-bottom: 1px solid rgba(234, 216, 166, 0.16);
+  background: linear-gradient(180deg, rgba(8, 22, 14, 0.45) 0%, transparent 100%);
+}
+
+.christmas-modal-flyer .christmas-modal-header-text {
+  align-items: center;
+  gap: 3px;
+}
+
+.christmas-modal-flyer .christmas-modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #FCFBE4;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+}
+
+.christmas-modal-flyer .christmas-modal-eyebrow {
+  font-size: 0.82rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #EAD8A6;
+  margin-top: 2px;
+}
+
+.christmas-modal-flyer .christmas-modal-flyer-sub {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  line-height: 1.3;
+  color: rgba(252, 251, 228, 0.88);
+}
+
+.christmas-modal-flyer .christmas-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(11, 28, 18, 0.72);
+  border-color: rgba(234, 216, 166, 0.32);
+  color: #FCFBE4;
+}
+
+.christmas-modal-flyer .christmas-modal-close:hover {
+  background: rgba(234, 216, 166, 0.18);
+}
+
+.christmas-modal-flyer .christmas-pickup-banner {
+  background: rgba(234, 216, 166, 0.09);
+  border: 1px solid rgba(234, 216, 166, 0.34);
+  color: #FCFBE4;
+}
+
+.christmas-modal-flyer .christmas-pickup-icon {
+  color: #EAD8A6;
+}
+
+.christmas-modal-flyer .christmas-step-label {
+  color: #EAD8A6;
+  letter-spacing: 0.06em;
+}
+
+.christmas-modal-flyer .christmas-select-all-btn {
+  color: #EAD8A6;
+  border-color: rgba(234, 216, 166, 0.35);
+  background: rgba(234, 216, 166, 0.08);
+}
+
+.christmas-modal-flyer .christmas-select-all-btn:hover {
+  background: rgba(234, 216, 166, 0.18);
+}
+
+.christmas-modal-flyer .christmas-guest-btn {
+  background: rgba(252, 251, 228, 0.05);
+  border-color: rgba(234, 216, 166, 0.22);
+  color: #FCFBE4;
+}
+
+.christmas-modal-flyer .christmas-guest-btn:hover {
+  border-color: rgba(234, 216, 166, 0.55);
+  background: rgba(234, 216, 166, 0.1);
+}
+
+.christmas-modal-flyer .christmas-guest-btn.is-active {
+  background: linear-gradient(135deg, #EAD8A6 0%, #D9C386 100%);
+  border-color: #FCFBE4;
+  color: #0d2116;
+  box-shadow: 0 8px 22px rgba(234, 216, 166, 0.22);
+}
+
+.christmas-modal-flyer .christmas-guest-btn.is-active strong,
+.christmas-modal-flyer .christmas-guest-btn.is-active span {
+  color: #0d2116;
+}
+
+.christmas-modal-flyer .christmas-dish-card {
+  background: rgba(11, 28, 18, 0.58);
+  border: 1px solid rgba(234, 216, 166, 0.2);
+}
+
+.christmas-modal-flyer .christmas-dish-card:hover {
+  border-color: rgba(234, 216, 166, 0.52);
+  background: rgba(234, 216, 166, 0.09);
+}
+
+.christmas-modal-flyer .christmas-dish-card.is-selected {
+  background: rgba(234, 216, 166, 0.16);
+  border-color: #EAD8A6;
+  box-shadow: 0 6px 20px rgba(234, 216, 166, 0.14);
+}
+
+.christmas-modal-flyer .christmas-dish-name {
+  color: #FCFBE4;
+}
+
+.christmas-modal-flyer .christmas-dish-detail {
+  color: rgba(252, 251, 228, 0.72);
+}
+
+.christmas-modal-flyer .christmas-dish-check {
+  border-color: rgba(234, 216, 166, 0.38);
+  color: #EAD8A6;
+}
+
+.christmas-modal-flyer .christmas-dish-check.is-on {
+  background: #EAD8A6;
+  border-color: #EAD8A6;
+  color: #0d2116;
+}
+
+.christmas-modal-flyer .christmas-modal-footer {
+  background: rgba(7, 19, 12, 0.88);
+  border-top: 1px solid rgba(234, 216, 166, 0.2);
+}
+
+.christmas-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.christmas-footer-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.94;
+}
+
+.christmas-modal-flyer .btn-christmas-wa {
+  background: transparent;
+  border: 1.5px solid #EAD8A6;
+  color: #FCFBE4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+.christmas-modal-flyer .btn-christmas-wa:hover {
+  background: #EAD8A6;
+  color: #0d2116;
+}
+
+@media (max-width: 560px) {
+  .christmas-modal-flyer .christmas-modal-header {
+    padding: 22px 42px 14px;
+  }
+
+  .christmas-modal-flyer .christmas-modal-title {
+    font-size: 1.9rem;
+  }
+
+  .christmas-footer-logo {
+    width: 28px;
+    height: 28px;
+  }
+}
