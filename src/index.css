@@ -13217,9 +13217,14 @@ a {
 }
 
 .christmas-modal-flyer .christmas-pickup-banner {
-  background: rgba(234, 216, 166, 0.09);
-  border: 1px solid rgba(234, 216, 166, 0.34);
+  background: rgba(234, 216, 166, 0.14);
+  border: 1px solid rgba(234, 216, 166, 0.45);
   color: #FCFBE4;
+}
+
+.christmas-modal-flyer .christmas-pickup-banner strong {
+  color: #FCFBE4;
+  font-weight: 700;
 }
 
 .christmas-modal-flyer .christmas-pickup-icon {
