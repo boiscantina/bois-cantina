@@ -13862,9 +13862,10 @@ body {
 
 /* Barra de progreso (Tentación -> Elegir -> Confirmar) */
 .drawer-stepper-bar {
-  background: rgba(245, 243, 218, 0.96);
-  border-top: 1px solid rgba(27, 72, 96, 0.16);
+  background: #FEFBE6;
+  border-top: 1.5px solid rgba(27, 72, 96, 0.2);
   border-bottom: 1px solid rgba(27, 72, 96, 0.12);
+  box-shadow: 0 -4px 12px rgba(27, 72, 96, 0.06);
 }
 
 .drawer-step-pill {
@@ -13900,8 +13901,14 @@ body {
 /* Pie del drawer (Resumen + Continuar / Enviar a BOIS) */
 .drawer-footer {
   background: #FEFBE6;
-  border-top: 1.5px solid rgba(27, 72, 96, 0.2);
+  border-top: 0;
+  box-shadow: none;
   color: #1B4860;
+}
+
+.drawer-empty-cart .empty-icon {
+  color: #1B4860;
+  opacity: 0.72;
 }
 
 .drawer-footer-count-line {
