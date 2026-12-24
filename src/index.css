@@ -14226,6 +14226,21 @@ body {
   transform: translateY(-1px);
 }
 
+/* Aviso automático de horario especial (24 y 25 de diciembre) */
+.schedule-holiday-notice {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #1B4860;
+  border: 1.5px solid #D8DFA4;
+  color: #FEFBE6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
 .christmas-modal-flyer .christmas-step-label {
   color: #EAD8A6;
   letter-spacing: 0.06em;

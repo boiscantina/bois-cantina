@@ -1888,6 +1888,13 @@ export default function App() {
 
               <h2 className="schedule-box-title">Salón, Deck Exterior &amp; Delivery</h2>
 
+              {liveStatus.holidayNotice && (
+                <div className="schedule-holiday-notice" role="status">
+                  <span>🎄</span>
+                  <strong>{liveStatus.holidayNotice}</strong>
+                </div>
+              )}
+
               <div className="schedule-columns-grid">
                 {/* Columna 1: Salón & Take Away */}
                 <div className="schedule-panel">
