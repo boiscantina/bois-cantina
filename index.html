@@ -22,6 +22,14 @@
     <!-- Google tag (gtag.js: GA4 + Google Ads) & Google Tag Manager -->
     <script>
       if (!window.__BOIS_NO_TRACK__) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-MKD913NKDE');
+        gtag('config', 'AW-18570352388');
+
         var gtagScript = document.createElement('script');
         gtagScript.async = true;
         gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-MKD913NKDE';
@@ -31,13 +39,6 @@
         gtmScript.async = true;
         gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-NJ6S9BD8';
         document.head.appendChild(gtmScript);
-
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', 'G-MKD913NKDE');
-        gtag('config', 'AW-18570352388');
       }
     </script>
 

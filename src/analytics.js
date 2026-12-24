@@ -80,7 +80,10 @@ export function trackEvent(eventName, params = {}) {
     if (typeof window === 'undefined' || isInternalNoTrack()) return;
 
     if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, params);
+      window.gtag('event', eventName, {
+        transport_type: 'beacon',
+        ...params,
+      });
     } else {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
