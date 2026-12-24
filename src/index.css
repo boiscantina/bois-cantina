@@ -14062,6 +14062,25 @@ body {
   color: #1B4860;
 }
 
+.btn-drawer-extras-toggle:hover {
+  background: rgba(216, 223, 164, 0.4);
+  border-color: #1B4860;
+  color: #1B4860;
+}
+
+.btn-drawer-extras-toggle.has-selected {
+  background: rgba(22, 163, 74, 0.14);
+  border: 1.5px solid #16a34a;
+  color: #14532d;
+  font-weight: 700;
+}
+
+.btn-drawer-extras-toggle.has-selected:hover {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: #15803d;
+  color: #14532d;
+}
+
 .drawer-extra-chip {
   background: #FEFBE6;
   border: 1px solid rgba(27, 72, 96, 0.22);
