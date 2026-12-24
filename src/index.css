@@ -13593,6 +13593,456 @@ body {
   color: #14532d;
 }
 
+/* ============================================================================
+   VERSIÓN CLARA EDITORIAL DEL DRAWER "ARMAR TU PEDIDO" (ESTILO menu-editorial)
+   ============================================================================ */
+.drawer-panel {
+  background-color: #FEFBE6;
+  background-image:
+    radial-gradient(rgba(27, 72, 96, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(216, 223, 164, 0.1) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  color: #1B4860;
+  border-left: 1.5px solid rgba(27, 72, 96, 0.24);
+}
+
+.drawer-header {
+  background: rgba(254, 251, 230, 0.96);
+  border-bottom: 1.5px solid #1B4860;
+  color: #1B4860;
+}
+
+.drawer-title {
+  color: #1B4860;
+  font-family: var(--font-display);
+}
+
+.drawer-subtitle {
+  color: #355d73;
+}
+
+.btn-drawer-close {
+  background: rgba(27, 72, 96, 0.08);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  color: #1B4860;
+}
+
+.btn-drawer-close:hover {
+  background: #1B4860;
+  color: #FEFBE6;
+}
+
+.drawer-body {
+  background: transparent;
+  color: #1B4860;
+}
+
+/* Aviso superior Sin TACC / Veggie */
+.drawer-info-pill {
+  background: rgba(216, 223, 164, 0.42);
+  border: 1px solid rgba(27, 72, 96, 0.2);
+  color: #1B4860;
+}
+
+.drawer-info-pill strong {
+  color: #1B4860;
+}
+
+.drawer-info-dot {
+  background: #16a34a;
+}
+
+/* Caja de Promo del Día dentro del drawer */
+.drawer-daily-promo-box {
+  background: rgba(216, 223, 164, 0.45);
+  border: 1.5px solid rgba(27, 72, 96, 0.26);
+  color: #1B4860;
+}
+
+.drawer-daily-promo-head {
+  color: #1B4860;
+  border-bottom-color: rgba(27, 72, 96, 0.16);
+}
+
+.drawer-daily-promo-head small {
+  color: #355d73;
+}
+
+.drawer-daily-promo-row {
+  background: rgba(254, 251, 230, 0.9);
+  border: 1px solid rgba(27, 72, 96, 0.16);
+}
+
+.drawer-daily-promo-text strong {
+  color: #1B4860;
+}
+
+.drawer-daily-promo-text s {
+  color: rgba(27, 72, 96, 0.5);
+}
+
+.drawer-daily-promo-text b {
+  color: #1B4860;
+  font-family: var(--font-display);
+}
+
+.btn-drawer-promo-add {
+  background: #1B4860;
+  color: #FEFBE6;
+  border-color: #1B4860;
+}
+
+.btn-drawer-promo-add:hover {
+  background: #14374A;
+}
+
+.btn-drawer-promo-add.is-added {
+  background: #16a34a;
+  color: #FFFFFF;
+  border-color: #16a34a;
+}
+
+/* Tarjetas de burgers en Paso 1 */
+.drawer-burger-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 72, 96, 0.2);
+  box-shadow: 0 2px 8px rgba(27, 72, 96, 0.05);
+  color: #1B4860;
+}
+
+.drawer-burger-card:hover,
+.drawer-burger-card.is-focused {
+  border-color: #1B4860;
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(27, 72, 96, 0.1);
+}
+
+.drawer-burger-name {
+  color: #1B4860;
+  font-family: var(--font-display);
+}
+
+.drawer-burger-desc {
+  color: #355d73;
+}
+
+.drawer-new-badge {
+  background: #1B4860;
+  color: #FEFBE6;
+}
+
+.drawer-burger-bottom-tier {
+  border-top-color: rgba(27, 72, 96, 0.14);
+}
+
+.drawer-size-pill {
+  background: #FEFBE6;
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  color: #1B4860;
+}
+
+.drawer-size-pill:hover {
+  border-color: #1B4860;
+  background: rgba(216, 223, 164, 0.35);
+}
+
+.drawer-size-pill.is-active {
+  background: #1B4860;
+  border-color: #1B4860;
+  color: #FEFBE6;
+}
+
+.drawer-size-pill .size-name,
+.drawer-size-pill .size-price {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Botón Agregar y Stepper en tarjetas */
+.drawer-burger-bottom-tier .btn-drawer-add {
+  background: #16a34a;
+  border: 1.5px solid #15803d;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.drawer-burger-bottom-tier .btn-drawer-add:hover {
+  background: #15803d;
+  color: #FFFFFF;
+}
+
+.drawer-burger-bottom-tier .btn-drawer-add.is-added {
+  background: #14532d;
+  border-color: #14532d;
+  color: #FEFBE6;
+}
+
+.drawer-card-qty-stepper {
+  background: rgba(216, 223, 164, 0.45);
+  border: 1.5px solid #1B4860;
+  color: #1B4860;
+}
+
+.drawer-stepper-status,
+.drawer-stepper-status strong {
+  color: #1B4860;
+}
+
+.btn-drawer-stepper {
+  background: #FFFFFF;
+  color: #1B4860;
+  border: 1px solid rgba(27, 72, 96, 0.24);
+}
+
+.btn-drawer-stepper.is-plus {
+  background: #16a34a;
+  color: #FFFFFF;
+  border-color: #16a34a;
+}
+
+/* Barra de progreso (Tentación -> Elegir -> Confirmar) */
+.drawer-stepper-bar {
+  background: rgba(245, 243, 218, 0.96);
+  border-top: 1px solid rgba(27, 72, 96, 0.16);
+  border-bottom: 1px solid rgba(27, 72, 96, 0.12);
+}
+
+.drawer-step-pill {
+  color: rgba(27, 72, 96, 0.55);
+}
+
+.drawer-step-pill.is-done,
+.drawer-step-pill.is-current {
+  color: #1B4860;
+}
+
+.drawer-step-num {
+  background: rgba(27, 72, 96, 0.1);
+  color: #1B4860;
+  border-color: rgba(27, 72, 96, 0.22);
+}
+
+.drawer-step-pill.is-current .drawer-step-num,
+.drawer-step-pill.is-done .drawer-step-num {
+  background: #1B4860;
+  color: #FEFBE6;
+  border-color: #1B4860;
+}
+
+.drawer-stepper-track {
+  background: rgba(27, 72, 96, 0.14);
+}
+
+.drawer-stepper-fill {
+  background: #16a34a;
+}
+
+/* Pie del drawer (Resumen + Continuar / Enviar a BOIS) */
+.drawer-footer {
+  background: #FEFBE6;
+  border-top: 1.5px solid rgba(27, 72, 96, 0.2);
+  color: #1B4860;
+}
+
+.drawer-footer-count-line {
+  color: #355d73;
+}
+
+.drawer-footer-total-price {
+  color: #1B4860;
+  font-family: var(--font-display);
+}
+
+.drawer-footer-shipping-note {
+  color: #355d73;
+}
+
+.drawer-empty-cart {
+  color: #355d73;
+}
+
+.drawer-empty-cart strong {
+  color: #1B4860;
+}
+
+.btn-drawer-continue-pill {
+  background: #1B4860;
+  color: #FEFBE6;
+}
+
+.btn-drawer-continue-pill:hover {
+  background: #14374A;
+}
+
+.btn-drawer-continue-pill.btn-drawer-wa-pill {
+  background: #16a34a;
+  color: #FFFFFF;
+}
+
+.btn-drawer-continue-pill.btn-drawer-wa-pill:hover {
+  background: #15803d;
+}
+
+/* Paso 2: Confirmar pedido (Delivery/Retiro, Pago, Resumen, Extras, Notas) */
+.drawer-checkout-section-title {
+  color: #1B4860;
+  font-family: var(--font-display);
+}
+
+.btn-checkout-add-more {
+  background: rgba(216, 223, 164, 0.45);
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  color: #1B4860;
+}
+
+.drawer-order-type-box {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 72, 96, 0.2);
+}
+
+.drawer-order-type-btn {
+  background: #FEFBE6;
+  border: 1px solid rgba(27, 72, 96, 0.2);
+  color: #1B4860;
+}
+
+.drawer-order-type-btn.is-active {
+  background: #1B4860;
+  border-color: #1B4860;
+  color: #FEFBE6;
+}
+
+.drawer-address-input-wrapper {
+  background: #FEFBE6;
+  border: 1.5px solid rgba(27, 72, 96, 0.28);
+}
+
+.drawer-address-icon {
+  color: #1B4860;
+}
+
+.drawer-address-input,
+.cart-item-note-input {
+  color: #1B4860;
+  background: #FEFBE6;
+  border-color: rgba(27, 72, 96, 0.24);
+}
+
+.drawer-address-input::placeholder,
+.cart-item-note-input::placeholder {
+  color: rgba(27, 72, 96, 0.5);
+}
+
+.drawer-delivery-fee-note,
+.drawer-pickup-location-info {
+  color: #355d73;
+  background: rgba(216, 223, 164, 0.3);
+  border-color: rgba(27, 72, 96, 0.16);
+}
+
+.drawer-pickup-location-info strong {
+  color: #1B4860;
+}
+
+.drawer-cart-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 72, 96, 0.2);
+  color: #1B4860;
+}
+
+.cart-item-name {
+  color: #1B4860;
+}
+
+.cart-item-variant-inline {
+  color: #355d73;
+}
+
+.cart-item-price {
+  color: #1B4860;
+  font-family: var(--font-display);
+}
+
+.btn-qty {
+  background: #FEFBE6;
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  color: #1B4860;
+}
+
+.qty-number {
+  color: #1B4860;
+}
+
+.drawer-extras-tip {
+  background: rgba(216, 223, 164, 0.45);
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  color: #1B4860;
+}
+
+.drawer-extras-tip.is-active {
+  background: #1B4860;
+  color: #FEFBE6;
+}
+
+.btn-drawer-extras-toggle {
+  background: #FEFBE6;
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  color: #1B4860;
+}
+
+.drawer-extra-chip {
+  background: #FEFBE6;
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  color: #1B4860;
+}
+
+.drawer-extra-chip.is-active {
+  background: #1B4860;
+  border-color: #1B4860;
+  color: #FEFBE6;
+}
+
+.cart-promo-extra-label {
+  color: #355d73;
+}
+
+.checkout-promo-upsell {
+  background: rgba(216, 223, 164, 0.42);
+  border: 1.5px solid rgba(27, 72, 96, 0.26);
+  color: #1B4860;
+}
+
+.checkout-promo-upsell-kicker,
+.checkout-promo-upsell strong {
+  color: #1B4860;
+}
+
+.btn-checkout-upsell-add {
+  background: #1B4860;
+  color: #FEFBE6;
+}
+
+/* Modal de foto ampliada de burger también en versión clara editorial */
+.drawer-photo-modal-card {
+  background: #FEFBE6;
+  border: 1.5px solid #1B4860;
+}
+
+.drawer-photo-modal-caption {
+  background: #FEFBE6;
+  color: #1B4860;
+  border-top: 1px solid rgba(27, 72, 96, 0.16);
+}
+
+.drawer-photo-modal-caption h3 {
+  color: #1B4860;
+}
+
+.drawer-photo-modal-caption p {
+  color: #355d73;
+}
+
 .christmas-modal-flyer .christmas-step-label {
   color: #EAD8A6;
   letter-spacing: 0.06em;

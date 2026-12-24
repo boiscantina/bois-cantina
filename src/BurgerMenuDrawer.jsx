@@ -461,7 +461,7 @@ export default function BurgerMenuDrawer({
         <header className="drawer-header">
           <div className="drawer-header-brand">
             <img
-              src={SITE_CONFIG.logos.monogramCream}
+              src={SITE_CONFIG.logos.monogramBlue}
               alt="BOIS"
               className="drawer-brand-logo"
             />
