@@ -13231,6 +13231,312 @@ a {
   color: #EAD8A6;
 }
 
+/* ============================================================================
+   SISTEMA EDITORIAL BOIS (MISMA IDENTIDAD QUE menu-editorial.html)
+   Paleta exacta: Papel Crema #FEFBE6 · Salvia #D8DFA4 · Azul Naval #1B4860
+   Tipografía: Fraunces (Display) + Plus Jakarta Sans (tabular-nums)
+   Marcos finos arquitectónicos, textura de papel editorial y líneas punteadas
+   ============================================================================ */
+:root {
+  --bois-blue: #1B4860;
+  --bois-blue-dark: #14374A;
+  --bois-blue-deep: #0E2838;
+  --bois-sage: #D8DFA4;
+  --bois-sage-soft: rgba(216, 223, 164, 0.36);
+  --bois-cream: #FEFBE6;
+
+  --bg-page: #FEFBE6;
+  --bg-surface: rgba(254, 251, 230, 0.92);
+  --bg-subtle: rgba(216, 223, 164, 0.28);
+  --text-primary: #1B4860;
+  --text-secondary: #24536B;
+  --text-muted: #4A6D80;
+  --border-light: rgba(27, 72, 96, 0.22);
+}
+
+/* Fondo táctil de papel editorial con micro-trama CSS pura */
+body {
+  background-color: #FEFBE6;
+  color: #1B4860;
+  background-image:
+    radial-gradient(rgba(27, 72, 96, 0.032) 1px, transparent 0),
+    radial-gradient(rgba(216, 223, 164, 0.1) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Barra superior editorial en papel crema con filete inferior naval */
+.top-bar {
+  background: rgba(254, 251, 230, 0.96);
+  border-bottom: 1.5px solid rgba(27, 72, 96, 0.22);
+  box-shadow: 0 2px 12px rgba(27, 72, 96, 0.06);
+}
+
+.top-bar .header-rating-pill {
+  background: rgba(216, 223, 164, 0.42);
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  color: #1B4860;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-bar .btn-header-order,
+.top-bar .btn-header-primary {
+  background: #1B4860;
+  color: #FEFBE6;
+  border: 1px solid #1B4860;
+  border-radius: 999px;
+}
+
+.top-bar .btn-header-order:hover,
+.top-bar .btn-header-primary:hover {
+  background: #14374A;
+}
+
+/* Títulos y kickers editoriales estilo .page-header / .page-kicker / .page-title */
+.section-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: #D8DFA4;
+  color: #1B4860;
+  border: 1px solid rgba(27, 72, 96, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* Secciones claras sobre papel editorial crema con separación por filete fino */
+.burgers-delivery-section,
+.daily-menu-section,
+.reviews-section-editorial,
+.schedule-faq-section,
+.faq-standalone-section,
+.fullwidth-map-section {
+  background-color: transparent;
+  border-top: 1px solid rgba(27, 72, 96, 0.16);
+}
+
+/* Promo del día en estética .card-sage */
+.daily-promo-banner-wrap {
+  background: rgba(216, 223, 164, 0.36);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.daily-promo-pill {
+  background: #1B4860;
+  color: #FEFBE6;
+  letter-spacing: 0.1em;
+}
+
+.daily-promo-card {
+  background: rgba(254, 251, 230, 0.88);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.daily-promo-card:hover {
+  border-color: #1B4860;
+  box-shadow: 0 8px 20px rgba(27, 72, 96, 0.08);
+}
+
+.daily-promo-now-price,
+.daily-promo-old-price,
+.price-editorial,
+.size-btn-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Encabezado "HAMBURGUESAS" con filete editorial grueso como .page-header */
+.burgers-catalog-header {
+  border-bottom: 1.5px solid #1B4860;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.burgers-catalog-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  color: #1B4860;
+}
+
+/* Tarjeta destacada Tasty Bites en estética .card-navy */
+.tasty-spotlight-card {
+  background: #1B4860;
+  border: 1px solid rgba(216, 223, 164, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 18px 42px rgba(14, 40, 56, 0.18);
+}
+
+/* Tarjetas de las 12 burgers en estética .card-outline editorial (papel crema + borde fino) */
+.burger-delivery-card {
+  background: rgba(254, 251, 230, 0.92);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 12px;
+  box-shadow: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.burger-delivery-card:hover {
+  border-color: #1B4860;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(27, 72, 96, 0.09);
+}
+
+.burger-delivery-card.is-in-cart {
+  border-color: #1B4860;
+  background: rgba(216, 223, 164, 0.26);
+}
+
+.burger-delivery-name {
+  font-family: var(--font-display);
+  color: #1B4860;
+  letter-spacing: -0.015em;
+}
+
+.burger-size-btn {
+  background: rgba(254, 251, 230, 0.85);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 8px;
+  color: #1B4860;
+}
+
+.burger-size-btn.is-active {
+  background: #1B4860;
+  border-color: #1B4860;
+  color: #FEFBE6;
+}
+
+.btn-burger-inline-add {
+  background: #D8DFA4;
+  color: #1B4860;
+  border: 1px solid rgba(27, 72, 96, 0.28);
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.btn-burger-inline-add:hover {
+  background: #1B4860;
+  color: #FEFBE6;
+  border-color: #1B4860;
+}
+
+/* Menú del Día: tarjetas editoriales con filete y listas limpias */
+.daily-option-card {
+  border-radius: 12px;
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  box-shadow: none;
+}
+
+.daily-option-card:not(.is-primary) {
+  background: rgba(216, 223, 164, 0.34);
+}
+
+.daily-option-card.is-primary {
+  background: #1B4860;
+  color: #FEFBE6;
+  border-color: #1B4860;
+}
+
+.daily-option-price {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-menu-cta-bar {
+  background: rgba(254, 251, 230, 0.9);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 12px;
+}
+
+/* Coctelería de Autor: mantener atmósfera nocturna pero con líneas editoriales */
+.cocktails-menu-panel {
+  border-radius: 12px;
+  border: 1px solid rgba(216, 223, 164, 0.32);
+  background: rgba(18, 52, 71, 0.88);
+}
+
+.cocktails-drink-item {
+  border-bottom: 1px dotted rgba(254, 251, 230, 0.3);
+}
+
+/* Reseñas editoriales sobre papel crema con borde arquitectónico */
+.reviews-score-card,
+.review-card-modern.review-card-editorial {
+  background: rgba(254, 251, 230, 0.92);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.review-card-modern.review-card-editorial:hover {
+  border-color: #1B4860;
+  box-shadow: 0 10px 24px rgba(27, 72, 96, 0.08);
+}
+
+/* Cumpleaños & Sobre BOIS: banda azul naval con marco editorial interno */
+.cumples-banner-section,
+.about-editorial-section {
+  background-color: #1B4860;
+  position: relative;
+}
+
+.cumples-banner-card {
+  border: 1px solid rgba(216, 223, 164, 0.32);
+  border-radius: 12px;
+}
+
+/* Horarios & Dudas Rápidas: estilo tabla/carta de menú con líneas punteadas */
+.schedule-column-card,
+.schedule-card,
+.faq-item {
+  background: rgba(254, 251, 230, 0.92);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.schedule-row {
+  border-bottom: 1px dotted rgba(27, 72, 96, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-row:last-child {
+  border-bottom: 0;
+}
+
+.faq-item[open] {
+  background: rgba(216, 223, 164, 0.28);
+  border-color: #1B4860;
+}
+
+/* Mapa & Pie de página editorial */
+.fullwidth-map-frame-wrap {
+  border: 1.5px solid rgba(27, 72, 96, 0.26);
+  border-radius: 12px;
+}
+
+.site-footer.site-footer-editorial {
+  background: #1B4860;
+  border-top: 2px solid #D8DFA4;
+  color: #FEFBE6;
+}
+
+/* Pastilla flotante del carrito alineada al menú editorial */
+.floating-cart-pill {
+  background: rgba(254, 251, 230, 0.96);
+  border: 1.5px solid #1B4860;
+  box-shadow: 0 14px 34px rgba(14, 40, 56, 0.22);
+}
+
 .christmas-modal-flyer .christmas-step-label {
   color: #EAD8A6;
   letter-spacing: 0.06em;
