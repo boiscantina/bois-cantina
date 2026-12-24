@@ -14094,24 +14094,117 @@ body {
   color: #FEFBE6;
 }
 
-/* Modal de foto ampliada de burger también en versión clara editorial */
+/* Modal de foto ampliada + configurador completo de burger en versión clara editorial */
 .drawer-photo-modal-card {
+  width: min(94vw, 480px);
+  max-height: 92vh;
+  overflow-y: auto;
   background: #FEFBE6;
   border: 1.5px solid #1B4860;
+}
+
+.drawer-photo-modal-img {
+  max-height: 44vh;
+  flex-shrink: 0;
 }
 
 .drawer-photo-modal-caption {
   background: #FEFBE6;
   color: #1B4860;
   border-top: 1px solid rgba(27, 72, 96, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-photo-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .drawer-photo-modal-caption h3 {
+  margin: 0;
   color: #1B4860;
 }
 
 .drawer-photo-modal-caption p {
   color: #355d73;
+}
+
+.drawer-photo-modal-config {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(27, 72, 96, 0.14);
+}
+
+.drawer-photo-modal-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.drawer-photo-modal-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #24536B;
+}
+
+.drawer-photo-modal-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.drawer-modal-extra-chip {
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.drawer-modal-extra-chip.is-recommended:not(.is-active) {
+  background: rgba(216, 223, 164, 0.45);
+  border-color: rgba(27, 72, 96, 0.34);
+}
+
+.drawer-modal-rec-star {
+  font-style: normal;
+  color: #b45309;
+}
+
+.drawer-modal-extra-chip.is-active .drawer-modal-rec-star {
+  color: #D8DFA4;
+}
+
+.btn-drawer-modal-add {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #15803d;
+  background: #16a34a;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-drawer-modal-add:hover {
+  background: #15803d;
+  transform: translateY(-1px);
 }
 
 .christmas-modal-flyer .christmas-step-label {

@@ -76,7 +76,99 @@ export default function BurgerMenuDrawer({
   const [activeBurgerId, setActiveBurgerId] = useState(null);
   const [openCartExtrasMap, setOpenCartExtrasMap] = useState({});
   const [zoomedBurger, setZoomedBurger] = useState(null);
+  const [modalExtras, setModalExtras] = useState([]);
   const allExtras = SITE_CONFIG.burgerExtras || [];
+
+  const openBurgerModal = (burgerObj, fallbackObj = null) => {
+    setModalExtras([]);
+    if (burgerObj) {
+      setZoomedBurger({
+        ...burgerObj,
+        description: formatBurgerIngredients(burgerObj),
+        isCatalogBurger: true,
+      });
+    } else if (fallbackObj) {
+      setZoomedBurger({
+        ...fallbackObj,
+        isCatalogBurger: false,
+      });
+    }
+  };
+
+  const toggleModalExtra = (extra) => {
+    setModalExtras((prev) => {
+      const exists = prev.some((e) => e.id === extra.id);
+      return exists ? prev.filter((e) => e.id !== extra.id) : [...prev, extra];
+    });
+  };
+
+  const addBurgerFromModal = (burger, size, extrasList = []) => {
+    setActiveBurgerId(burger.id);
+    const basePrice = burger.prices[size];
+    const extrasSum = extrasList.reduce((sum, e) => sum + e.price, 0);
+    const finalPrice = basePrice + extrasSum;
+    const sortedExtraIds = extrasList.map((e) => e.id).sort().join('+');
+    const itemKey = sortedExtraIds
+      ? `${burger.id}_${size}_${sortedExtraIds}`
+      : `${burger.id}_${size}`;
+
+    trackEvent('add_to_cart', {
+      currency: 'ARS',
+      value: finalPrice,
+      items: [
+        {
+          item_id: burger.id,
+          item_name: burger.name,
+          item_variant: size,
+          price: finalPrice,
+          quantity: 1,
+        },
+      ],
+    });
+
+    setCart((prev) => {
+      const existingIndex = prev.findIndex((item) => item.key === itemKey);
+      if (existingIndex >= 0) {
+        const updated = [...prev];
+        updated[existingIndex] = {
+          ...updated[existingIndex],
+          quantity: updated[existingIndex].quantity + 1,
+        };
+        return updated;
+      }
+      return [
+        ...prev,
+        {
+          key: itemKey,
+          burgerId: burger.id,
+          name: burger.name,
+          size,
+          basePrice,
+          extras: extrasList,
+          price: finalPrice,
+          quantity: 1,
+          image: burger.image,
+          note: '',
+        },
+      ];
+    });
+
+    setAddedAnimationId(burger.id);
+    if (onItemAdded) {
+      const sizeLabel = size.charAt(0).toUpperCase() + size.slice(1);
+      const extrasSuffix =
+        extrasList.length > 0
+          ? ` (+${extrasList.map((e) => e.name).join(', ')})`
+          : '';
+      onItemAdded(`¡Sumaste ${burger.name} ${sizeLabel}${extrasSuffix}!`);
+    }
+    setTimeout(() => {
+      setAddedAnimationId(null);
+    }, 1100);
+
+    setZoomedBurger(null);
+    setModalExtras([]);
+  };
 
   // Promo exclusiva del día en Argentina
   const argDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -570,11 +662,7 @@ export default function BurgerMenuDrawer({
                           className="drawer-burger-img-box drawer-burger-img-btn"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setZoomedBurger({
-                              name: burger.name,
-                              image: burger.image,
-                              description: formatBurgerIngredients(burger),
-                            });
+                            openBurgerModal(burger);
                           }}
                           aria-label={`Ver foto grande de ${burger.name}`}
                           title={`Ver foto grande de ${burger.name}`}
@@ -850,12 +938,10 @@ export default function BurgerMenuDrawer({
                             type="button"
                             className="drawer-cart-item-img-btn"
                             onClick={() =>
-                              setZoomedBurger({
+                              openBurgerModal(matchingBurger, {
                                 name: item.name,
                                 image: item.image,
-                                description: matchingBurger
-                                  ? formatBurgerIngredients(matchingBurger)
-                                  : 'Incluye papas fritas crocantes.',
+                                description: 'Incluye papas fritas crocantes.',
                               })
                             }
                             aria-label={`Ver foto grande de ${item.name}`}
@@ -1072,42 +1158,137 @@ export default function BurgerMenuDrawer({
         )}
       </div>
 
-      {/* MODAL DE FOTO GRANDE DE BURGER */}
-      {zoomedBurger && (
-        <div
-          className="drawer-photo-modal-backdrop"
-          onClick={(e) => {
-            e.stopPropagation();
-            setZoomedBurger(null);
-          }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Foto de ${zoomedBurger.name}`}
-        >
+      {/* MODAL DE DETALLE, TAMAÑO Y EXTRAS DE BURGER */}
+      {zoomedBurger && (() => {
+        const modalBurger = zoomedBurger.isCatalogBurger ? zoomedBurger : null;
+        const modalSize = modalBurger
+          ? selectedSizes[modalBurger.id] ||
+            modalBurger.defaultSize ||
+            Object.keys(modalBurger.prices)[0]
+          : null;
+        const modalBasePrice = modalBurger ? modalBurger.prices[modalSize] : 0;
+        const modalExtrasSum = modalExtras.reduce((sum, e) => sum + e.price, 0);
+        const modalFinalPrice = modalBasePrice + modalExtrasSum;
+
+        return (
           <div
-            className="drawer-photo-modal-card"
-            onClick={(e) => e.stopPropagation()}
+            className="drawer-photo-modal-backdrop"
+            onClick={(e) => {
+              e.stopPropagation();
+              setZoomedBurger(null);
+              setModalExtras([]);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Detalle de ${zoomedBurger.name}`}
           >
-            <button
-              type="button"
-              className="drawer-photo-modal-close"
-              onClick={() => setZoomedBurger(null)}
-              aria-label="Cerrar foto"
+            <div
+              className="drawer-photo-modal-card"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X size={20} />
-            </button>
-            <img
-              src={zoomedBurger.image}
-              alt={zoomedBurger.name}
-              className="drawer-photo-modal-img"
-            />
-            <div className="drawer-photo-modal-caption">
-              <h3>{zoomedBurger.name}</h3>
-              {zoomedBurger.description && <p>{zoomedBurger.description}</p>}
+              <button
+                type="button"
+                className="drawer-photo-modal-close"
+                onClick={() => {
+                  setZoomedBurger(null);
+                  setModalExtras([]);
+                }}
+                aria-label="Cerrar detalle"
+              >
+                <X size={20} />
+              </button>
+
+              <img
+                src={zoomedBurger.image}
+                alt={zoomedBurger.name}
+                className="drawer-photo-modal-img"
+              />
+
+              <div className="drawer-photo-modal-caption">
+                <div className="drawer-photo-modal-head">
+                  <h3>{zoomedBurger.name}</h3>
+                  {zoomedBurger.isNew && (
+                    <span className="drawer-new-badge">★ NUEVA</span>
+                  )}
+                </div>
+                {zoomedBurger.description && <p>{zoomedBurger.description}</p>}
+
+                {modalBurger && (
+                  <div className="drawer-photo-modal-config">
+                    {/* Selector de tamaño Simple / Doble / Triple */}
+                    <div className="drawer-photo-modal-group">
+                      <span className="drawer-photo-modal-label">Elegir tamaño</span>
+                      <div className="drawer-size-pills drawer-size-pills-row">
+                        {Object.entries(modalBurger.prices).map(([sizeKey, sizePrice]) => {
+                          const isActive = modalSize === sizeKey;
+                          return (
+                            <button
+                              key={sizeKey}
+                              type="button"
+                              className={`drawer-size-pill ${isActive ? 'is-active' : ''}`}
+                              onClick={() => handleSizeChange(modalBurger.id, sizeKey)}
+                            >
+                              <span className="size-name">
+                                {sizeKey.charAt(0).toUpperCase() + sizeKey.slice(1)}
+                              </span>
+                              <span className="size-price">
+                                {sizePrice.toLocaleString('es-AR')}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Extras disponibles */}
+                    {allExtras.length > 0 && (
+                      <div className="drawer-photo-modal-group">
+                        <span className="drawer-photo-modal-label">
+                          Sumar extras {modalExtras.length > 0 ? `(${modalExtras.length})` : '(opcional)'}
+                        </span>
+                        <div className="drawer-photo-modal-extras-grid">
+                          {allExtras.map((extra) => {
+                            const isOn = modalExtras.some((e) => e.id === extra.id);
+                            const isRec = modalBurger.recommendedExtra === extra.id;
+                            return (
+                              <button
+                                key={extra.id}
+                                type="button"
+                                className={`drawer-extra-chip drawer-modal-extra-chip ${isOn ? 'is-active' : ''} ${isRec ? 'is-recommended' : ''}`}
+                                onClick={() => toggleModalExtra(extra)}
+                              >
+                                <span>
+                                  {isOn ? '✓' : '+'} {extra.name}
+                                  {isRec && <em className="drawer-modal-rec-star"> ★</em>}
+                                </span>
+                                <span className="extra-chip-price">
+                                  {extra.price.toLocaleString('es-AR')}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Botón Agregar al pedido con total en vivo */}
+                    <button
+                      type="button"
+                      className="btn-drawer-modal-add"
+                      onClick={() => addBurgerFromModal(modalBurger, modalSize, modalExtras)}
+                    >
+                      <Plus size={17} />
+                      <span>
+                        Agregar al pedido · ${modalFinalPrice.toLocaleString('es-AR')}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
