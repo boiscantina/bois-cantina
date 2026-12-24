@@ -13272,6 +13272,11 @@ body {
   box-shadow: 0 2px 12px rgba(27, 72, 96, 0.06);
 }
 
+.top-bar .navbar-logo-img {
+  height: 44px;
+  width: auto;
+}
+
 .top-bar .header-rating-pill {
   background: rgba(216, 223, 164, 0.42);
   border: 1px solid rgba(27, 72, 96, 0.24);
