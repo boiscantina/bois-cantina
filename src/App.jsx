@@ -136,7 +136,10 @@ export default function App() {
   const [isSiteNavOpen, setIsSiteNavOpen] = useState(false);
   const [isBurgerDrawerOpen, setIsBurgerDrawerOpen] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return /^\/pedir\/?$/i.test(window.location.pathname) || window.location.hash === '#pedir';
+    return (
+      /^\/(pedir|pedidos)\/?$/i.test(window.location.pathname) ||
+      /^#(pedir|pedidos)$/i.test(window.location.hash)
+    );
   });
   const [drawerInitialStep, setDrawerInitialStep] = useState('catalog');
   const [isBurgersVisible, setIsBurgersVisible] = useState(false);
@@ -559,9 +562,10 @@ export default function App() {
   useEffect(() => {
     if (typeof window === 'undefined' || !window.history?.replaceState) return;
     const search = window.location.search || '';
-    if (isBurgerDrawerOpen && !/^\/pedir\/?$/i.test(window.location.pathname)) {
+    const orderPathRe = /^\/(pedir|pedidos)\/?$/i;
+    if (isBurgerDrawerOpen && !orderPathRe.test(window.location.pathname)) {
       window.history.replaceState(null, '', `/pedir${search}`);
-    } else if (!isBurgerDrawerOpen && /^\/pedir\/?$/i.test(window.location.pathname)) {
+    } else if (!isBurgerDrawerOpen && orderPathRe.test(window.location.pathname)) {
       window.history.replaceState(null, '', `/${search}`);
     }
   }, [isBurgerDrawerOpen]);
