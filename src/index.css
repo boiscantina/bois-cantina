@@ -13322,10 +13322,10 @@ body {
   border-top: 1px solid rgba(27, 72, 96, 0.16);
 }
 
-/* Promo del día en estética .card-sage */
+/* Promo del día en estética .card-sage (alto contraste naval sobre crema/salvia) */
 .daily-promo-banner-wrap {
-  background: rgba(216, 223, 164, 0.36);
-  border: 1px solid rgba(27, 72, 96, 0.22);
+  background: rgba(216, 223, 164, 0.44);
+  border: 1.5px solid rgba(27, 72, 96, 0.28);
   border-radius: 12px;
   box-shadow: none;
 }
@@ -13333,14 +13333,25 @@ body {
 .daily-promo-pill {
   background: #1B4860;
   color: #FEFBE6;
+  border-color: #1B4860;
   letter-spacing: 0.1em;
 }
 
+.daily-promo-caption {
+  color: #1B4860;
+  font-weight: 700;
+}
+
 .daily-promo-card {
-  background: rgba(254, 251, 230, 0.88);
-  border: 1px solid rgba(27, 72, 96, 0.22);
+  background: #FEFBE6;
+  border: 1px solid rgba(27, 72, 96, 0.24);
   border-radius: 10px;
   box-shadow: none;
+}
+
+.daily-promo-card.is-in-cart {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
 }
 
 .daily-promo-card:hover {
@@ -13348,8 +13359,37 @@ body {
   box-shadow: 0 8px 20px rgba(27, 72, 96, 0.08);
 }
 
-.daily-promo-now-price,
-.daily-promo-old-price,
+.daily-promo-thumb-img {
+  border-color: rgba(27, 72, 96, 0.24);
+  box-shadow: 0 3px 8px rgba(27, 72, 96, 0.14);
+}
+
+.daily-promo-title {
+  color: #1B4860;
+}
+
+.daily-promo-sub {
+  color: #24536B;
+  font-weight: 500;
+}
+
+.daily-promo-old-price {
+  color: rgba(27, 72, 96, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-promo-now-price {
+  color: #1B4860;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-promo-save-badge {
+  color: #14532d;
+  background: #bbf7d0;
+  border: 1px solid rgba(20, 83, 45, 0.2);
+}
+
 .price-editorial,
 .size-btn-price {
   font-variant-numeric: tabular-nums;
@@ -13608,9 +13648,14 @@ body {
 }
 
 .drawer-header {
-  background: rgba(254, 251, 230, 0.96);
+  background: #FEFBE6;
   border-bottom: 1.5px solid #1B4860;
   color: #1B4860;
+}
+
+.drawer-brand-logo {
+  height: 42px;
+  width: auto;
 }
 
 .drawer-title {
@@ -13678,10 +13723,17 @@ body {
   color: #1B4860;
 }
 
-.drawer-daily-promo-text s {
-  color: rgba(27, 72, 96, 0.5);
+.drawer-daily-promo-text span {
+  color: #24536B;
 }
 
+.drawer-daily-promo-text span s,
+.drawer-daily-promo-text s {
+  color: rgba(27, 72, 96, 0.56);
+  opacity: 1;
+}
+
+.drawer-daily-promo-text span b,
 .drawer-daily-promo-text b {
   color: #1B4860;
   font-family: var(--font-display);
@@ -13755,8 +13807,15 @@ body {
 
 .drawer-size-pill .size-name,
 .drawer-size-pill .size-price {
-  color: inherit;
+  color: #1B4860;
+  opacity: 1;
   font-variant-numeric: tabular-nums;
+}
+
+.drawer-size-pill.is-active .size-name,
+.drawer-size-pill.is-active .size-price {
+  color: #FEFBE6;
+  opacity: 1;
 }
 
 /* Botón Agregar y Stepper en tarjetas */
