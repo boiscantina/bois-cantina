@@ -35,7 +35,7 @@ export const SITE_CONFIG = {
   schedule: {
     salon: [
       { days: "Lunes a Viernes", hours: "7:30 a 00 hs (de corrido)" },
-      { days: "Sábados", hours: "10 a 00 hs (de corrido)" },
+      { days: "Sábados", hours: "9 a 00 hs (de corrido)" },
       { days: "Domingos", hours: "19 a 00 hs" },
     ],
     delivery: [
@@ -714,7 +714,7 @@ export const SITE_CONFIG = {
     },
     {
       q: "¿Cuáles son los horarios de apertura y de delivery?",
-      a: "Lunes a viernes de 7:30 a 00 hs de corrido; sábados de 10 a 00 hs de corrido; domingos de 19 a 00 hs. Delivery de 12 a 15:30 hs (lun a sáb) y de 19 a 23:30 hs.",
+      a: "Lunes a viernes de 7:30 a 00 hs de corrido; sábados de 9 a 00 hs de corrido; domingos de 19 a 00 hs. Delivery de 12 a 15:30 hs (lun a sáb) y de 19 a 23:30 hs.",
     },
     {
       q: "¿Dónde están ubicados y cómo reservo o hago un pedido?",
@@ -1007,7 +1007,7 @@ export function getWhatsAppUrl(customMessage) {
 // ============================================================================
 // CALCULADORA DE ESTADO EN TIEMPO REAL (HUSO HORARIO ARGENTINA: Mar del Plata)
 // Lunes a Viernes: 07:30 a 00:00 hs de corrido
-// Sábados: 10:00 a 00:00 hs de corrido
+// Sábados: 09:00 a 00:00 hs de corrido
 // Domingos: 19:00 a 00:00 hs
 // Delivery: 12:00 a 15:30 hs (Lun a Sáb) y 19:00 a 23:30 hs (Lun a Dom)
 // ============================================================================
@@ -1046,13 +1046,13 @@ export function getBoisLiveStatus() {
         detail = "Abrimos hoy a las 7:30 hs";
       }
     } else if (day === 6) {
-      // Sábados: 10:00 (600) a 24:00 (1440) de corrido
-      if (mins >= 600 && mins < 1440) {
+      // Sábados: 09:00 (540) a 24:00 (1440) de corrido
+      if (mins >= 540 && mins < 1440) {
         isOpen = true;
         detail = "De corrido hasta las 00 hs";
       } else {
         isOpen = false;
-        detail = "Abrimos hoy a las 10 hs";
+        detail = "Abrimos hoy a las 9 hs";
       }
     } else {
       // Domingos: 19:00 (1140) a 24:00 (1440)
@@ -1089,7 +1089,7 @@ export function getBoisLiveStatus() {
     return {
       isOpen: true,
       label: "ABIERTO",
-      detail: "Lun a Vie 7:30 a 00 hs · Sáb 10 a 00 hs · Dom 19 a 00 hs",
+      detail: "Lun a Vie 7:30 a 00 hs · Sáb 9 a 00 hs · Dom 19 a 00 hs",
       day: new Date().getDay(),
       isDeliveryOpen: true,
       activeDeliveryShift: null,
