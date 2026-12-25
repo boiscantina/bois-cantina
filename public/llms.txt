@@ -12,8 +12,8 @@
 
 ## Horarios
 - **Salón & Take Away:**
-  - Lunes a Viernes: 8 a 00 hs (de corrido)
-  - Sábados: 10 a 15:30 hs y 19 a 00 hs
+  - Lunes a Viernes: 7:30 a 00 hs (de corrido)
+  - Sábados: 10 a 00 hs (de corrido)
   - Domingos: 19 a 00 hs
 - **Delivery:**
   - Mediodía (Lunes a Sábado): 12 a 15:30 hs

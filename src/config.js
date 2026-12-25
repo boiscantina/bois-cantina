@@ -34,8 +34,8 @@ export const SITE_CONFIG = {
   // Horarios Oficiales (Salón y Delivery)
   schedule: {
     salon: [
-      { days: "Lunes a Viernes", hours: "8 a 00 hs (de corrido)" },
-      { days: "Sábados", hours: "10 a 15:30 hs y 19 a 00 hs" },
+      { days: "Lunes a Viernes", hours: "7:30 a 00 hs (de corrido)" },
+      { days: "Sábados", hours: "10 a 00 hs (de corrido)" },
       { days: "Domingos", hours: "19 a 00 hs" },
     ],
     delivery: [
@@ -87,7 +87,7 @@ export const SITE_CONFIG = {
     pillars: [
       {
         id: "cafeteria",
-        chip: "🕗 Desde 08 hs · Cafetería & Desayunos",
+        chip: "🕗 Desde 7:30 hs · Cafetería & Desayunos",
         title: "Cafetería",
         emoji: "☕",
         highlights: [
@@ -714,7 +714,7 @@ export const SITE_CONFIG = {
     },
     {
       q: "¿Cuáles son los horarios de apertura y de delivery?",
-      a: "Lunes a viernes de 8 a 00 hs de corrido; sábados de 10 a 15:30 y de 19 a 00 hs; domingos de 19 a 00 hs. Delivery de 12 a 15:30 hs (lun a sáb) y de 19 a 23:30 hs.",
+      a: "Lunes a viernes de 7:30 a 00 hs de corrido; sábados de 10 a 00 hs de corrido; domingos de 19 a 00 hs. Delivery de 12 a 15:30 hs (lun a sáb) y de 19 a 23:30 hs.",
     },
     {
       q: "¿Dónde están ubicados y cómo reservo o hago un pedido?",
@@ -1006,8 +1006,8 @@ export function getWhatsAppUrl(customMessage) {
 
 // ============================================================================
 // CALCULADORA DE ESTADO EN TIEMPO REAL (HUSO HORARIO ARGENTINA: Mar del Plata)
-// Lunes a Viernes: 08:00 a 00:00 hs de corrido
-// Sábados: 10:00 a 15:30 hs y 19:00 a 00:00 hs
+// Lunes a Viernes: 07:30 a 00:00 hs de corrido
+// Sábados: 10:00 a 00:00 hs de corrido
 // Domingos: 19:00 a 00:00 hs
 // Delivery: 12:00 a 15:30 hs (Lun a Sáb) y 19:00 a 23:30 hs (Lun a Dom)
 // ============================================================================
@@ -1016,8 +1016,6 @@ export function getBoisLiveStatus() {
     const now = new Date();
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Argentina/Buenos_Aires",
-      month: "numeric",
-      day: "numeric",
       weekday: "short",
       hour: "numeric",
       minute: "numeric",
@@ -1031,71 +1029,30 @@ export function getBoisLiveStatus() {
 
     const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
     const day = dayMap[map.weekday] ?? now.getDay();
-    const monthNum = parseInt(map.month, 10) || now.getMonth() + 1;
-    const dateNum = parseInt(map.day, 10) || now.getDate();
     const hour = parseInt(map.hour, 10) % 24;
     const minute = parseInt(map.minute, 10) || 0;
     const mins = hour * 60 + minute;
-
-    // Horario especial automático de Navidad (24 y 25 de diciembre)
-    if (monthNum === 12 && dateNum === 24) {
-      return {
-        isOpen: false,
-        label: "CERRADO",
-        detail: "Cerrado por Nochebuena · Abrimos mañana 25/12 a las 19 hs",
-        day,
-        isDeliveryOpen: false,
-        activeDeliveryShift: null,
-        deliveryLabel: "Volvemos mañana a las 19 hs",
-        holidayNotice:
-          "Horario especial de Navidad: hoy 24/12 ya estamos cerrados · Mañana 25/12 abrimos a las 19 hs.",
-      };
-    }
-
-    if (monthNum === 12 && dateNum === 25) {
-      const isXmasOpen = mins >= 1140 && mins < 1440;
-      const isXmasDelivery = mins >= 1140 && mins < 1410;
-      return {
-        isOpen: isXmasOpen,
-        label: isXmasOpen ? "ABIERTO" : "CERRADO",
-        detail: isXmasOpen
-          ? "Horario de Navidad · Hasta las 00 hs"
-          : "Horario de Navidad · Abrimos hoy a las 19 hs",
-        day,
-        isDeliveryOpen: isXmasDelivery,
-        activeDeliveryShift: isXmasDelivery ? "night" : null,
-        deliveryLabel: isXmasDelivery ? "Activo ahora" : "Hoy desde las 19 hs",
-        holidayNotice:
-          "Horario especial de Navidad: hoy 25/12 abrimos de 19 a 00 hs (delivery de 19 a 23:30 hs).",
-      };
-    }
 
     let isOpen = false;
     let detail = "";
 
     if (day >= 1 && day <= 5) {
-      // Lunes a Viernes: 08:00 (480) a 24:00 (1440)
-      if (mins >= 480 && mins < 1440) {
+      // Lunes a Viernes: 07:30 (450) a 24:00 (1440)
+      if (mins >= 450 && mins < 1440) {
         isOpen = true;
         detail = "De corrido hasta las 00 hs";
       } else {
         isOpen = false;
-        detail = "Abrimos hoy a las 8 hs";
+        detail = "Abrimos hoy a las 7:30 hs";
       }
     } else if (day === 6) {
-      // Sábados: 10:00 (600) a 15:30 (930) y 19:00 (1140) a 24:00 (1440)
-      if (mins >= 600 && mins < 930) {
+      // Sábados: 10:00 (600) a 24:00 (1440) de corrido
+      if (mins >= 600 && mins < 1440) {
         isOpen = true;
-        detail = "Hasta las 15:30 hs · Volvemos a las 19 hs";
-      } else if (mins >= 1140 && mins < 1440) {
-        isOpen = true;
-        detail = "Hasta las 00 hs";
-      } else if (mins < 600) {
-        isOpen = false;
-        detail = "Abrimos hoy a las 10 hs";
+        detail = "De corrido hasta las 00 hs";
       } else {
         isOpen = false;
-        detail = "Volvemos a abrir hoy a las 19 hs";
+        detail = "Abrimos hoy a las 10 hs";
       }
     } else {
       // Domingos: 19:00 (1140) a 24:00 (1440)
@@ -1132,7 +1089,7 @@ export function getBoisLiveStatus() {
     return {
       isOpen: true,
       label: "ABIERTO",
-      detail: "Lun a Vie 8 a 00 hs · Sáb 10 a 15:30 y 19 a 00 hs · Dom 19 a 00 hs",
+      detail: "Lun a Vie 7:30 a 00 hs · Sáb 10 a 00 hs · Dom 19 a 00 hs",
       day: new Date().getDay(),
       isDeliveryOpen: true,
       activeDeliveryShift: null,
