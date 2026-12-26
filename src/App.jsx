@@ -311,7 +311,7 @@ export default function App() {
   const todayDayLabel = argDayNames[todayArgDayIndex];
   const todayPromos = (SITE_CONFIG.dailyBurgerPromos && SITE_CONFIG.dailyBurgerPromos[todayArgDayIndex]) || [];
   const isDailyMenuServingNow =
-    argClock.day >= 1 && argClock.day <= 6 && argClock.totalMins >= 660 && argClock.totalMins < 930;
+    argClock.day >= 1 && argClock.day <= 5 && argClock.totalMins >= 660 && argClock.totalMins < 930;
   const isDeliveryLiveNow =
     (argClock.day >= 1 && argClock.day <= 6 && argClock.totalMins >= 720 && argClock.totalMins < 930) ||
     (argClock.totalMins >= 1140 && argClock.totalMins < 1410);
