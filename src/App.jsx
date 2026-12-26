@@ -1777,101 +1777,83 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. EXPERIENCIA Y AMBIENTACIÓN: SOBRE BOIS (STICKY SCROLL PINNING + 3D FLIP) */}
+        {/* 5. ESPECIALISTAS EN BUENOS PLANES (BENTO EDITORIAL DE PROMOS Y RITUALES) */}
         <section
           id="sobre-bois"
-          ref={aboutRunwayRef}
-          className="about-section about-sticky-runway"
-          aria-label="Sobre BOIS Café y Cantina"
+          className="about-section about-plans-section"
+          aria-label="Especialistas en buenos planes y promos diarias en BOIS"
         >
-          <div className="about-sticky-stage">
-            <div className="container">
-              <div className="about-card">
-                <div className="about-text-col about-editorial-col">
-                  <span className="section-eyebrow about-eyebrow">
-                    <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
-                  </span>
+          <div className="container">
+            <div className="about-plans-header">
+              <span className="section-eyebrow about-eyebrow">
+                <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
+              </span>
+              <h2 className="section-title about-plans-title">{SITE_CONFIG.about.title}</h2>
+              {SITE_CONFIG.about.intro && (
+                <p className="about-plans-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
+              )}
+            </div>
 
-                  <h2 className="about-title">{SITE_CONFIG.about.title}</h2>
-                  {SITE_CONFIG.about.intro && (
-                    <p className="about-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
-                  )}
-
-                  <div
-                    className="about-flip-grid"
-                    role="list"
-                    aria-label="Los 3 momentos del día en BOIS"
-                  >
-                  {SITE_CONFIG.about.moments.map((moment, idx) => {
-                    const meta =
-                      moment.icon === 'coffee'
-                        ? { label: 'Mañana', sub: 'Desde las 8 hs · Cafetería' }
-                        : moment.icon === 'utensils'
-                        ? { label: 'Mediodía', sub: 'Desde las 11 hs · Cocina & Menú' }
-                        : { label: 'Noche', sub: 'Desde las 19 hs · Cantina & Bar' };
-                    const isFlipped = !!flippedMoments[idx];
-
-                    return (
-                      <div
-                        key={idx}
-                        ref={(el) => {
-                          momentRefs.current[idx] = el;
-                        }}
-                        data-moment-idx={idx}
-                        role="listitem"
-                        className={`about-flip-card ${isFlipped ? 'is-flipped' : ''}`}
-                        onClick={() =>
-                          setFlippedMoments((prev) => {
-                            const next = [...prev];
-                            next[idx] = !next[idx];
-                            return next;
-                          })
-                        }
-                        title="Tocar para girar la tarjeta"
-                      >
-                        <div className="about-flip-inner">
-                          {/* FRENTE: Ícono minimalista + Momento del día */}
-                          <div className="about-flip-face about-flip-front">
-                            <span className="about-flip-icon-circle" aria-hidden="true">
-                              {moment.icon === 'coffee' && <Coffee size={32} />}
-                              {moment.icon === 'utensils' && <Utensils size={32} />}
-                              {moment.icon === 'wine' && <Wine size={32} />}
-                            </span>
-                            <h3 className="about-flip-front-title">{meta.label}</h3>
-                            <span className="about-flip-front-sub">{meta.sub}</span>
-                          </div>
-
-                          {/* DORSO: Historia revelada al scrollear */}
-                          <div className="about-flip-face about-flip-back">
-                            <div className="about-flip-back-head">
-                              <span className="about-flip-mini-icon" aria-hidden="true">
-                                {moment.icon === 'coffee' && <Coffee size={17} />}
-                                {moment.icon === 'utensils' && <Utensils size={17} />}
-                                {moment.icon === 'wine' && <Wine size={17} />}
-                              </span>
-                              <div>
-                                <strong>{meta.label}</strong>
-                                <span>{meta.sub}</span>
-                              </div>
-                            </div>
-                            <p className="about-flip-back-text">{renderRichText(moment.text)}</p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                  </div>
-
-                  {/* Indicador sutil de progreso del scroll-reveal en escritorio */}
-                  <div className="about-scroll-hint" aria-hidden="true">
-                    <span>
-                      {flippedMoments.every(Boolean)
-                        ? 'Seguir bajando para ver horarios y ubicación ↓'
-                        : 'Deslizar despacio para descubrir cada momento del día ↓'}
+            <div className="about-plans-grid" role="list" aria-label="Planes y promos de BOIS">
+              {(SITE_CONFIG.about.plans || []).map((plan) => (
+                <article
+                  key={plan.id}
+                  role="listitem"
+                  className={`about-plan-card is-${plan.tone || 'cream'}`}
+                >
+                  <div className="about-plan-top">
+                    <span className="about-plan-time">
+                      {plan.icon === 'coffee' && <Coffee size={15} />}
+                      {plan.icon === 'wine' && <Wine size={15} />}
+                      {plan.icon === 'utensils' && <Utensils size={15} />}
+                      {plan.icon === 'beef' && <Flame size={15} />}
+                      <span>{plan.time}</span>
                     </span>
+                    <span className="about-plan-badge">{plan.badge}</span>
                   </div>
-                </div>
-              </div>
+
+                  <h3 className="about-plan-title">{plan.title}</h3>
+                  <p className="about-plan-text">{renderRichText(plan.text)}</p>
+
+                  <div className="about-plan-footer">
+                    {plan.ctaType === 'order' ? (
+                      <button
+                        type="button"
+                        className="about-plan-cta"
+                        onClick={() => {
+                          trackEvent('open_carta_burgers', { source: 'about_plans' });
+                          setDrawerFocusBurgerId(null);
+                          setDrawerInitialStep('catalog');
+                          setIsBurgerDrawerOpen(true);
+                        }}
+                      >
+                        <span>{plan.ctaLabel}</span>
+                        <ArrowRight size={15} />
+                      </button>
+                    ) : plan.ctaType === 'scroll' ? (
+                      <a
+                        href={`#${plan.scrollTarget}`}
+                        className="about-plan-cta"
+                      >
+                        <span>{plan.ctaLabel}</span>
+                        <ArrowRight size={15} />
+                      </a>
+                    ) : (
+                      <a
+                        href={getWhatsAppUrl(plan.whatsappPrompt)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="about-plan-cta"
+                        onClick={() => trackWhatsAppLead(`plan_${plan.id}`)}
+                      >
+                        <MessageCircle size={15} />
+                        <span>{plan.ctaLabel}</span>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>

@@ -14241,6 +14241,216 @@ body {
   line-height: 1.4;
 }
 
+/* ============================================================================
+   SECCIÓN "ESPECIALISTAS EN BUENOS PLANES" (BENTO EDITORIAL DE PROMOS)
+   ============================================================================ */
+.about-plans-section {
+  padding: 76px 0;
+  background-color: transparent;
+  border-top: 1px solid rgba(27, 72, 96, 0.16);
+}
+
+.about-plans-header {
+  max-width: 720px;
+  margin: 0 auto 38px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-plans-title {
+  margin: 0;
+  color: #1B4860;
+  font-size: var(--section-title-size);
+  line-height: 1.08;
+}
+
+.about-plans-intro {
+  margin: 0;
+  color: #24536B;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.about-plans-intro strong {
+  color: #1B4860;
+}
+
+.about-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 22px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(27, 72, 96, 0.22);
+  background: rgba(254, 251, 230, 0.94);
+  color: #1B4860;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-plan-card:hover {
+  transform: translateY(-3px);
+  border-color: #1B4860;
+  box-shadow: 0 14px 30px rgba(27, 72, 96, 0.1);
+}
+
+.about-plan-card.is-sage {
+  background: rgba(216, 223, 164, 0.44);
+  border-color: rgba(27, 72, 96, 0.28);
+}
+
+.about-plan-card.is-navy {
+  background: #1B4860;
+  border-color: #1B4860;
+  color: #FEFBE6;
+}
+
+.about-plan-card.is-navy:hover {
+  box-shadow: 0 16px 34px rgba(14, 40, 56, 0.24);
+}
+
+.about-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px dotted rgba(27, 72, 96, 0.28);
+}
+
+.about-plan-card.is-navy .about-plan-top {
+  border-bottom-color: rgba(254, 251, 230, 0.28);
+}
+
+.about-plan-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #24536B;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-plan-card.is-navy .about-plan-time {
+  color: #D8DFA4;
+}
+
+.about-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #1B4860;
+  color: #FEFBE6;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-plan-card.is-navy .about-plan-badge {
+  background: #D8DFA4;
+  color: #1B4860;
+}
+
+.about-plan-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.about-plan-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: #24536B;
+  flex: 1;
+}
+
+.about-plan-text strong {
+  color: #1B4860;
+}
+
+.about-plan-card.is-navy .about-plan-text {
+  color: rgba(254, 251, 230, 0.88);
+}
+
+.about-plan-card.is-navy .about-plan-text strong {
+  color: #FEFBE6;
+}
+
+.about-plan-footer {
+  padding-top: 6px;
+}
+
+.about-plan-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #1B4860;
+  background: transparent;
+  color: #1B4860;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.about-plan-cta:hover {
+  background: #1B4860;
+  color: #FEFBE6;
+  transform: translateY(-1px);
+}
+
+.about-plan-card.is-navy .about-plan-cta {
+  border-color: #D8DFA4;
+  color: #FEFBE6;
+}
+
+.about-plan-card.is-navy .about-plan-cta:hover {
+  background: #D8DFA4;
+  color: #1B4860;
+}
+
+@media (max-width: 760px) {
+  .about-plans-section {
+    padding: 54px 0;
+  }
+
+  .about-plans-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .about-plan-card {
+    padding: 20px 18px;
+  }
+
+  .about-plan-title {
+    font-size: 1.32rem;
+  }
+}
+
 .christmas-modal-flyer .christmas-step-label {
   color: #EAD8A6;
   letter-spacing: 0.06em;

@@ -666,24 +666,73 @@ export const SITE_CONFIG = {
     ],
   },
 
-  // Sobre Nosotros (Debajo de los menús PDF)
+  // Sobre Nosotros: Especialistas en buenos planes (Promos & Rituales todo el día)
   about: {
     eyebrow: "Tucumán esq. Castelli · Mar del Plata",
     title: "Especialistas en buenos planes",
     intro:
-      "Nuestro **salón es íntimo y cálido** (sumado al **deck exterior**): pensado para venir con amigos, en pareja o en familia, de esos lugares donde **realmente se puede charlar sin gritar** y disfrutar con **atención cercana**.",
+      "De la mañana a la noche, siempre hay una excusa para pasar por nuestra esquina. **Salón cálido, deck exterior y promos reales todos los días** para venir en pareja, con amigos o cortar la rutina.",
+    plans: [
+      {
+        id: "desayunos-meriendas",
+        icon: "coffee",
+        time: "Desde 7:30 hs · Mañana y tarde",
+        badge: "Promos diarias",
+        title: "Desayunos & Meriendas",
+        text: "**Promos en desayunos y meriendas** acompañadas por nuestro café de granos importados (Brasil, Colombia y Bolivia, tostado en Mar del Plata) y tentaciones dulces, saladas o fit.",
+        ctaLabel: "Consultar promos",
+        ctaType: "whatsapp",
+        whatsappPrompt: "Hola chicos! ☕ Quería consultar por las promos de desayunos y meriendas en BOIS.",
+        tone: "cream",
+      },
+      {
+        id: "happy-hour",
+        icon: "wine",
+        time: "17 a 20 hs · Salón & Deck",
+        badge: "Happy Hour",
+        title: "Happy Hour de 17 a 20 hs",
+        text: "La hora justa para cortar el día: **aperitivos, tragos clásicos y birras bien frías** con precios especiales de **17 a 20 hs** en nuestro salón o deck exterior.",
+        ctaLabel: "Ver coctelería",
+        ctaType: "scroll",
+        scrollTarget: "cocteleria",
+        tone: "navy",
+      },
+      {
+        id: "after-office",
+        icon: "utensils",
+        time: "Para compartir · De a 2",
+        badge: "Desde 20.000",
+        title: "After Office para 2",
+        text: "Salir del laburo y tener el plan resuelto: **combos de After Office para 2 personas desde 20.000**, pensados para brindar, picar rico y desenchufar sin gastar de más.",
+        ctaLabel: "Consultar combos",
+        ctaType: "whatsapp",
+        whatsappPrompt: "Hola chicos! 🍻 Vi los combos de After Office para 2 desde $20.000 en la web, ¿me cuentan qué incluyen?",
+        tone: "sage",
+      },
+      {
+        id: "promos-burgers",
+        icon: "beef",
+        time: "Todos los días · Mediodía y noche",
+        badge: "Promo diaria",
+        title: "Promos en Burgers",
+        text: "**Todos los días sale una promo distinta** en smash burgers de blend premium con papas fritas crocantes incluidas. También con **pan sin TACC** y **medallón vegano**.",
+        ctaLabel: "Armar pedido",
+        ctaType: "order",
+        tone: "cream",
+      },
+    ],
     moments: [
       {
         icon: "coffee",
-        text: "Arrancamos con un **servicio de café excepcional** — con **granos importados de Brasil, Colombia y Bolivia, tostado en Mar del Plata** — y tentaciones **dulces, saladas y/o saludables**.",
+        text: "Arrancamos con un **servicio de café excepcional** — con **granos importados de Brasil, Colombia y Bolivia, tostado en Mar del Plata** — y **promos en desayunos y meriendas**.",
       },
       {
         icon: "utensils",
-        text: "Al mediodía sale **menú ejecutivo de lunes a viernes** (plato nuevo desde las 11 hs), también tenemos en nuestro menú variedad de **milanesas, quesadillas, wraps, sándwiches, braseados de pollo y carne, y smash burgers**.",
+        text: "Al mediodía sale **menú ejecutivo de lunes a viernes** (plato nuevo desde las 11 hs), además de **milanesas, quesadillas, wraps, sándwiches, braseados y smash burgers**.",
       },
       {
         icon: "wine",
-        text: "De noche, nuestra cantina se pone **modo bar** con **coctelería de autor**, **música** y **transmisión de eventos deportivos en vivo**.",
+        text: "De tarde y noche: **Happy Hour de 17 a 20 hs**, **After Office para 2 desde 20.000**, **coctelería de autor**, música y transmisión de eventos deportivos en vivo.",
       },
     ],
     features: [
