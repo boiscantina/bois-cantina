@@ -68,7 +68,7 @@ export default function SiteNavDrawer({ isOpen, onClose, onOpenOrderDrawer, onOp
     },
     {
       id: 'resenas',
-      title: 'Reseñas en Google',
+      title: 'Opiniones en Google',
       icon: Star,
       badge: `${SITE_CONFIG.googleRating.score}★`,
     },

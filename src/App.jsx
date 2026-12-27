@@ -792,7 +792,7 @@ export default function App() {
                 href="#resenas"
                 onClick={scrollToSection('resenas')}
                 className="hero-rating-pill"
-                title={`Calificación ${SITE_CONFIG.googleRating.score}★ basada en +${SITE_CONFIG.googleRating.reviewsCount} reseñas en Google Maps`}
+                title={`Calificación ${SITE_CONFIG.googleRating.score}★ basada en ${SITE_CONFIG.googleRating.reviewsCount} opiniones en Google`}
               >
                 <div className="stars-inline" aria-label="5 estrellas">
                   <Star size={14} fill="#F59E0B" color="#F59E0B" />
@@ -802,7 +802,7 @@ export default function App() {
                   <Star size={14} fill="#F59E0B" color="#F59E0B" />
                 </div>
                 <strong>{SITE_CONFIG.googleRating.score}</strong>
-                <span>({SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)</span>
+                <span>({SITE_CONFIG.googleRating.reviewsCount} opiniones en Google)</span>
               </a>
 
               {/* CTA Principal (Abre el menú lateral para armar pedido) */}
@@ -1561,7 +1561,7 @@ export default function App() {
                         ))}
                       </div>
                       <span className="reviews-count-caption">
-                        <strong>+{SITE_CONFIG.googleRating.reviewsCount} reseñas</strong> en Google
+                        <strong>{SITE_CONFIG.googleRating.reviewsCount} opiniones</strong> en Google
                       </span>
                     </div>
                   </div>
@@ -1733,7 +1733,7 @@ export default function App() {
                 className="reviews-all-maps-link"
                 onClick={() => trackEvent('click_ver_en_maps')}
               >
-                <span>Leer todas las reseñas en Google Maps</span>
+                <span>Leer todas las opiniones en Google</span>
                 <ArrowUpRight size={14} />
               </a>
             </div>
@@ -2075,7 +2075,7 @@ export default function App() {
               >
                 <Star size={14} fill="#F59E0B" color="#F59E0B" />
                 <span>
-                  <strong>{SITE_CONFIG.googleRating.score}</strong> (+{SITE_CONFIG.googleRating.reviewsCount} reseñas en Google)
+                  <strong>{SITE_CONFIG.googleRating.score}</strong> ({SITE_CONFIG.googleRating.reviewsCount} opiniones en Google)
                 </span>
               </a>
             </div>
