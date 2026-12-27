@@ -177,17 +177,17 @@ export const SITE_CONFIG = {
     ],
   },
 
-  // Sección: Menú del Día / Menú Ejecutivo (SEO Local + GEO + Conversión Mediodía)
+  // Sección: Menú Ejecutivo (SEO Local + GEO + Conversión Mediodía)
   dailyMenuSection: {
     eyebrow: "LUNES A VIERNES · DESDE LAS 11 HS",
-    title: "Menú del Día & Menú Ejecutivo",
+    title: "Menú Ejecutivo",
     description:
-      "Un **plato casero distinto cada jornada**: **rico, abundante y listo rápido** para cortar el día o comer bien sin cocinar.",
+      "Elaboramos un nuevo menú del día a partir de las 11 para que puedas **cortar el día** o **comer algo rico y abundante sin cocinar**.",
     options: [
       {
         id: "salon",
         title: "En Salón",
-        price: 18500,
+        price: 20000,
         badge: "Más completo",
         includes: [
           "Plato casero abundante del día",
@@ -198,7 +198,7 @@ export const SITE_CONFIG = {
       {
         id: "takeaway",
         title: "Take Away",
-        price: 13500,
+        price: 15000,
         badge: "Retiro rápido",
         includes: [
           "Plato casero abundante del día",
@@ -775,7 +775,7 @@ export const SITE_CONFIG = {
     },
     {
       q: "¿Qué incluye el menú del día / menú ejecutivo y cuánto sale?",
-      a: "De lunes a viernes desde las 11 hs sacamos un plato casero distinto, rico y abundante. En salón sale $18.500 (incluye plato del día, bebida y café) y en modalidad Take Away sale $13.500 (incluye plato del día y bebida). También podés pedirlo por delivery desde las 12 hs escribiéndonos por WhatsApp.",
+      a: "De lunes a viernes desde las 11 hs elaboramos un nuevo menú del día, rico y abundante. En salón sale $20.000 (incluye plato del día, bebida y café) y en modalidad Take Away sale $15.000 (incluye plato del día y bebida). También podés pedirlo por delivery desde las 12 hs escribiéndonos por WhatsApp.",
     },
     {
       q: "¿Qué opciones tienen para desayunar o entrenar (Fit)?",
