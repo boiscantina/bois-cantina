@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>BOIS Burgers · Tablero de Promos 2 Dobles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bois-cream: #FEFBE6;
+      --bois-cream-deep: #F6F1D3;
+      --bois-sage: #D8DFA4;
+      --bois-sage-soft: rgba(216, 223, 164, 0.34);
+      --bois-navy: #1B4860;
+      --bois-navy-dark: #123244;
+      --bois-navy-muted: #456A7E;
+      --bois-border: rgba(27, 72, 96, 0.14);
+
+      --tier-opt-bg: #E7F3E8;
+      --tier-opt-text: #1F5E38;
+      --tier-opt-bar: #2F855A;
+
+      --tier-mid-bg: #FDF2DC;
+      --tier-mid-text: #8A520B;
+      --tier-mid-bar: #D69E2E;
+
+      --tier-strong-bg: #FDE8E6;
+      --tier-strong-text: #9B2C2C;
+      --tier-strong-bar: #C53030;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      background: #132C3A;
+      color: var(--bois-navy);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      padding: 28px 16px 56px;
+    }
+
+    .font-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--bois-cream);
+      border-radius: 16px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      border: 1px solid rgba(254, 251, 230, 0.25);
+    }
+
+    /* HEADER */
+    .hero {
+      background: linear-gradient(135deg, var(--bois-navy) 0%, var(--bois-navy-dark) 100%);
+      color: var(--bois-cream);
+      padding: 28px 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "BS";
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 200px;
+      position: absolute;
+      right: 16px;
+      top: -42px;
+      color: rgba(216, 223, 164, 0.06);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bois-sage);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .hero-sub {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: rgba(254, 251, 230, 0.8);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-sage {
+      background: var(--bois-sage);
+      color: var(--bois-navy-dark);
+    }
+    .btn-sage:hover { background: #e3e9b5; }
+
+    .btn-outline {
+      background: rgba(254, 251, 230, 0.1);
+      color: var(--bois-cream);
+      border: 1px solid rgba(254, 251, 230, 0.28);
+    }
+    .btn-outline:hover { background: rgba(254, 251, 230, 0.18); }
+
+    /* KPI STRIP */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-card {
+      background: rgba(254, 251, 230, 0.08);
+      border: 1px solid rgba(254, 251, 230, 0.14);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(254, 251, 230, 0.72);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--bois-cream);
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--bois-sage);
+      margin-top: 2px;
+    }
+
+    /* CONTROLS BAR */
+    .controls {
+      background: var(--bois-cream-deep);
+      border-bottom: 1px solid var(--bois-border);
+      padding: 16px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bois-navy-muted);
+      margin-right: 4px;
+    }
+
+    .price-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid var(--bois-navy);
+      border-radius: 9px;
+      padding: 4px 10px;
+      gap: 4px;
+    }
+
+    .price-input-wrap span {
+      font-weight: 800;
+      color: var(--bois-navy-muted);
+    }
+
+    .price-input-wrap input {
+      border: none;
+      outline: none;
+      width: 82px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--bois-navy);
+      background: transparent;
+    }
+
+    .pill {
+      border: 1px solid var(--bois-border);
+      background: #fff;
+      color: var(--bois-navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--bois-navy);
+    }
+
+    .pill.active {
+      background: var(--bois-navy);
+      color: var(--bois-cream);
+      border-color: var(--bois-navy);
+    }
+
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--bois-navy);
+      background: #fff;
+      border: 1px solid var(--bois-border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.filter-select:focus {
+      border-color: var(--bois-navy);
+    }
+
+    /* MAIN CONTENT */
+    .content {
+      padding: 26px 32px 36px;
+    }
+
+    .tier-section {
+      margin-bottom: 30px;
+    }
+
+    .tier-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .tier-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--bois-border);
+      flex-wrap: wrap;
+    }
+
+    .tier-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tier-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--bois-navy);
+    }
+
+    .tier-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-opt { background: var(--tier-opt-bg); color: var(--tier-opt-text); }
+    .badge-mid { background: var(--tier-mid-bg); color: var(--tier-mid-text); }
+    .badge-strong { background: var(--tier-strong-bg); color: var(--tier-strong-text); }
+
+    .tier-desc {
+      font-size: 13px;
+      color: var(--bois-navy-muted);
+    }
+
+    /* COMBO GRID */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .combo-card {
+      background: #fff;
+      border: 1px solid var(--bois-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      position: relative;
+    }
+
+    .combo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(27, 72, 96, 0.13);
+      border-color: rgba(27, 72, 96, 0.34);
+    }
+
+    .combo-media {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 128px;
+      background: var(--bois-navy-dark);
+      overflow: hidden;
+    }
+
+    .combo-photo {
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .combo-photo:first-child {
+      border-right: 2px solid var(--bois-cream);
+    }
+
+    .combo-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .combo-card:hover .combo-photo img {
+      transform: scale(1.05);
+    }
+
+    .combo-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18, 50, 68, 0.38) 0%, rgba(18, 50, 68, 0) 42%, rgba(18, 50, 68, 0.52) 100%);
+      pointer-events: none;
+    }
+
+    .photo-tag {
+      position: absolute;
+      bottom: 6px;
+      left: 7px;
+      right: 7px;
+      z-index: 2;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--bois-cream);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .combo-photo:last-child .photo-tag {
+      text-align: right;
+    }
+
+    .photo-ref {
+      font-size: 9px;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-left: 3px;
+    }
+
+    .combo-plus-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bois-cream);
+      color: var(--bois-navy);
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      z-index: 3;
+      line-height: 1;
+    }
+
+    .combo-top-overlay {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .combo-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .combo-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--bois-cream);
+      background: rgba(18, 50, 68, 0.82);
+      backdrop-filter: blur(4px);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .combo-off {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .combo-names {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--bois-navy);
+      line-height: 1.25;
+      margin: 2px 0 0;
+    }
+
+    .combo-names .plus {
+      color: var(--bois-navy-muted);
+      font-weight: 600;
+      margin: 0 3px;
+    }
+
+    .combo-breakdown {
+      font-size: 12px;
+      color: var(--bois-navy-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bar-track {
+      height: 6px;
+      background: #EDF1F3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .combo-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed var(--bois-border);
+      gap: 8px;
+    }
+
+    .price-list {
+      font-size: 12px;
+      color: var(--bois-navy-muted);
+      text-decoration: line-through;
+    }
+
+    .price-promo {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--bois-navy);
+      line-height: 1.1;
+    }
+
+    .price-save {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--tier-opt-text);
+    }
+
+    .copy-btn {
+      border: 1px solid var(--bois-border);
+      background: var(--bois-cream);
+      color: var(--bois-navy);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--bois-sage);
+      border-color: transparent;
+    }
+
+    /* MATRIX SECTION */
+    .matrix-box {
+      margin-top: 34px;
+      background: var(--bois-cream-deep);
+      border: 1px solid var(--bois-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .matrix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .matrix-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .burger-chips {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 9px;
+    }
+
+    .burger-chip {
+      background: #fff;
+      border: 1px solid var(--bois-border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .bc-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .bc-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(27, 72, 96, 0.14);
+    }
+
+    .hero-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-logo {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .burger-chip:hover {
+      border-color: var(--bois-navy);
+    }
+
+    .burger-chip.selected {
+      background: var(--bois-navy);
+      color: var(--bois-cream);
+      border-color: var(--bois-navy);
+    }
+
+    .burger-chip.selected .bc-price {
+      color: var(--bois-sage);
+    }
+
+    .burger-chip.selected .bc-count {
+      background: rgba(254, 251, 230, 0.18);
+      color: var(--bois-cream);
+    }
+
+    .bc-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .bc-price {
+      font-size: 11px;
+      color: var(--bois-navy-muted);
+      font-weight: 600;
+    }
+
+    .bc-count {
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--bois-sage-soft);
+      color: var(--bois-navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--bois-navy-muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--bois-navy-dark);
+      color: var(--bois-cream);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .combo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px 8px 36px; }
+      .hero, .controls, .content { padding-left: 16px; padding-right: 16px; }
+      .combo-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 25px; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; border-radius: 0; }
+      .controls, .hero-actions, .copy-btn, .toast { display: none !important; }
+      .combo-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .combo-card { break-inside: avoid; }
+      .combo-media { height: 92px; }
+      .combo-body { padding: 9px 10px 10px; gap: 6px; }
+      .matrix-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <img id="hero-logo" src="/logos/bs-crema.png" alt="BOIS" class="hero-logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='public/logos/bs-crema.png';}else{this.style.display='none';}" />
+          <div>
+            <div class="kicker">BOIS Burgers · Control de Promos &amp; Márgenes</div>
+            <h1>2 Dobles x <span id="hero-price" class="tabular">$35.000</span></h1>
+            <p class="hero-sub">
+              Rotación completa de las 13 burgers dobles de la carta nueva, ordenadas de mayor a menor margen. Todas incluyen papas fritas.
+            </p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-sage" onclick="window.print()">Imprimir / PDF</button>
+          <button class="btn btn-outline" onclick="resetFilters()">Limpiar filtros</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Combos activos</div>
+          <div class="kpi-value tabular" id="kpi-count">21</div>
+          <div class="kpi-note">13 de 13 dobles cubiertas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Descuento promedio</div>
+          <div class="kpi-value tabular" id="kpi-avg-off">13,5%</div>
+          <div class="kpi-note tabular" id="kpi-range-off">Rango: 11,6% – 16,9%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ahorro cliente promedio</div>
+          <div class="kpi-value tabular" id="kpi-avg-save">$5.495</div>
+          <div class="kpi-note tabular" id="kpi-range-save">De $4.600 a $7.100</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ticket lista promedio</div>
+          <div class="kpi-value tabular" id="kpi-avg-list">$40.495</div>
+          <div class="kpi-note">Precios carta vigente</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTROLS -->
+    <section class="controls">
+      <div class="control-group">
+        <span class="control-label">Simular precio:</span>
+        <div class="price-input-wrap">
+          <span>$</span>
+          <input type="number" id="promo-price-input" value="35000" step="500" min="20000" max="50000" class="tabular" />
+        </div>
+        <button class="pill" onclick="setPromoPrice(34000)">$34.000</button>
+        <button class="pill active" id="preset-35000" onclick="setPromoPrice(35000)">$35.000</button>
+        <button class="pill" onclick="setPromoPrice(36000)">$36.000</button>
+        <button class="pill" onclick="setPromoPrice(37000)">$37.000</button>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Bloque:</span>
+        <button class="pill tier-filter active" data-tier="all" onclick="setTier('all', this)">Todos (21)</button>
+        <button class="pill tier-filter" data-tier="opt" onclick="setTier('opt', this)">Óptimo (15)</button>
+        <button class="pill tier-filter" data-tier="mid" onclick="setTier('mid', this)">Medio (4)</button>
+        <button class="pill tier-filter" data-tier="strong" onclick="setTier('strong', this)">Fuerte (2)</button>
+        <select id="burger-select" class="filter-select" onchange="setBurgerFilter(this.value)">
+          <option value="all">Todas las burgers (13)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <div id="sections-container"></div>
+
+      <!-- ROTATION MATRIX -->
+      <section class="matrix-box">
+        <div class="matrix-header">
+          <h2 class="matrix-title">Rotación de las 13 Dobles en carta</h2>
+          <span class="tier-desc">Hacé clic en una burger para ver en qué promos aparece</span>
+        </div>
+        <div class="burger-chips" id="burger-matrix"></div>
+        <p class="tier-desc" style="margin: 12px 0 0; font-size: 11.5px;">
+          * <strong>Dirty Jam</strong> y <strong>Argenbois</strong> usan imagen de referencia (<code>bacon-jam.jpg</code> y <code>burger-de-la-semana.jpg</code>) hasta sumar sus fotos propias en <code>public/images/burgers/</code>.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <script>
+    const IMG_BASE = location.protocol === 'file:' ? 'public/images/burgers/' : '/images/burgers/';
+
+    const BURGERS = {
+      'Cheeseburger': { price: 19800, img: IMG_BASE + 'cheeseburger.jpg' },
+      'Onion BS':     { price: 19800, img: IMG_BASE + 'onion-bs.jpg' },
+      'Tasty Bites':  { price: 20200, img: IMG_BASE + 'tasty-bites.jpg' },
+      'Classic BS':   { price: 20200, img: IMG_BASE + 'classic-bs.jpg' },
+      'Big BS':       { price: 20200, img: IMG_BASE + 'big-bs.jpg' },
+      'Bacon BBQ':    { price: 20200, img: IMG_BASE + 'bacon-bbq.jpg' },
+      'Bacon Jam':    { price: 20300, img: IMG_BASE + 'bacon-jam.jpg' },
+      'MVP':          { price: 20300, img: IMG_BASE + 'mvp.jpg' },
+      'Dirty Jam':    { price: 20300, img: IMG_BASE + 'bacon-jam.jpg', ref: true },
+      'Crossover':    { price: 20500, img: IMG_BASE + 'crossover.jpg' },
+      'Mex Bois':     { price: 20500, img: IMG_BASE + 'mex-bois.jpg' },
+      'Final Four':   { price: 22300, img: IMG_BASE + 'final-four.jpg' },
+      'Argenbois':    { price: 22300, img: IMG_BASE + 'burger-de-la-semana.jpg', ref: true }
+    };
+
+    const COMBOS = [
+      // Margen óptimo (1-15)
+      { id: 1,  a: 'Cheeseburger', b: 'Onion BS',     tier: 'opt' },
+      { id: 2,  a: 'Tasty Bites',  b: 'Cheeseburger', tier: 'opt' },
+      { id: 3,  a: 'Classic BS',   b: 'Onion BS',     tier: 'opt' },
+      { id: 4,  a: 'Big BS',       b: 'Cheeseburger', tier: 'opt' },
+      { id: 5,  a: 'Bacon BBQ',    b: 'Onion BS',     tier: 'opt' },
+      { id: 6,  a: 'Bacon Jam',    b: 'Cheeseburger', tier: 'opt' },
+      { id: 7,  a: 'MVP',          b: 'Onion BS',     tier: 'opt' },
+      { id: 8,  a: 'Dirty Jam',    b: 'Cheeseburger', tier: 'opt' },
+      { id: 9,  a: 'Crossover',    b: 'Onion BS',     tier: 'opt' },
+      { id: 10, a: 'Mex Bois',     b: 'Cheeseburger', tier: 'opt' },
+      { id: 11, a: 'Classic BS',   b: 'Big BS',       tier: 'opt' },
+      { id: 12, a: 'Tasty Bites',  b: 'Bacon BBQ',    tier: 'opt' },
+      { id: 13, a: 'Bacon Jam',    b: 'Big BS',       tier: 'opt' },
+      { id: 14, a: 'MVP',          b: 'Classic BS',   tier: 'opt' },
+      { id: 15, a: 'Dirty Jam',    b: 'Bacon BBQ',    tier: 'opt' },
+      // Margen medio (16-19)
+      { id: 16, a: 'Crossover',    b: 'Classic BS',   tier: 'mid' },
+      { id: 17, a: 'Mex Bois',     b: 'Big BS',       tier: 'mid' },
+      { id: 18, a: 'Crossover',    b: 'Bacon Jam',    tier: 'mid' },
+      { id: 19, a: 'Mex Bois',     b: 'MVP',          tier: 'mid' },
+      // Promo fuerte (20-21)
+      { id: 20, a: 'Final Four',   b: 'Cheeseburger', tier: 'strong' },
+      { id: 21, a: 'Argenbois',    b: 'Onion BS',     tier: 'strong' }
+    ];
+
+    const TIERS = {
+      opt: {
+        title: 'Margen óptimo',
+        badgeClass: 'badge-opt',
+        barColor: 'var(--tier-opt-bar)',
+        desc: 'Ideales para rotación habitual diaria'
+      },
+      mid: {
+        title: 'Margen medio',
+        badgeClass: 'badge-mid',
+        barColor: 'var(--tier-mid-bar)',
+        desc: 'Combinaciones de alto valor percibido sin tocar las 2 más caras'
+      },
+      strong: {
+        title: 'Solo días de promo fuerte',
+        badgeClass: 'badge-strong',
+        barColor: 'var(--tier-strong-bar)',
+        desc: 'Para rotar Final Four y Argenbois en días de empuje'
+      }
+    };
+
+    let state = {
+      promoPrice: 35000,
+      tier: 'all',
+      burger: 'all'
+    };
+
+    const fmtARS = (n) => '$' + Math.round(n).toLocaleString('es-AR');
+    const fmtPct = (n) => n.toFixed(1).replace('.', ',') + '%';
+
+    function initSelect() {
+      const sel = document.getElementById('burger-select');
+      Object.entries(BURGERS).forEach(([name, data]) => {
+        const opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = `${name} (${fmtARS(data.price)})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setPromoPrice(val) {
+      const num = Math.max(10000, parseInt(val, 10) || 35000);
+      state.promoPrice = num;
+      document.getElementById('promo-price-input').value = num;
+
+      document.querySelectorAll('.controls .control-group:first-child .pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.textContent.replace(/\D/g, '') === String(num));
+      });
+      render();
+    }
+
+    function setTier(tier, el) {
+      state.tier = tier;
+      document.querySelectorAll('.tier-filter').forEach((b) => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      render();
+    }
+
+    function setBurgerFilter(burger) {
+      state.burger = burger;
+      document.getElementById('burger-select').value = burger;
+      render();
+    }
+
+    function resetFilters() {
+      state.tier = 'all';
+      state.burger = 'all';
+      document.querySelectorAll('.tier-filter').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tier === 'all');
+      });
+      document.getElementById('burger-select').value = 'all';
+      setPromoPrice(35000);
+    }
+
+    function copyCombo(id) {
+      const c = COMBOS.find((x) => x.id === id);
+      const list = BURGERS[c.a].price + BURGERS[c.b].price;
+      const off = ((list - state.promoPrice) / list) * 100;
+      const text = `🍔 PROMO BOIS · 2 Dobles x ${fmtARS(state.promoPrice)}\n${c.a} + ${c.b} (con papas)\nPrecio regular: ${fmtARS(list)} · ${fmtPct(off)} OFF`;
+      navigator.clipboard?.writeText(text).then(() => showToast(`Copiado: ${c.a} + ${c.b}`));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function render() {
+      const promo = state.promoPrice;
+      document.getElementById('hero-price').textContent = fmtARS(promo);
+
+      const enriched = COMBOS.map((c) => {
+        const list = BURGERS[c.a].price + BURGERS[c.b].price;
+        const save = list - promo;
+        const off = (save / list) * 100;
+        return { ...c, list, save, off };
+      });
+
+      const filtered = enriched.filter((c) => {
+        if (state.tier !== 'all' && c.tier !== state.tier) return false;
+        if (state.burger !== 'all' && c.a !== state.burger && c.b !== state.burger) return false;
+        return true;
+      });
+
+      // KPIs (sobre combos visibles o total si está vacío)
+      const kpiSet = filtered.length ? filtered : enriched;
+      const avgOff = kpiSet.reduce((s, x) => s + x.off, 0) / kpiSet.length;
+      const minOff = Math.min(...kpiSet.map((x) => x.off));
+      const maxOff = Math.max(...kpiSet.map((x) => x.off));
+      const avgSave = kpiSet.reduce((s, x) => s + x.save, 0) / kpiSet.length;
+      const minSave = Math.min(...kpiSet.map((x) => x.save));
+      const maxSave = Math.max(...kpiSet.map((x) => x.save));
+      const avgList = kpiSet.reduce((s, x) => s + x.list, 0) / kpiSet.length;
+
+      document.getElementById('kpi-count').textContent = filtered.length;
+      document.getElementById('kpi-avg-off').textContent = fmtPct(avgOff);
+      document.getElementById('kpi-range-off').textContent = `Rango: ${fmtPct(minOff)} – ${fmtPct(maxOff)}`;
+      document.getElementById('kpi-avg-save').textContent = fmtARS(avgSave);
+      document.getElementById('kpi-range-save').textContent = `De ${fmtARS(minSave)} a ${fmtARS(maxSave)}`;
+      document.getElementById('kpi-avg-list').textContent = fmtARS(avgList);
+
+      // Render sections
+      const container = document.getElementById('sections-container');
+      container.innerHTML = '';
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No hay combos que coincidan con ese filtro.</div>`;
+      } else {
+        ['opt', 'mid', 'strong'].forEach((tierKey) => {
+          const items = filtered.filter((x) => x.tier === tierKey);
+          if (!items.length) return;
+
+          const meta = TIERS[tierKey];
+          const tMin = Math.min(...items.map((x) => x.off));
+          const tMax = Math.max(...items.map((x) => x.off));
+          const rangeLabel = tMin === tMax ? `${fmtPct(tMin)} OFF` : `${fmtPct(tMin)} – ${fmtPct(tMax)} OFF`;
+
+          const sec = document.createElement('section');
+          sec.className = 'tier-section';
+          sec.innerHTML = `
+            <div class="tier-header">
+              <div class="tier-title-wrap">
+                <h2 class="tier-title">${meta.title}</h2>
+                <span class="tier-badge ${meta.badgeClass} tabular">${rangeLabel} · ${items.length}</span>
+              </div>
+              <span class="tier-desc">${meta.desc}</span>
+            </div>
+            <div class="combo-grid">
+              ${items.map((c) => {
+                const barWidth = Math.max(8, Math.min(100, (c.off / 22) * 100));
+                const saveText = c.save >= 0 ? `Ahorro ${fmtARS(c.save)}` : `Sobreprecio ${fmtARS(Math.abs(c.save))}`;
+                const bA = BURGERS[c.a];
+                const bB = BURGERS[c.b];
+                return `
+                  <article class="combo-card">
+                    <div class="combo-media">
+                      <div class="combo-top-overlay">
+                        <span class="combo-num tabular">#${String(c.id).padStart(2, '0')}</span>
+                        <span class="combo-off ${meta.badgeClass} tabular">${fmtPct(c.off)} OFF</span>
+                      </div>
+                      <div class="combo-photo">
+                        <img src="${bA.img}" alt="${c.a}" loading="lazy" />
+                        <span class="photo-tag">${c.a}${bA.ref ? '<span class="photo-ref">*</span>' : ''}</span>
+                      </div>
+                      <div class="combo-photo">
+                        <img src="${bB.img}" alt="${c.b}" loading="lazy" />
+                        <span class="photo-tag">${c.b}${bB.ref ? '<span class="photo-ref">*</span>' : ''}</span>
+                      </div>
+                      <div class="combo-plus-badge">+</div>
+                    </div>
+                    <div class="combo-body">
+                      <div>
+                        <div class="combo-names">${c.a}<span class="plus">+</span>${c.b}</div>
+                        <div class="combo-breakdown tabular">
+                          <span>${fmtARS(bA.price)} + ${fmtARS(bB.price)}</span>
+                          <span>Lista: ${fmtARS(c.list)}</span>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="bar-track" style="margin-bottom: 10px;">
+                          <div class="bar-fill" style="width:${barWidth}%; background:${meta.barColor};"></div>
+                        </div>
+                        <div class="combo-footer">
+                          <div>
+                            <div class="price-list tabular">${fmtARS(c.list)}</div>
+                            <div class="price-promo tabular">${fmtARS(promo)}</div>
+                            <div class="price-save tabular">${saveText}</div>
+                          </div>
+                          <button class="copy-btn" onclick="copyCombo(${c.id})" title="Copiar texto para WhatsApp / IG">Copiar</button>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `;
+          container.appendChild(sec);
+        });
+      }
+
+      // Render rotation matrix
+      const matrix = document.getElementById('burger-matrix');
+      matrix.innerHTML = '';
+      Object.entries(BURGERS).forEach(([name, data]) => {
+        const count = COMBOS.filter((c) => c.a === name || c.b === name).length;
+        const chip = document.createElement('div');
+        chip.className = 'burger-chip' + (state.burger === name ? ' selected' : '');
+        chip.onclick = () => setBurgerFilter(state.burger === name ? 'all' : name);
+        chip.innerHTML = `
+          <div class="bc-left">
+            <img src="${data.img}" alt="${name}" class="bc-thumb" loading="lazy" />
+            <div>
+              <div class="bc-name">${name}${data.ref ? ' *' : ''}</div>
+              <div class="bc-price tabular">${fmtARS(data.price)}</div>
+            </div>
+          </div>
+          <span class="bc-count tabular">${count} ${count === 1 ? 'promo' : 'promos'}</span>
+        `;
+        matrix.appendChild(chip);
+      });
+    }
+
+    document.getElementById('promo-price-input').addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      if (val >= 10000) {
+        state.promoPrice = val;
+        document.querySelectorAll('.controls .control-group:first-child .pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.textContent.replace(/\D/g, '') === String(val));
+        });
+        render();
+      }
+    });
+
+    initSelect();
+    render();
+  </script>
+</body>
+</html>
