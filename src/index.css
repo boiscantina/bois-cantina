@@ -13653,36 +13653,90 @@ body {
 }
 
 .drawer-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 14px 18px 14px;
   background: #FEFBE6;
   border-bottom: 1.5px solid #1B4860;
   color: #1B4860;
 }
 
+.drawer-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dotted rgba(27, 72, 96, 0.24);
+}
+
+.drawer-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
 .drawer-brand-logo {
-  height: 42px;
+  height: 30px;
   width: auto;
+  flex-shrink: 0;
+}
+
+.drawer-brand-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(27, 72, 96, 0.22);
+  flex-shrink: 0;
+}
+
+.drawer-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .drawer-title {
   color: #1B4860;
   font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.12;
+  margin: 0;
 }
 
 .drawer-location-kicker {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: #4A6D80;
-  line-height: 1.25;
-  margin-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #355d73;
+  line-height: 1.28;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.drawer-location-pin {
+  flex-shrink: 0;
+  color: #1B4860;
+  opacity: 0.78;
 }
 
 .drawer-subtitle {
   color: #355d73;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  margin: 0;
 }
 
 .btn-drawer-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
   background: rgba(27, 72, 96, 0.08);
   border: 1px solid rgba(27, 72, 96, 0.22);
   color: #1B4860;
@@ -14125,20 +14179,34 @@ body {
 
 /* Modal de foto ampliada + configurador completo de burger en versión clara editorial */
 .drawer-photo-modal-card {
-  width: min(94vw, 460px);
+  width: min(94vw, 440px);
   max-height: 94dvh;
   overflow-y: auto;
   background: #FEFBE6;
   border: 1.5px solid #1B4860;
 }
 
-.drawer-photo-modal-img {
+.drawer-photo-modal-media {
   width: 100%;
-  height: 220px;
-  max-height: 30dvh;
-  object-fit: cover;
-  object-position: center 72%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 14px 10px;
+  background: #f2efd8;
   flex-shrink: 0;
+}
+
+.drawer-photo-modal-img {
+  width: min(100%, 272px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-height: 36dvh;
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: 14px;
+  border: 1px solid rgba(27, 72, 96, 0.16);
+  box-shadow: 0 8px 20px rgba(27, 72, 96, 0.12);
+  display: block;
 }
 
 @media (max-width: 560px) {
@@ -14152,45 +14220,66 @@ body {
     border-radius: 16px;
   }
 
+  .drawer-photo-modal-media {
+    padding: 10px 10px 8px;
+  }
+
   .drawer-photo-modal-img {
-    height: 148px;
-    max-height: 23dvh;
+    width: auto;
+    height: clamp(168px, 31dvh, 224px);
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    border-radius: 12px;
   }
 
   .drawer-photo-modal-caption {
-    padding: 11px 14px 12px;
+    padding: 10px 12px 12px;
     gap: 6px;
   }
 
   .drawer-photo-modal-caption h3 {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
 
   .drawer-photo-modal-caption p {
-    font-size: 0.78rem;
-    line-height: 1.32;
+    font-size: 0.75rem;
+    line-height: 1.3;
   }
 
   .drawer-photo-modal-config {
-    gap: 9px;
-    padding-top: 8px;
+    gap: 8px;
+    padding-top: 7px;
   }
 
   .drawer-photo-modal-group {
-    gap: 5px;
+    gap: 4px;
   }
 
   .drawer-photo-modal-label {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
   }
 
   .drawer-photo-modal-extras-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 5px;
   }
 
   .drawer-modal-extra-chip {
-    padding: 6px 8px;
-    font-size: 0.74rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1px;
+    padding: 5px 4px;
+    font-size: 0.71rem;
+    line-height: 1.15;
+    border-radius: 8px;
+  }
+
+  .drawer-modal-extra-chip .extra-chip-price {
+    font-size: 0.64rem;
+    opacity: 0.85;
   }
 
   .drawer-modal-qty-stepper {
@@ -14380,6 +14469,111 @@ body {
 .drawer-modal-cart-status strong {
   color: #1B4860;
   font-weight: 800;
+}
+
+/* Stepper (- 1 +) + Agregar en cada tarjeta de "Armar tu pedido" */
+.drawer-card-action-row {
+  gap: 8px;
+}
+
+.drawer-card-qty-picker {
+  padding: 3px 5px;
+  gap: 4px;
+  border-radius: 10px;
+}
+
+.drawer-card-qty-picker .btn-drawer-modal-qty {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.drawer-card-qty-picker .drawer-modal-qty-val {
+  min-width: 20px;
+  font-size: 0.9rem;
+}
+
+.btn-drawer-card-add {
+  padding: 10px 12px;
+  font-size: 0.86rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-drawer-card-add.is-added {
+  background: #14532d;
+  border-color: #14532d;
+  color: #FEFBE6;
+}
+
+.drawer-card-in-cart-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(216, 223, 164, 0.44);
+  border: 1px solid rgba(27, 72, 96, 0.22);
+  font-size: 0.76rem;
+  color: #1B4860;
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer-card-in-cart-info strong {
+  color: #1B4860;
+  font-weight: 800;
+}
+
+.btn-drawer-card-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(27, 72, 96, 0.24);
+  background: #FFFFFF;
+  color: #1B4860;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-drawer-card-remove:hover {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+@media (max-width: 480px) {
+  .drawer-header {
+    padding: 12px 14px 12px;
+    gap: 8px;
+  }
+
+  .drawer-header-top {
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+
+  .drawer-brand-logo {
+    height: 26px;
+  }
+
+  .drawer-location-kicker {
+    font-size: 0.64rem;
+  }
+
+  .drawer-title {
+    font-size: 1.32rem;
+  }
+
+  .drawer-subtitle {
+    font-size: 0.78rem;
+  }
 }
 
 /* Aviso automático de horario especial (24 y 25 de diciembre) */

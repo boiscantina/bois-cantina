@@ -78,7 +78,17 @@ export default function BurgerMenuDrawer({
   const [zoomedBurger, setZoomedBurger] = useState(null);
   const [modalExtras, setModalExtras] = useState([]);
   const [modalQty, setModalQty] = useState(1);
+  const [cardDraftQtys, setCardDraftQtys] = useState({});
   const allExtras = SITE_CONFIG.burgerExtras || [];
+
+  const getDraftQty = (burgerId) => Math.max(1, cardDraftQtys[burgerId] || 1);
+
+  const changeDraftQty = (burgerId, delta) => {
+    setCardDraftQtys((prev) => ({
+      ...prev,
+      [burgerId]: Math.max(1, (prev[burgerId] || 1) + delta),
+    }));
+  };
 
   const openBurgerModal = (burgerObj, fallbackObj = null) => {
     setModalExtras([]);
@@ -367,8 +377,9 @@ export default function BurgerMenuDrawer({
     );
   };
 
-  const addToCart = (burger) => {
+  const addToCart = (burger, qty = 1) => {
     setActiveBurgerId(burger.id);
+    const addCount = Math.max(1, Number(qty) || 1);
     const size = selectedSizes[burger.id] || burger.defaultSize || Object.keys(burger.prices)[0];
     const basePrice = burger.prices[size];
     const price = basePrice;
@@ -376,14 +387,14 @@ export default function BurgerMenuDrawer({
 
     trackEvent('add_to_cart', {
       currency: 'ARS',
-      value: price,
+      value: price * addCount,
       items: [
         {
           item_id: burger.id,
           item_name: burger.name,
           item_variant: size,
           price,
-          quantity: 1,
+          quantity: addCount,
         },
       ],
     });
@@ -394,7 +405,7 @@ export default function BurgerMenuDrawer({
         const updated = [...prev];
         updated[existingIndex] = {
           ...updated[existingIndex],
-          quantity: updated[existingIndex].quantity + 1,
+          quantity: updated[existingIndex].quantity + addCount,
         };
         return updated;
       }
@@ -408,18 +419,24 @@ export default function BurgerMenuDrawer({
           basePrice,
           extras: [],
           price,
-          quantity: 1,
+          quantity: addCount,
           image: burger.image,
           note: '',
         },
       ];
     });
 
+    setCardDraftQtys((prev) => ({
+      ...prev,
+      [burger.id]: 1,
+    }));
+
     // Feedback visual
     setAddedAnimationId(burger.id);
     if (onItemAdded) {
       const sizeLabel = size.charAt(0).toUpperCase() + size.slice(1);
-      onItemAdded(`¡Sumaste ${burger.name} ${sizeLabel}!`);
+      const qtyPrefix = addCount > 1 ? `${addCount}x ` : '';
+      onItemAdded(`¡Sumaste ${qtyPrefix}${burger.name} ${sizeLabel}!`);
     }
     setTimeout(() => {
       setAddedAnimationId(null);
@@ -556,41 +573,46 @@ export default function BurgerMenuDrawer({
       >
         {/* CABECERA DEL MENÚ LATERAL (SE ADAPTA AL PASO 1 O PASO 2) */}
         <header className="drawer-header">
-          <div className="drawer-header-brand">
-            <img
-              src={SITE_CONFIG.logos.monogramBlue}
-              alt="BOIS"
-              className="drawer-brand-logo"
-            />
-            <div className="drawer-header-info">
+          <div className="drawer-header-top">
+            <div className="drawer-header-brand">
+              <img
+                src={SITE_CONFIG.logos.monogramBlue}
+                alt="BOIS"
+                className="drawer-brand-logo"
+              />
+              <span className="drawer-brand-divider" aria-hidden="true" />
               <span className="drawer-location-kicker">
-                Tucumán esquina Castelli - Mar del Plata - Argentina
+                <MapPin size={12} className="drawer-location-pin" aria-hidden="true" />
+                <span>Tucumán esquina Castelli - Mar del Plata</span>
               </span>
-              {step === 'checkout' ? (
-                <>
-                  <h2 className="drawer-title">Confirmar tu pedido</h2>
-                  <p className="drawer-subtitle">
-                    Entrega, forma de pago y envío por WhatsApp
-                  </p>
-                </>
-              ) : (
-                <>
-                  <h2 className="drawer-title">Armar tu pedido</h2>
-                  <p className="drawer-subtitle">
-                    Todas nuestras burgers salen con papas
-                  </p>
-                </>
-              )}
             </div>
+            <button
+              type="button"
+              className="btn-drawer-close"
+              onClick={onClose}
+              aria-label="Cerrar menú"
+            >
+              <X size={19} />
+            </button>
           </div>
-          <button
-            type="button"
-            className="btn-drawer-close"
-            onClick={onClose}
-            aria-label="Cerrar menú"
-          >
-            <X size={20} />
-          </button>
+
+          <div className="drawer-header-info">
+            {step === 'checkout' ? (
+              <>
+                <h2 className="drawer-title">Confirmar tu pedido</h2>
+                <p className="drawer-subtitle">
+                  Entrega, forma de pago y envío por WhatsApp
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="drawer-title">Armar tu pedido</h2>
+                <p className="drawer-subtitle">
+                  Todas nuestras burgers salen con papas
+                </p>
+              </>
+            )}
+          </div>
         </header>
 
         {/* PASO 1: CARTA COMPLETA SIN OBSTRUCCIONES */}
@@ -657,9 +679,15 @@ export default function BurgerMenuDrawer({
                     (i) => !i.isPromo && i.burgerId === burger.id && i.size === currentSize
                   );
                   const cardQty = matchingItemsForSize.reduce((sum, i) => sum + i.quantity, 0);
+                  const cardSubtotal = matchingItemsForSize.reduce(
+                    (sum, i) => sum + i.price * i.quantity,
+                    0
+                  );
                   const itemToDecrement =
                     matchingItemsForSize.find((i) => i.key === itemKey) ||
                     matchingItemsForSize[matchingItemsForSize.length - 1];
+                  const draftQty = getDraftQty(burger.id);
+                  const draftTotal = (burger.prices[currentSize] || 0) * draftQty;
                   const isAdded = addedAnimationId === burger.id;
 
                   return (
@@ -732,53 +760,72 @@ export default function BurgerMenuDrawer({
                           })}
                         </div>
 
-                        {cardQty > 0 && itemToDecrement ? (
+                        <div
+                          className="drawer-modal-action-row drawer-card-action-row"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <div
-                            className="drawer-card-qty-stepper"
-                            onClick={(e) => e.stopPropagation()}
-                            aria-label={`Cantidad de ${burger.name} ${currentSize}`}
+                            className="drawer-modal-qty-stepper drawer-card-qty-picker"
+                            aria-label={`Cantidad a agregar de ${burger.name} ${currentSize}`}
                           >
                             <button
                               type="button"
-                              className="btn-drawer-stepper"
-                              onClick={() => updateQuantity(itemToDecrement.key, -1)}
-                              aria-label="Quitar una unidad"
+                              className="btn-drawer-modal-qty"
+                              onClick={() => changeDraftQty(burger.id, -1)}
+                              disabled={draftQty <= 1}
+                              aria-label="Restar unidad"
                             >
-                              {cardQty === 1 ? <Trash2 size={15} /> : <Minus size={15} />}
+                              <Minus size={14} />
                             </button>
-                            <span className="drawer-stepper-status">
-                              <strong>{cardQty}</strong> en tu pedido
-                            </span>
+                            <span className="drawer-modal-qty-val">{draftQty}</span>
                             <button
                               type="button"
-                              className="btn-drawer-stepper is-plus"
-                              onClick={() => addToCart(burger)}
-                              aria-label="Sumar otra unidad"
+                              className="btn-drawer-modal-qty"
+                              onClick={() => changeDraftQty(burger.id, 1)}
+                              aria-label="Sumar unidad"
                             >
-                              <Plus size={15} />
+                              <Plus size={14} />
                             </button>
                           </div>
-                        ) : (
+
                           <button
                             type="button"
-                            className={`btn-drawer-add ${isAdded ? 'is-added' : ''}`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              addToCart(burger);
-                            }}
+                            className={`btn-drawer-modal-add btn-drawer-card-add ${isAdded ? 'is-added' : ''}`}
+                            onClick={() => addToCart(burger, draftQty)}
                           >
                             {isAdded ? (
                               <>
                                 <Check size={16} />
-                                <span>¡Agregada al pedido!</span>
+                                <span>¡Agregada!</span>
                               </>
                             ) : (
                               <>
                                 <Plus size={16} />
-                                <span>Agregar al pedido</span>
+                                <span>Agregar · ${draftTotal.toLocaleString('es-AR')}</span>
                               </>
                             )}
                           </button>
+                        </div>
+
+                        {cardQty > 0 && itemToDecrement && (
+                          <div
+                            className="drawer-card-in-cart-bar"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <span className="drawer-card-in-cart-info">
+                              🍔 <strong>{cardQty}</strong> en tu pedido ·{' '}
+                              <strong>${cardSubtotal.toLocaleString('es-AR')}</strong>
+                            </span>
+                            <button
+                              type="button"
+                              className="btn-drawer-card-remove"
+                              onClick={() => updateQuantity(itemToDecrement.key, -1)}
+                              aria-label={`Quitar una ${burger.name} ${currentSize}`}
+                            >
+                              {cardQty === 1 ? <Trash2 size={13} /> : <Minus size={13} />}
+                              <span>{cardQty === 1 ? 'Quitar' : 'Quitar 1'}</span>
+                            </button>
+                          </div>
                         )}
                       </div>
                     </article>
@@ -1217,11 +1264,13 @@ export default function BurgerMenuDrawer({
                 <X size={20} />
               </button>
 
-              <img
-                src={zoomedBurger.image}
-                alt={zoomedBurger.name}
-                className="drawer-photo-modal-img"
-              />
+              <div className="drawer-photo-modal-media">
+                <img
+                  src={zoomedBurger.image}
+                  alt={zoomedBurger.name}
+                  className="drawer-photo-modal-img"
+                />
+              </div>
 
               <div className="drawer-photo-modal-caption">
                 <div className="drawer-photo-modal-head">
