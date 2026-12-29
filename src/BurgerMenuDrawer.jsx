@@ -801,7 +801,7 @@ export default function BurgerMenuDrawer({
                             ) : (
                               <>
                                 <Plus size={16} />
-                                <span>Agregar · ${draftTotal.toLocaleString('es-AR')}</span>
+                                <span>Agregar al pedido</span>
                               </>
                             )}
                           </button>
@@ -1370,9 +1370,7 @@ export default function BurgerMenuDrawer({
                         }
                       >
                         <Plus size={17} />
-                        <span>
-                          Agregar · ${(modalFinalPrice * modalQty).toLocaleString('es-AR')}
-                        </span>
+                        <span>Agregar al pedido</span>
                       </button>
                     </div>
 
