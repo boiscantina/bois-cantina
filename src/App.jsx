@@ -730,8 +730,8 @@ export default function App() {
         <div className="container top-bar-inner">
           <a href="#" className="brand-logo" aria-label={SITE_CONFIG.brandName}>
             <img
-              src={SITE_CONFIG.logos.fullBlue}
-              alt="BOIS café & cantina"
+              src={SITE_CONFIG.logos.monogramBlue}
+              alt="BS Monograma BOIS"
               className="navbar-logo-img"
             />
           </a>

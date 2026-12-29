@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
   logos: {
     fullBlue: "/logos/bois-azul.png",
     fullCream: "/logos/bois-crema.png",
-    monogramBlue: "/logos/bs-azul.png",
+    monogramBlue: "/logos/bs-azul-verde.png",
     monogramCream: "/logos/bs-crema.png",
   },
 
@@ -440,7 +440,7 @@ export const SITE_CONFIG = {
     {
       id: "tasty-bites",
       name: "Tasty Bites",
-      ingredientsSuffix: "salsa de crema ahumada, queso cheddar fundido, lechuga fresca y tomate.",
+      ingredientsSuffix: "salsa de crema ahumada, queso cheddar fundido, cebolla picada, lechuga fresca y tomate.",
       badge: "★ NUEVA · Ahumada y cremosa",
       isNew: true,
       recommendedExtra: "bacon",
