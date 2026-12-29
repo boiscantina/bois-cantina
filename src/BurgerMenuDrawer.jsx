@@ -200,13 +200,16 @@ export default function BurgerMenuDrawer({
 
   const addPromoToCart = (promo) => {
     const itemKey = promo.id;
+    const promoDisplayName = promo.messageLabel
+      ? `${promo.messageLabel}: ${promo.name}`
+      : `Promo: ${promo.name}`;
     trackEvent('add_to_cart', {
       currency: 'ARS',
       value: promo.price,
       items: [
         {
           item_id: promo.id,
-          item_name: `Promo: ${promo.name}`,
+          item_name: promoDisplayName,
           item_variant: promo.subtitle,
           price: promo.price,
           quantity: 1,
@@ -229,7 +232,7 @@ export default function BurgerMenuDrawer({
         {
           key: itemKey,
           burgerId: promo.id,
-          name: `Promo: ${promo.name}`,
+          name: promoDisplayName,
           size: '2 dobles',
           basePrice: promo.price,
           extras: [],
@@ -477,7 +480,14 @@ export default function BurgerMenuDrawer({
     cart.forEach((item) => {
       const sizeLabel = item.size.charAt(0).toUpperCase() + item.size.slice(1);
       const itemIcon = item.isPromo ? '🔥' : '🍔';
-      msg += `${itemIcon} ${item.quantity}x ${item.name} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
+      const promoConfig = item.isPromo
+        ? todayPromos.find((p) => p.id === item.burgerId)
+        : null;
+      const itemDisplayName =
+        promoConfig && promoConfig.messageLabel
+          ? `${promoConfig.messageLabel}: ${promoConfig.name}`
+          : item.name;
+      msg += `${itemIcon} ${item.quantity}x ${itemDisplayName} (${sizeLabel}) — $${(item.price * item.quantity).toLocaleString('es-AR')}\n`;
       if (item.isPromo && item.promoExtras) {
         item.promoExtras.forEach((bExtras, bIdx) => {
           if (bExtras && bExtras.length > 0) {
@@ -629,7 +639,7 @@ export default function BurgerMenuDrawer({
               {todayPromos.length > 0 && (
                 <div className="drawer-daily-promo-box">
                   <div className="drawer-daily-promo-head">
-                    <span>🔥 PROMO DE HOY · {todayDayLabel.toUpperCase()}</span>
+                    <span>🔥 {todayPromos.length > 1 ? 'PROMOS DE HOY' : 'PROMO DE HOY'} · {todayDayLabel.toUpperCase()}</span>
                     <small>Take Away &amp; Delivery</small>
                   </div>
                   {todayPromos.map((promo) => {
@@ -637,7 +647,14 @@ export default function BurgerMenuDrawer({
                     return (
                       <div key={promo.id} className="drawer-daily-promo-row">
                         <div className="drawer-daily-promo-text">
-                          <strong>{promo.name}</strong>
+                          <div className="drawer-daily-promo-title-row">
+                            <strong>{promo.name}</strong>
+                            {promo.badge && (
+                              <span className="drawer-daily-promo-badge">
+                                {promo.badge}
+                              </span>
+                            )}
+                          </div>
                           <span>
                             {promo.regularPrice && (
                               <s>{promo.regularPrice.toLocaleString('es-AR')}</s>

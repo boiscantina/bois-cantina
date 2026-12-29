@@ -1,7 +1,7 @@
 // ============================================================================
 // CONFIGURACIÓN EDITABLE DE LA LANDING PAGE (BOIS — CAFÉ & CANTINA · MAR DEL PLATA)
 // Optimizada con Copywriting de Conversión + SEO Local + GEO (4.9★ · +289 reseñas)
-// Colores oficiales de marca: Azul BOIS (#1A4861), Salvia (#D9DFA5), Crema (#FCFBE4)
+// Colores oficiales de marca: Azul Petróleo (#1B4860), Verde Salvia Claro (#D8DFA4), Verde Grisáceo (#93A28E), Crema Cálido (#FEFBE6), Crema Salvia (#ECEFD6)
 // ============================================================================
 
 export const SITE_CONFIG = {
@@ -20,9 +20,10 @@ export const SITE_CONFIG = {
     monogramCream: "/logos/bs-crema.png",
   },
 
-  // Copy principal del Hero (optimizado en ritmo y puntuación sin perder ninguna idea)
+  // Copy principal del Hero (voz del dueño)
   taglineBody:
-    "Nos destacamos por nuestras hamburguesas con blend de tapa de asado y roast beef. Durante el día también ofrecemos un servicio de café excepcional con granos importados de Brasil, Colombia y Bolivia, tostado en Mar del Plata, y un menú ejecutivo súper abundante; y por la noche la cantina abre su barcito de tragos, cervezas, tapeo, sándwiches, buena música y transmisión de todos los eventos deportivos.",
+    "Un café para arrancar la mañana, un buen almuerzo para hacer una pausa, una merienda para estirar la charla o unos tragos cuando cae el sol.",
+  taglineClosing: "Queremos ser tu esquina de siempre.",
 
   // Micro-etiquetas al pie del Hero (sin repetir lo que ya dice el párrafo)
   heroTags: [
@@ -74,7 +75,7 @@ export const SITE_CONFIG = {
   // Imagen de fondo principal del Hero y sección interactiva de 3 pilares debajo del Hero
   heroBackgroundImage: "/images/hero-bois.jpg",
   introSection: {
-    title: "Siempre es un buen plan venir a Tucumán & Castelli",
+    title: "Tucumán esq. Castelli",
     lead: "El punto de encuentro en **zona Paseo Aldrey** que resuelve cualquier momento del día. Ideal para venir solo a desconectar o **juntarse a comer bien**, de la mañana a la noche. Los fines de semana siempre con **plancitos & eventos** para conocernos mejor.",
     mapEmbedUrl:
       "https://maps.google.com/maps?q=BOIS,+Castelli+2011,+Mar+del+Plata,+Argentina&ll=-38.0119645,-57.54876&z=17&ie=UTF8&iwloc=&output=embed",
@@ -140,7 +141,7 @@ export const SITE_CONFIG = {
     eyebrow: "Armá tu pedido desde acá",
     title: "Si vas a darte el gusto,\nque valga la pena",
     description:
-      "Carne fresca con **blend de tapa de asado y roastbeef**, **pan estilo brioché de papa con cúrcuma** y **papas fritas crocantes incluidas** en todas. También tenés **pan sin TACC**, **medallón vegano opcional** y **promos todos los días**.",
+      "Blend propio, pan de papa y **papas crocantes incluidas**. Opciones **Sin TACC** y **veganas**.",
     specs: [
       { icon: "beef", text: "Blend de tapa de asado y roastbeef" },
       { icon: "wheat", text: "Pan estilo brioché de papa con cúrcuma" },
@@ -359,6 +360,17 @@ export const SITE_CONFIG = {
       },
     ],
     2: [
+      {
+        id: "promo-final-four-cheeseburger",
+        name: "Final Four + Cheeseburger",
+        subtitle: "2 Dobles · 25% OFF en la 2da · Con papas",
+        badge: "25% OFF",
+        messageLabel: "Promo 25% off en la segunda",
+        burgers: ["Final Four", "Cheeseburger"],
+        price: 34875,
+        regularPrice: 39500,
+        images: ["/images/burgers/final-four.jpg", "/images/burgers/cheeseburger.jpg"],
+      },
       {
         id: "promo-2-onion-bs",
         name: "2 Onion BS",
@@ -666,20 +678,22 @@ export const SITE_CONFIG = {
     ],
   },
 
-  // Sobre Nosotros: Especialistas en buenos planes (Promos & Rituales todo el día)
+  // Sobre Nosotros: Tu esquina de siempre (manifiesto del dueño + 4 promos concisas)
   about: {
     eyebrow: "Tucumán esq. Castelli · Mar del Plata",
-    title: "Especialistas en buenos planes",
-    intro:
-      "De la mañana a la noche, siempre hay una excusa para pasar por nuestra esquina. **Salón cálido, deck exterior y promos reales todos los días** para venir en pareja, con amigos o cortar la rutina.",
+    title: "Tu esquina de siempre",
+    manifesto: [
+      "Hay esquinas que se vuelven parte de la rutina, y nosotros queremos ser una de esas.",
+      "Un café, un almuerzo, una merienda o unos tragos cuando cae el sol. Siempre hay un motivo para volver.",
+    ],
     plans: [
       {
         id: "desayunos-meriendas",
         icon: "coffee",
-        time: "Desde 7:30 hs · Mañana y tarde",
-        badge: "Promos diarias",
+        time: "Desde 7:30 hs",
+        badge: "Promos",
         title: "Desayunos & Meriendas",
-        text: "**Promos en desayunos y meriendas** acompañadas por nuestro café de granos importados (Brasil, Colombia y Bolivia, tostado en Mar del Plata) y tentaciones dulces, saladas o fit.",
+        text: "Café importado, tostado en Mar del Plata, y promos dulces, saladas o fit.",
         ctaLabel: "Consultar promos",
         ctaType: "whatsapp",
         whatsappPrompt: "Hola chicos! ☕ Quería consultar por las promos de desayunos y meriendas en BOIS.",
@@ -688,10 +702,10 @@ export const SITE_CONFIG = {
       {
         id: "happy-hour",
         icon: "wine",
-        time: "17 a 20 hs · Salón & Deck",
-        badge: "Happy Hour",
-        title: "Happy Hour de 17 a 20 hs",
-        text: "La hora justa para cortar el día: **aperitivos, tragos clásicos y birras bien frías** con precios especiales de **17 a 20 hs** en nuestro salón o deck exterior.",
+        time: "Salón & Deck",
+        badge: "17 a 20 hs",
+        title: "Happy Hour",
+        text: "Aperitivos, tragos clásicos y birras frías para cortar el día.",
         ctaLabel: "Ver coctelería",
         ctaType: "scroll",
         scrollTarget: "cocteleria",
@@ -700,10 +714,10 @@ export const SITE_CONFIG = {
       {
         id: "after-office",
         icon: "utensils",
-        time: "Para compartir · De a 2",
+        time: "Para compartir",
         badge: "Desde 20.000",
         title: "After Office para 2",
-        text: "Salir del laburo y tener el plan resuelto: **combos de After Office para 2 personas desde 20.000**, pensados para brindar, picar rico y desenchufar sin gastar de más.",
+        text: "Combos para dos desde **20.000** para brindar y picar rico.",
         ctaLabel: "Consultar combos",
         ctaType: "whatsapp",
         whatsappPrompt: "Hola chicos! 🍻 Vi los combos de After Office para 2 desde $20.000 en la web, ¿me cuentan qué incluyen?",
@@ -712,10 +726,10 @@ export const SITE_CONFIG = {
       {
         id: "promos-burgers",
         icon: "beef",
-        time: "Todos los días · Mediodía y noche",
-        badge: "Promo diaria",
+        time: "Todos los días",
+        badge: "Con papas",
         title: "Promos en Burgers",
-        text: "**Todos los días sale una promo distinta** en smash burgers de blend premium con papas fritas crocantes incluidas. También con **pan sin TACC** y **medallón vegano**.",
+        text: "Una promo distinta cada día. Opciones Sin TACC y veganas.",
         ctaLabel: "Armar pedido",
         ctaType: "order",
         tone: "cream",
@@ -724,7 +738,7 @@ export const SITE_CONFIG = {
     moments: [
       {
         icon: "coffee",
-        text: "Arrancamos con un **servicio de café excepcional** — con **granos importados de Brasil, Colombia y Bolivia, tostado en Mar del Plata** — y **promos en desayunos y meriendas**.",
+        text: "Arrancamos con un **café importado de Brasil, Colombia y Bolivia, tostado en Mar del Plata** — y **promos en desayunos y meriendas**.",
       },
       {
         icon: "utensils",
@@ -791,7 +805,7 @@ export const SITE_CONFIG = {
       avatarImg: "/images/reviews/barbara.png",
       initials: "BP",
       avatarBg: "#E8ECE0",
-      avatarColor: "#1A4861",
+      avatarColor: "#1B4860",
       isLocalGuide: true,
       subtitle: "Local Guide · 30 reseñas · 10 fotos",
       date: "Hace 8 meses",
@@ -833,7 +847,7 @@ export const SITE_CONFIG = {
       avatarImg: "/images/reviews/tobias.png",
       initials: "TV",
       avatarBg: "#E0EBF0",
-      avatarColor: "#1A4861",
+      avatarColor: "#1B4860",
       isLocalGuide: true,
       subtitle: "Local Guide · 16 reseñas · 6 fotos",
       date: "Hace 10 meses",
@@ -853,7 +867,7 @@ export const SITE_CONFIG = {
       avatarImg: "/images/reviews/gabriel.png",
       initials: "GF",
       avatarBg: "#F3F2E2",
-      avatarColor: "#1A4861",
+      avatarColor: "#1B4860",
       isLocalGuide: false,
       subtitle: "8 reseñas · 2 fotos",
       date: "Hace 8 meses",
@@ -892,8 +906,8 @@ export const SITE_CONFIG = {
       author: "Desty 9",
       avatarImg: "/images/reviews/desty.png",
       initials: "D9",
-      avatarBg: "#1A4861",
-      avatarColor: "#FCFBE4",
+      avatarBg: "#1B4860",
+      avatarColor: "#FEFBE6",
       isLocalGuide: true,
       subtitle: "Local Guide · 33 reseñas · 48 fotos",
       date: "Hace 7 meses",

@@ -6,6 +6,7 @@
     { "source": "/menus/:path*", "destination": "https://bois-cantina.netlify.app/menus/:path*" },
     { "source": "/promos-burgers", "destination": "/promos-burgers.html" },
     { "source": "/promos", "destination": "/promos-burgers.html" },
+    { "source": "/branding", "destination": "/branding.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

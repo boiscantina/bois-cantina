@@ -1,0 +1,3216 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOIS · Manual Básico de Branding</title>
+    <link rel="icon" type="image/png" href="/favicon.png?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --petrol: #1B4860;
+        --petrol-dark: #14374A;
+        --petrol-deep: #0E2838;
+        --sage: #D8DFA4;
+        --sage-gray: #93A28E;
+        --cream: #FEFBE6;
+        --cream-sage: #ECEFD6;
+        --action: #16A34A;
+        --action-dark: #15803D;
+        --ink-soft: #2E566A;
+        --border: rgba(147, 162, 142, 0.5);
+        --font-display: 'Fraunces', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--petrol);
+        background-color: var(--cream);
+        background-image:
+          radial-gradient(rgba(147, 162, 142, 0.16) 1px, transparent 0),
+          radial-gradient(rgba(216, 223, 164, 0.22) 1px, transparent 0);
+        background-size: 24px 24px;
+        background-position: 0 0, 12px 12px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* Topbar editorial */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(254, 251, 230, 0.96);
+        backdrop-filter: blur(10px);
+        border-bottom: 1.5px solid var(--petrol);
+      }
+
+      .topbar-inner {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .brand-lockup img {
+        height: 30px;
+        width: auto;
+        display: block;
+      }
+
+      .brand-divider {
+        width: 1px;
+        height: 20px;
+        background: var(--border);
+      }
+
+      .brand-doc-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        color: var(--petrol);
+        transition: background-color 0.16s ease;
+      }
+
+      .nav-links a:hover {
+        background: var(--cream-sage);
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1.5px solid var(--petrol);
+        background: transparent;
+        color: var(--petrol);
+        cursor: pointer;
+        transition: background-color 0.16s ease, color 0.16s ease;
+        white-space: nowrap;
+      }
+
+      .btn-pill:hover {
+        background: var(--petrol);
+        color: var(--cream);
+      }
+
+      .btn-pill.is-primary {
+        background: var(--petrol);
+        color: var(--cream);
+      }
+
+      .btn-pill.is-primary:hover {
+        background: var(--petrol-dark);
+      }
+
+      /* Portada / Cover */
+      .hero {
+        position: relative;
+        background: var(--petrol);
+        color: var(--cream);
+        padding: 64px 0 60px;
+        border-bottom: 3px solid var(--sage);
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 86% 18%, rgba(216, 223, 164, 0.18) 0%, transparent 42%),
+          radial-gradient(circle at 14% 88%, rgba(147, 162, 142, 0.2) 0%, transparent 45%);
+        pointer-events: none;
+      }
+
+      .hero-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: var(--sage);
+        color: var(--petrol);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 5vw, 3.8rem);
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        color: var(--cream);
+        margin-bottom: 16px;
+      }
+
+      .hero h1 em {
+        color: var(--sage);
+        font-style: italic;
+      }
+
+      .hero-sub {
+        font-size: 1.05rem;
+        color: rgba(254, 251, 230, 0.86);
+        max-width: 560px;
+        margin-bottom: 24px;
+      }
+
+      .hero-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .meta-chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(216, 223, 164, 0.35);
+        background: rgba(254, 251, 230, 0.08);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--cream);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-logo-card {
+        background: rgba(254, 251, 230, 0.06);
+        border: 1px solid rgba(216, 223, 164, 0.32);
+        border-radius: 18px;
+        padding: 36px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        text-align: center;
+      }
+
+      .hero-logo-card img {
+        max-height: 155px;
+        width: auto;
+        display: block;
+      }
+
+      .hero-logo-card p {
+        font-size: 0.76rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--sage);
+        font-weight: 700;
+      }
+
+      /* Secciones */
+      section {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--border);
+        scroll-margin-top: 66px;
+      }
+
+      section.bg-sage-cream {
+        background-color: var(--cream-sage);
+      }
+
+      section.bg-petrol {
+        background-color: var(--petrol);
+        color: var(--cream);
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        margin-bottom: 28px;
+        border-bottom: 1.5px solid var(--petrol);
+      }
+
+      .bg-petrol .section-head {
+        border-bottom-color: rgba(216, 223, 164, 0.35);
+      }
+
+      .section-num {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 4px;
+      }
+
+      .bg-petrol .section-num {
+        color: var(--sage);
+      }
+
+      .section-head h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      .section-note {
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        max-width: 320px;
+        text-align: right;
+      }
+
+      .bg-petrol .section-note {
+        color: rgba(254, 251, 230, 0.78);
+      }
+
+      /* Manifiesto */
+      .manifesto-box {
+        background: var(--cream);
+        border: 1.5px solid var(--petrol);
+        border-radius: 16px;
+        padding: 34px 36px;
+        max-width: 820px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .manifesto-box p {
+        font-size: 1.04rem;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+      }
+
+      .manifesto-box p:first-of-type {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: clamp(1.2rem, 2.4vw, 1.48rem);
+        color: var(--petrol);
+        line-height: 1.38;
+      }
+
+      .manifesto-box p:last-of-type {
+        margin-bottom: 0;
+        font-weight: 700;
+        color: var(--petrol);
+      }
+
+      .tagline-strip {
+        margin-top: 26px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .tagline-card {
+        background: var(--cream-sage);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 18px;
+      }
+
+      .tagline-card span {
+        display: block;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+      }
+
+      .tagline-card strong {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        line-height: 1.25;
+        color: var(--petrol);
+      }
+
+      /* Grids editoriales */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 24px 22px;
+      }
+
+      .card.is-sage {
+        background: var(--cream-sage);
+        border-color: rgba(27, 72, 96, 0.2);
+      }
+
+      .card.is-petrol {
+        background: var(--petrol);
+        border-color: var(--petrol);
+        color: var(--cream);
+      }
+
+      .card-tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--sage);
+        color: var(--petrol);
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .card.is-sage .card-tag {
+        background: var(--petrol);
+        color: var(--cream);
+      }
+
+      .card h3 {
+        font-family: var(--font-display);
+        font-size: 1.38rem;
+        line-height: 1.18;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        font-size: 0.94rem;
+        color: var(--ink-soft);
+      }
+
+      .card.is-petrol p {
+        color: rgba(254, 251, 230, 0.86);
+      }
+
+      .bullet-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .bullet-list li {
+        font-size: 0.92rem;
+        padding-left: 18px;
+        position: relative;
+        color: var(--ink-soft);
+      }
+
+      .card.is-petrol .bullet-list li {
+        color: rgba(254, 251, 230, 0.9);
+      }
+
+      .bullet-list li::before {
+        content: '•';
+        position: absolute;
+        left: 2px;
+        color: var(--petrol);
+        font-weight: 800;
+      }
+
+      .card.is-petrol .bullet-list li::before {
+        color: var(--sage);
+      }
+
+      /* Tabla Sí / No y Estrategia */
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: var(--cream);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      th, td {
+        padding: 13px 16px;
+        text-align: left;
+        border-bottom: 1px dotted rgba(147, 162, 142, 0.55);
+        font-size: 0.9rem;
+        vertical-align: top;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      th {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: var(--cream-sage);
+        color: var(--petrol);
+      }
+
+      .yes-badge {
+        color: #14532D;
+        font-weight: 700;
+      }
+
+      .no-badge {
+        color: #991B1B;
+        font-weight: 600;
+      }
+
+      .route-pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--cream-sage);
+        border: 1px solid var(--border);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--petrol);
+        white-space: nowrap;
+      }
+
+      .route-pill:hover {
+        background: var(--petrol);
+        color: var(--cream);
+      }
+
+      /* Logos */
+      .logos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .logo-tile {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .logo-stage {
+        height: 148px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        border-bottom: 1px solid rgba(147, 162, 142, 0.35);
+      }
+
+      .logo-stage.bg-cream { background: #FEFBE6; }
+      .logo-stage.bg-white { background: #FFFFFF; }
+      .logo-stage.bg-petrol { background: #1B4860; }
+      .logo-stage.bg-night { background: #0E2838; }
+
+      .logo-stage img {
+        max-height: 92px;
+        max-width: 100%;
+        width: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .logo-meta {
+        padding: 14px 16px;
+        background: var(--cream);
+      }
+
+      .logo-meta code {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--petrol);
+        background: var(--cream-sage);
+        padding: 2px 7px;
+        border-radius: 6px;
+        margin-bottom: 6px;
+      }
+
+      .logo-meta p {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+
+      /* Tipografía */
+      .type-card {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 26px 24px;
+      }
+
+      .type-specimen-display {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 3.8vw, 2.85rem);
+        line-height: 1.05;
+        color: var(--petrol);
+        margin: 10px 0 12px;
+      }
+
+      .type-specimen-display em {
+        font-style: italic;
+      }
+
+      .type-specimen-sans {
+        font-family: var(--font-sans);
+        font-size: 1.15rem;
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--petrol);
+        margin: 10px 0 12px;
+      }
+
+      .type-weights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .weight-chip {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--cream-sage);
+        font-size: 0.74rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .price-demo {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px dotted var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .print-fonts-note {
+        margin-top: 16px;
+        padding: 16px 18px;
+        border-radius: 12px;
+        background: var(--cream-sage);
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+      }
+
+      /* Paleta de colores */
+      .swatches-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .swatch {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--cream);
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .swatch:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px rgba(27, 72, 96, 0.12);
+      }
+
+      .swatch-color {
+        height: 112px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 12px 14px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .swatch-body {
+        padding: 14px 16px 16px;
+      }
+
+      .swatch-name {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--petrol);
+        margin-bottom: 2px;
+      }
+
+      .swatch-codes {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .swatch-use {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+
+      .ratio-bar {
+        margin-top: 22px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1.5px solid var(--petrol);
+        display: flex;
+        height: 54px;
+      }
+
+      .ratio-seg {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      /* Dirección fotográfica */
+      .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .photo-card {
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(216, 223, 164, 0.35);
+        background: var(--petrol-deep);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .photo-card img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .photo-card div {
+        padding: 12px 14px;
+      }
+
+      .photo-card strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        color: var(--cream);
+        margin-bottom: 3px;
+      }
+
+      .photo-card span {
+        font-size: 0.8rem;
+        color: rgba(254, 251, 230, 0.78);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--petrol-deep);
+        color: var(--cream);
+        padding: 36px 0;
+        border-top: 2px solid var(--sage);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.85rem;
+        color: rgba(254, 251, 230, 0.8);
+      }
+
+      .footer-inner img {
+        height: 44px;
+        width: auto;
+      }
+
+      /* Toast al copiar HEX */
+      .toast {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--petrol);
+        color: var(--cream);
+        border: 1.5px solid var(--sage);
+        padding: 10px 18px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 90;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      }
+
+      .toast.is-open {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .grid-3,
+        .logos-grid,
+        .swatches-grid,
+        .tagline-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .photo-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .section-head {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .section-note {
+          text-align: left;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        section {
+          padding: 44px 0;
+        }
+        .hero {
+          padding: 42px 0 38px;
+        }
+        .hero-grid,
+        .grid-3,
+        .grid-2,
+        .logos-grid,
+        .swatches-grid,
+        .tagline-strip,
+        .photo-grid {
+          grid-template-columns: 1fr;
+        }
+        .manifesto-box {
+          padding: 24px 20px;
+        }
+        .brand-doc-label,
+        .brand-divider {
+          display: none;
+        }
+        .ratio-seg {
+          font-size: 0.68rem;
+        }
+      }
+
+      @media print {
+        .topbar,
+        .toast {
+          display: none !important;
+        }
+        section,
+        .hero {
+          break-inside: avoid;
+        }
+        body {
+          background: #FEFBE6;
+        }
+      }
+      /* Carrusel de 21 placas para el diseñador */
+      .placas-wrap {
+        margin-top: 34px;
+        padding-top: 28px;
+        border-top: 1.5px solid var(--petrol);
+      }
+
+      .placas-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .placas-head h3 {
+        font-family: var(--font-display);
+        font-size: clamp(1.38rem, 2.5vw, 1.75rem);
+        line-height: 1.1;
+        color: var(--petrol);
+      }
+
+      .placas-head p {
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        max-width: 480px;
+      }
+
+      .placas-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .placas-counter {
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--petrol);
+        font-variant-numeric: tabular-nums;
+        min-width: 58px;
+        text-align: center;
+      }
+
+      .btn-carousel {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1.5px solid var(--petrol);
+        background: var(--cream);
+        color: var(--petrol);
+        font-size: 1.2rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+
+      .btn-carousel:hover {
+        background: var(--petrol);
+        color: var(--cream);
+      }
+
+      .placas-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-bottom: 18px;
+      }
+
+      .placa-filter-btn {
+        font-family: inherit;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--cream);
+        color: var(--petrol);
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .placa-filter-btn:hover {
+        border-color: var(--petrol);
+      }
+
+      .placa-filter-btn.is-active {
+        background: var(--petrol);
+        border-color: var(--petrol);
+        color: var(--cream);
+      }
+
+      .placas-track {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding: 4px 2px 14px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--sage-gray) transparent;
+      }
+
+      .placas-track::-webkit-scrollbar {
+        height: 7px;
+      }
+
+      .placas-track::-webkit-scrollbar-thumb {
+        background: var(--sage-gray);
+        border-radius: 999px;
+      }
+
+      .placa-item {
+        flex: 0 0 278px;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .placa-card {
+        position: relative;
+        aspect-ratio: 9 / 15;
+        width: 100%;
+        border-radius: 22px;
+        overflow: hidden;
+        padding: 16px 15px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 2px solid rgba(27, 72, 96, 0.24);
+        box-shadow: 0 14px 32px rgba(27, 72, 96, 0.14);
+      }
+
+      /* Barras de progreso falsas estilo Instagram Story */
+      .ig-bars {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        gap: 3px;
+        margin-bottom: 8px;
+      }
+
+      .ig-bar {
+        flex: 1;
+        height: 2.5px;
+        border-radius: 99px;
+        background: rgba(254, 251, 230, 0.35);
+      }
+
+      .theme-cream .ig-bar,
+      .theme-sage .ig-bar {
+        background: rgba(27, 72, 96, 0.18);
+      }
+
+      .ig-bar.is-done {
+        background: #FEFBE6;
+      }
+
+      .theme-cream .ig-bar.is-done,
+      .theme-sage .ig-bar.is-done {
+        background: #1B4860;
+      }
+
+      .placa-card.theme-cream {
+        background: #FEFBE6;
+        color: #1B4860;
+      }
+
+      .placa-card.theme-sage {
+        background: #ECEFD6;
+        color: #1B4860;
+      }
+
+      .placa-card.theme-petrol {
+        background: #1B4860;
+        color: #FEFBE6;
+      }
+
+      .placa-card.theme-photo {
+        background: #0E2838;
+        color: #FEFBE6;
+      }
+
+      .placa-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 48%;
+        z-index: 0;
+      }
+
+      .placa-card.theme-photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(14, 40, 56, 0.68) 0%,
+          rgba(14, 40, 56, 0.18) 38%,
+          rgba(14, 40, 56, 0.88) 100%
+        );
+        z-index: 1;
+      }
+
+      /* Versus split vertical */
+      .ig-versus-bg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        z-index: 0;
+      }
+
+      .ig-versus-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .ig-versus-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(14, 40, 56, 0.56) 0%,
+          rgba(14, 40, 56, 0.25) 45%,
+          rgba(14, 40, 56, 0.68) 100%
+        );
+      }
+
+      .placa-top,
+      .placa-body,
+      .placa-bottom {
+        position: relative;
+        z-index: 2;
+      }
+
+      .placa-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .ig-profile {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.68rem;
+        font-weight: 700;
+      }
+
+      .ig-avatar {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: #FEFBE6;
+        border: 1.5px solid #D8DFA4;
+        padding: 3px;
+        object-fit: contain;
+      }
+
+      .placa-format-pill {
+        font-size: 0.58rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 3px 7px;
+        border-radius: 999px;
+      }
+
+      .theme-cream .placa-format-pill,
+      .theme-sage .placa-format-pill {
+        background: #1B4860;
+        color: #FEFBE6;
+      }
+
+      .theme-petrol .placa-format-pill,
+      .theme-photo .placa-format-pill {
+        background: #D8DFA4;
+        color: #1B4860;
+      }
+
+      .placa-body {
+        margin: auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .placa-title {
+        font-family: var(--font-display);
+        font-size: 1.38rem;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      .placa-title em {
+        font-style: italic;
+      }
+
+      .theme-petrol .placa-title em,
+      .theme-photo .placa-title em {
+        color: #D8DFA4;
+      }
+
+      .placa-copy {
+        font-size: 0.8rem;
+        line-height: 1.4;
+        font-weight: 500;
+        opacity: 0.94;
+      }
+
+      /* Stickers nativos de Instagram */
+      .ig-chat-bubble {
+        background: #FFFFFF;
+        color: #1B4860;
+        border-radius: 14px 14px 14px 4px;
+        padding: 10px 12px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.32;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+        align-self: flex-start;
+        max-width: 92%;
+      }
+
+      .ig-chat-bubble.is-reply {
+        background: #D8DFA4;
+        border-radius: 14px 14px 4px 14px;
+        align-self: flex-end;
+      }
+
+      .ig-poll {
+        background: #FFFFFF;
+        color: #1B4860;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      }
+
+      .ig-poll-q {
+        background: #1B4860;
+        color: #FEFBE6;
+        padding: 8px 11px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .ig-poll-opts {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px;
+      }
+
+      .ig-poll-opt {
+        background: #ECEFD6;
+        color: #1B4860;
+        border-radius: 9px;
+        padding: 7px 10px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-align: center;
+        border: 1px solid rgba(27, 72, 96, 0.14);
+      }
+
+      .ig-qbox {
+        background: #FFFFFF;
+        color: #1B4860;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      }
+
+      .ig-qbox-head {
+        background: #1B4860;
+        color: #FEFBE6;
+        padding: 9px 11px;
+        font-size: 0.74rem;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .ig-qbox-input {
+        margin: 9px 10px 10px;
+        padding: 9px 10px;
+        border-radius: 9px;
+        background: #F3F4F6;
+        color: #6B7280;
+        font-size: 0.7rem;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      .ig-slider {
+        background: #FFFFFF;
+        color: #1B4860;
+        border-radius: 14px;
+        padding: 10px 12px 12px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      }
+
+      .ig-slider-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+
+      .ig-slider-track {
+        height: 8px;
+        border-radius: 99px;
+        background: #E5E7EB;
+        position: relative;
+        overflow: visible;
+      }
+
+      .ig-slider-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 78%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, #D8DFA4 0%, #16A34A 100%);
+      }
+
+      .ig-slider-emoji {
+        position: absolute;
+        left: 74%;
+        top: 50%;
+        transform: translateY(-54%);
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+
+      .ig-quiz {
+        background: #FFFFFF;
+        color: #1B4860;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      }
+
+      .ig-quiz-head {
+        background: #1B4860;
+        color: #FEFBE6;
+        padding: 8px 10px;
+        font-size: 0.71rem;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .ig-quiz-list {
+        padding: 7px 8px 9px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .ig-quiz-opt {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(27, 72, 96, 0.18);
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .ig-quiz-opt.is-win {
+        background: #DCFCE7;
+        border-color: #16A34A;
+        color: #14532D;
+      }
+
+      .ig-quiz-letter {
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #ECEFD6;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.62rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .ig-review-card {
+        background: #FFFFFF;
+        color: #1B4860;
+        border-radius: 14px;
+        padding: 12px 13px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .ig-review-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.7rem;
+        font-weight: 700;
+      }
+
+      .ig-review-author {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .ig-review-avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 1.5px solid #D8DFA4;
+      }
+
+      .ig-review-score {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-end;
+        line-height: 1.05;
+        flex-shrink: 0;
+      }
+
+      .ig-review-stars {
+        color: #F59E0B;
+        letter-spacing: 0.5px;
+        font-size: 0.76rem;
+      }
+
+      .ig-review-count {
+        font-size: 0.58rem;
+        font-weight: 800;
+        color: #1B4860;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ig-review-text {
+        font-size: 0.76rem;
+        line-height: 1.38;
+        font-style: italic;
+        color: #24536B;
+      }
+
+      .ig-review-foot {
+        font-size: 0.62rem;
+        color: #6B7280;
+        font-weight: 600;
+      }
+
+      .ig-steps-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .ig-step-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: rgba(254, 251, 230, 0.12);
+        border: 1px solid rgba(216, 223, 164, 0.3);
+        font-size: 0.74rem;
+        font-weight: 600;
+      }
+
+      .theme-cream .ig-step-row,
+      .theme-sage .ig-step-row {
+        background: #FFFFFF;
+        border-color: rgba(27, 72, 96, 0.16);
+      }
+
+      .ig-step-num {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #D8DFA4;
+        color: #1B4860;
+        font-size: 0.68rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .ig-link-sticker {
+        align-self: center;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #FFFFFF;
+        color: #1B4860;
+        padding: 7px 13px;
+        border-radius: 10px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      }
+
+      .ig-big-stat {
+        font-family: var(--font-display);
+        font-size: 2.55rem;
+        line-height: 0.96;
+        letter-spacing: -0.03em;
+      }
+
+      .ig-tag-sticker {
+        align-self: flex-start;
+        background: #D8DFA4;
+        color: #1B4860;
+        padding: 4px 10px;
+        border-radius: 7px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        transform: rotate(-2deg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .ig-versus-pill {
+        align-self: center;
+        background: #FEFBE6;
+        color: #1B4860;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      .placa-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .placa-swipe-hint {
+        font-size: 0.66rem;
+        font-weight: 700;
+        opacity: 0.85;
+      }
+
+      .placa-note-box {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 11px 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .placa-note-box strong {
+        font-size: 0.66rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .placa-note-box p {
+        font-size: 0.77rem;
+        line-height: 1.38;
+        color: var(--petrol);
+      }
+
+      .btn-copy-placa {
+        align-self: flex-start;
+        font-family: inherit;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--cream-sage);
+        color: var(--petrol);
+        cursor: pointer;
+      }
+
+      .btn-copy-placa:hover {
+        background: var(--petrol);
+        border-color: var(--petrol);
+        color: var(--cream);
+      }
+
+      @media (max-width: 600px) {
+        .placa-item {
+          flex: 0 0 82vw;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="/" class="brand-lockup" aria-label="Volver a BOIS">
+          <img src="/logos/bs-azul-verde.png" alt="BS BOIS" />
+          <span class="brand-divider"></span>
+          <span class="brand-doc-label">Manual de Branding</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Secciones del manual">
+          <a href="#esencia">Esencia</a>
+          <a href="#proposito">Propósito</a>
+          <a href="#arquetipos">Arquetipos</a>
+          <a href="#tono">Tono</a>
+          <a href="#estrategia">Estrategia</a>
+          <a href="#logos">Logos</a>
+          <a href="#tipografia">Tipografías</a>
+          <a href="#color">Color</a>
+          <a href="#fotos">Fotos</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-pill" onclick="window.print()">Imprimir / PDF</button>
+          <a href="/" class="btn-pill is-primary">Ver web</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- PORTADA -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="kicker">Guía básica de marca · BOIS</span>
+            <h1>Queremos ser tu <em>esquina de siempre</em>.</h1>
+            <p class="hero-sub">
+              Manual visual y de comunicación interpretado desde la web oficial de
+              <strong>BOIS · café, cantina &amp; hamburguesería</strong> y la voz del dueño.
+            </p>
+            <div class="hero-meta-row">
+              <span class="meta-chip">Tucumán esq. Castelli · Mar del Plata</span>
+              <span class="meta-chip">4.9★ · 302 opiniones en Google</span>
+              <span class="meta-chip">@boisburgers · @boiscantina</span>
+            </div>
+          </div>
+
+          <div class="hero-logo-card">
+            <img src="/logos/bois-crema.png" alt="BOIS café &amp; cantina" />
+            <p>café, cantina &amp; hamburguesería</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. ESENCIA & MANIFIESTO -->
+      <section id="esencia">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">01 · Esencia de marca</span>
+              <h2>Manifiesto del dueño</h2>
+            </div>
+            <p class="section-note">Base verbal que guía redes, anuncios, carta y web.</p>
+          </div>
+
+          <div class="manifesto-box">
+            <p>Hay esquinas que se vuelven parte de la rutina, y nosotros queremos ser una de esas.</p>
+            <p>
+              Un café para arrancar la mañana, un buen almuerzo para hacer una pausa, una merienda
+              para estirar la charla o unos tragos para brindar cuando cae el sol.
+            </p>
+            <p>
+              Tenemos desayunos, menú ejecutivo, burgers, tapeo, happy hour y muchas excusas para
+              encontrarnos. Pero, sobre todo, tenemos ganas de que te sientas cómodo, que traigas a
+              quien quieras y que siempre encuentres un motivo para volver.
+            </p>
+            <p>Porque más que un lugar para comer y tomar algo, queremos ser tu esquina de siempre.</p>
+          </div>
+
+          <div class="tagline-strip">
+            <div class="tagline-card">
+              <span>Tagline principal</span>
+              <strong>“Queremos ser tu esquina de siempre.”</strong>
+            </div>
+            <div class="tagline-card">
+              <span>Posicionamiento Hero</span>
+              <strong>“La cantina con las mejores burgers de Mar del Plata.”</strong>
+            </div>
+            <div class="tagline-card">
+              <span>Actitud de marca</span>
+              <strong>“Especialistas en buenos planes.”</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. PROPÓSITO, MISIÓN Y VISIÓN -->
+      <section id="proposito" class="bg-sage-cream">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">02 · Dirección estratégica</span>
+              <h2>Propósito, Misión y Visión</h2>
+            </div>
+            <p class="section-note">El porqué, el qué y el hacia dónde de BOIS.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card is-petrol">
+              <span class="card-tag">Propósito</span>
+              <h3>Para qué existimos</h3>
+              <p>
+                Convertir una esquina de barrio en un lugar cotidiano donde la gente se sienta
+                cómoda, baje el ritmo y siempre encuentre una excusa para volver.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Misión</span>
+              <h3>Qué hacemos cada día</h3>
+              <p>
+                Acompañar cada momento del día con café importado y tostado en Mar del Plata, menú
+                ejecutivo casero, smash burgers de blend propio, coctelería de autor y atención
+                cercana en salón, deck o delivery directo.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Visión</span>
+              <h3>Hacia dónde vamos</h3>
+              <p>
+                Ser la esquina referente de zona Paseo Aldrey y Mar del Plata: un clásico querido
+                por vecinos y turistas, reconocido por su calidad constante y su calidez.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. ARQUETIPOS -->
+      <section id="arquetipos">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">03 · Personalidad</span>
+              <h2>Arquetipos de marca</h2>
+            </div>
+            <p class="section-note">Cómo se comporta y cómo hace sentir BOIS a quien entra.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="card is-sage">
+              <span class="card-tag">Arquetipo principal</span>
+              <h3>El Amigo / Anfitrión de Barrio</h3>
+              <p>
+                Cercano, hospitalario, real y sin pretensiones. Habla de igual a igual y pone en
+                valor los planes cotidianos.
+              </p>
+              <ul class="bullet-list">
+                <li>Salón donde realmente se puede charlar sin gritar.</li>
+                <li>Trato cálido que genera pertenencia e invita a volver.</li>
+                <li>Voz rioplatense natural, cero acartonamiento.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Arquetipo secundario</span>
+              <h3>El Amante del Disfrute (inclusivo)</h3>
+              <p>
+                Cuida la calidad del producto sin volverlo elitista ni lejano. Quiere que todos en
+                la mesa coman y brinden bien.
+              </p>
+              <ul class="bullet-list">
+                <li>Blend de tapa de asado y roast beef, pan de papa con cúrcuma y papas incluidas.</li>
+                <li>Café importado (Brasil, Colombia y Bolivia) tostado en Mar del Plata.</li>
+                <li>Opciones Sin TACC, medallón vegano, propuestas fit y 10% OFF Gym Mode On.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. TONO DE VOZ -->
+      <section id="tono" class="bg-sage-cream">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">04 · Voz y redacción</span>
+              <h2>Tono de comunicación</h2>
+            </div>
+            <p class="section-note">Como una persona del equipo charlando con amigos y vecinos.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 50%">Sí · Como un amigo hablando a su comunidad</th>
+                  <th style="width: 50%">No · Evitar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="yes-badge">“¡Miren la ensalada que nos preparó Caro hoy, perfecta para el veranito!”</td>
+                  <td class="no-badge">“Descubre nuestra propuesta fresca de temporada”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“Hoy en Bois tenemos un menú riquísimo”</td>
+                  <td class="no-badge">“Servicio gastronómico ejecutivo”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“Tentate con nuestra coctelería de autor” · “¿Venís a cortar la tarde con unos tragos?”</td>
+                  <td class="no-badge">“Tragos hechos al momento” · “Experiencia de coctelería”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“¿Te tienta una Final Four?” *(cuatro quesos, roquefort, bacon…)*</td>
+                  <td class="no-badge">“Probá nuestra hamburguesa premium”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“Hoy en nuestras reseñas favoritas:” *(cita real + contador ★★★★★)*</td>
+                  <td class="no-badge">Placa fría que solo dice “4.9 estrellas en Google”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“¿Pedís Sin TACC o vegano? Avisanos y listo.”</td>
+                  <td class="no-badge">“Nadie se queda afuera” · “Acá comemos todos tranquilos”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“Te esperamos desde las 17hs con vermut a 6.000”</td>
+                  <td class="no-badge">“Beneficio exclusivo en aperitivos seleccionados”</td>
+                </tr>
+                <tr>
+                  <td class="yes-badge">“Planazo para hoy” · “Che, ¿te tienta esta burger?”</td>
+                  <td class="no-badge">“¡Comprá ya!” · “Almuerza aquí” · “Última oportunidad”</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. ESTRATEGIA DE COMUNICACIÓN -->
+      <section id="estrategia">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">05 · Estrategia</span>
+              <h2>Comunicación por momento y público</h2>
+            </div>
+            <p class="section-note">Cada anuncio y story apunta al link exacto para convertir sin comisiones.</p>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom: 18px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Momento / Público</th>
+                  <th>Horario</th>
+                  <th>Mensaje eje</th>
+                  <th>Link directo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mañana y tarde</strong><br />Vecinos, laburantes, fit</td>
+                  <td>Desde 7:30 hs<br />(Sáb 9 hs)</td>
+                  <td>Café importado y tostado en Mar del Plata, promos en desayunos y meriendas, 10% OFF Gym Mode On.</td>
+                  <td><a class="route-pill" href="/sobre-bois">/sobre-bois</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Mediodía</strong><br />Almuerzo rápido</td>
+                  <td>Lun a Vie<br />desde 11 hs</td>
+                  <td>Menú Ejecutivo casero y abundante. Salón $20.000 · Take Away $15.000.</td>
+                  <td><a class="route-pill" href="/menu-del-dia">/menu-del-dia</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Tarde / Previa</strong><br />Amigos, oficina</td>
+                  <td>17 a 20 hs<br />(Salón y deck)</td>
+                  <td>Happy Hour y combos After Office para 2 personas desde $20.000.</td>
+                  <td><a class="route-pill" href="/cocteleria">/cocteleria</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Noche / Delivery</strong><br />Antojo, parejas, grupos</td>
+                  <td>19 a 00 hs<br />(Envío 23:30)</td>
+                  <td>Smash burgers con papas. Promo 2 dobles $35.000. Sin TACC y veganas.</td>
+                  <td><a class="route-pill" href="/pedir">/pedir</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Turistas en MDP</strong><br />Google Maps / Ads</td>
+                  <td>Todo el día</td>
+                  <td>4.9★ (302 opiniones) a 5 cuadras de Paseo Aldrey, Tucumán esq. Castelli.</td>
+                  <td><a class="route-pill" href="/">/</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Cumples &amp; grupos</strong><br />Festejos y partidos</td>
+                  <td>Reservas WA</td>
+                  <td>Salón cálido, deck exterior, música, eventos deportivos y juegos de mesa.</td>
+                  <td><a class="route-pill" href="/cumples">/cumples</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 18px">
+            <article class="card">
+              <span class="card-tag">Motivos para pedir directo</span>
+              <h3>Delivery &amp; Take Away</h3>
+              <ul class="bullet-list">
+                <li><strong>Promos todos los días en burgers: 2 x $35.000 rotando la carta.</strong></li>
+                <li>Armás tu pedido en 1 minuto desde <strong>/pedir</strong> o <strong>/pedidos</strong>.</li>
+                <li>Envío directo por WhatsApp, sin comisiones de apps.</li>
+                <li>Todas las burgers incluyen papas fritas crocantes.</li>
+                <li>Retiro por el local sin cargo.</li>
+              </ul>
+            </article>
+            <article class="card is-petrol">
+              <span class="card-tag">Motivos para ir al local</span>
+              <h3>Salón &amp; Deck Exterior</h3>
+              <ul class="bullet-list">
+                <li>Happy Hour exclusivo de 17 a 20 hs.</li>
+                <li>After Office para 2 personas desde $20.000.</li>
+                <li>10% OFF pagando en efectivo en salón y take away.</li>
+                <li>Coctelería, partidos en vivo y juegos (Jenga, UNO, Generala).</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid-3">
+            <article class="card is-sage">
+              <span class="card-tag">Embudo</span>
+              <h3>Cómo convertimos</h3>
+              <ul class="bullet-list">
+                <li><strong>Descubrir:</strong> Google Maps, Ads y Reels de producto real.</li>
+                <li><strong>Confiar:</strong> 4.9★ (302 opiniones) y estética cálida de esquina.</li>
+                <li><strong>Accionar:</strong> clic directo a <strong>/pedir</strong>, <strong>/menu-del-dia</strong> o WhatsApp.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Pilares de contenido</span>
+              <h3>Qué comunicar cada semana</h3>
+              <ul class="bullet-list">
+                <li><strong>Producto (40%):</strong> promo 2 x $35.000, menú del día y tragos.</li>
+                <li><strong>Ritual / Esquina (30%):</strong> café, charla, after office y clima real.</li>
+                <li><strong>Comunidad (20%):</strong> reseñas 4.9★, cumples y partidos.</li>
+                <li><strong>Inclusión (10%):</strong> Sin TACC, vegano, fit y Gym Mode On.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <span class="card-tag">Por canal</span>
+              <h3>Rol de cada espacio</h3>
+              <ul class="bullet-list">
+                <li><strong>Instagram:</strong> antojo visual, historias diarias con plato/promo y link directo.</li>
+                <li><strong>Google Maps:</strong> captar vecinos y turistas con fotos cálidas y reseñas.</li>
+                <li><strong>Google Ads:</strong> horarios separados (día café/menú, noche burgers).</li>
+                <li><strong>WhatsApp:</strong> cierre cercano, rápido y sin fricción.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- CARRUSEL DE 21 PLACAS DE REFERENCIA PARA EL DISEÑADOR -->
+          <div class="placas-wrap" id="placas-carrusel">
+            <div class="placas-head">
+              <div>
+                <h3>33 Historias de Referencia · Voz real BOIS</h3>
+                <p>
+                  Todas con productos, ingredientes y reseñas reales de la web. Sin frases cursis
+                  ni slogans de agencia: <strong>tentación directa, charla cercana y ganas de ir</strong>.
+                </p>
+              </div>
+              <div class="placas-controls">
+                <button type="button" class="btn-carousel" id="placasPrev" aria-label="Placa anterior">‹</button>
+                <span class="placas-counter" id="placasCounter">01 / 33</span>
+                <button type="button" class="btn-carousel" id="placasNext" aria-label="Siguiente placa">›</button>
+              </div>
+            </div>
+
+            <div class="placas-filters" role="tablist" aria-label="Filtrar historias por tema">
+              <button type="button" class="placa-filter-btn is-active" data-cat="todas">Todas (33)</button>
+              <button type="button" class="placa-filter-btn" data-cat="cafe">Café &amp; Mañana (5)</button>
+              <button type="button" class="placa-filter-btn" data-cat="menu">Menú del Día (4)</button>
+              <button type="button" class="placa-filter-btn" data-cat="burgers">Burgers &amp; Antojo (10)</button>
+              <button type="button" class="placa-filter-btn" data-cat="pedir">Pedir sin Apps (4)</button>
+              <button type="button" class="placa-filter-btn" data-cat="salon">Coctelería &amp; Salón (5)</button>
+              <button type="button" class="placa-filter-btn" data-cat="social">Reseñas Favoritas (5)</button>
+            </div>
+
+            <div class="placas-track" id="placasTrack" aria-label="Carrusel de 33 placas de branding"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. VARIANTES DE LOGOS -->
+      <section id="logos" class="bg-sage-cream">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">06 · Sistema de marca</span>
+              <h2>Variantes de logos</h2>
+            </div>
+            <p class="section-note">Archivos reales ubicados en <code>/public/logos/</code>.</p>
+          </div>
+
+          <div class="logos-grid">
+            <article class="logo-tile">
+              <div class="logo-stage bg-cream">
+                <img src="/logos/bs-azul-verde.png" alt="Monograma BS azul y verde" />
+              </div>
+              <div class="logo-meta">
+                <code>bs-azul-verde.png</code>
+                <p><strong>Principal en UI clara.</strong> Header web y cabecera de Armar tu pedido sobre crema.</p>
+              </div>
+            </article>
+
+            <article class="logo-tile">
+              <div class="logo-stage bg-white">
+                <img src="/logos/bs-azul.png" alt="Monograma BS azul" />
+              </div>
+              <div class="logo-meta">
+                <code>bs-azul.png</code>
+                <p>Fondos blancos puros. Evitar sobre <code>#FEFBE6</code> porque las hojas pierden contraste.</p>
+              </div>
+            </article>
+
+            <article class="logo-tile">
+              <div class="logo-stage bg-petrol">
+                <img src="/logos/bs-crema.png" alt="Monograma BS crema" />
+              </div>
+              <div class="logo-meta">
+                <code>bs-crema.png</code>
+                <p>Monograma sobre Azul Petróleo, menú lateral oscuro y stickers.</p>
+              </div>
+            </article>
+
+            <article class="logo-tile">
+              <div class="logo-stage bg-cream">
+                <img src="/logos/bois-azul.png" alt="Logo completo BOIS azul" />
+              </div>
+              <div class="logo-meta">
+                <code>bois-azul.png</code>
+                <p>Logo completo para cartas impresas, PDFs y piezas sobre fondo claro.</p>
+              </div>
+            </article>
+
+            <article class="logo-tile">
+              <div class="logo-stage bg-white">
+                <img src="/logos/bois-azul-claro.png" alt="Logo completo BOIS azul claro" />
+              </div>
+              <div class="logo-meta">
+                <code>bois-azul-claro.png</code>
+                <p>Variante secundaria para fondos neutros o usos de apoyo.</p>
+              </div>
+            </article>
+
+            <article class="logo-tile">
+              <div class="logo-stage bg-night">
+                <img src="/logos/bois-crema.png" alt="Logo completo BOIS crema" />
+              </div>
+              <div class="logo-meta">
+                <code>bois-crema.png</code>
+                <p>Footer, fotografía nocturna y portadas sobre <code>#1B4860</code>.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. TIPOGRAFÍAS -->
+      <section id="tipografia">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">07 · Tipografía</span>
+              <h2>Dupla oficial de la web</h2>
+            </div>
+            <p class="section-note">Jerarquía cálida y máxima legibilidad en celular.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="type-card">
+              <span class="card-tag">Display · Títulos</span>
+              <div class="type-specimen-display">
+                Fraunces<br /><em>tu esquina de siempre</em>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--ink-soft)">
+                Serif editorial cálido. Aporta cercanía de cantina, jerarquía clara y personalidad
+                en titulares y precios destacados. <strong>“tu esquina de siempre” usa Fraunces Italic.</strong>
+              </p>
+              <div class="type-weights">
+                <span class="weight-chip">500 Medium</span>
+                <span class="weight-chip">600 SemiBold</span>
+                <span class="weight-chip">700 Bold</span>
+                <span class="weight-chip">Italic</span>
+              </div>
+              <div class="price-demo">
+                <span>15.000</span>
+                <span>20.000</span>
+                <span>35.000</span>
+              </div>
+            </article>
+
+            <article class="type-card">
+              <span class="card-tag">Cuerpo · UI</span>
+              <div class="type-specimen-sans">
+                <strong>Plus Jakarta Sans</strong><br />
+                Un café para arrancar la mañana, un buen almuerzo para hacer una pausa, una
+                merienda o unos tragos cuando cae el sol.
+              </div>
+              <p style="font-size: 0.9rem; color: var(--ink-soft)">
+                Sans-serif limpia y moderna con números tabulares para menús, botones, etiquetas,
+                horarios y carrito de pedido.
+              </p>
+              <div class="type-weights">
+                <span class="weight-chip">400 Regular</span>
+                <span class="weight-chip">500 Medium</span>
+                <span class="weight-chip">600 SemiBold</span>
+                <span class="weight-chip">700 Bold</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="print-fonts-note">
+            <strong>Referencia para piezas gráficas (Canva / Flyers / Instagram):</strong> se pueden
+            sumar acentos por momento del día usando <strong>Figtree</strong> (base),
+            <strong>Prettywise</strong> (día/café/menú), <strong>TAN Meringue</strong>
+            (coctelería/noche) y <strong>Agetya</strong> (burgers). En la <strong>web</strong> se
+            mantiene <strong>Fraunces + Plus Jakarta Sans</strong> para coherencia visual.
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. USO DEL COLOR -->
+      <section id="color" class="bg-sage-cream">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">08 · Paleta oficial</span>
+              <h2>Uso del color</h2>
+            </div>
+            <p class="section-note">Hacé clic en cualquier color para copiar su código HEX.</p>
+          </div>
+
+          <div class="swatches-grid">
+            <button type="button" class="swatch" data-hex="#1B4860">
+              <div class="swatch-color" style="background: #1B4860; color: #FEFBE6">
+                <span>Primario</span><span>Copiar</span>
+              </div>
+              <div class="swatch-body">
+                <div class="swatch-name">Azul Petróleo</div>
+                <div class="swatch-codes">#1B4860 · RGB 27, 72, 96</div>
+                <div class="swatch-use">Títulos, botones principales, tarjetas destacadas y footer.</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch" data-hex="#D8DFA4">
+              <div class="swatch-color" style="background: #D8DFA4; color: #1B4860">
+                <span>Secundario</span><span>Copiar</span>
+              </div>
+              <div class="swatch-body">
+                <div class="swatch-name">Verde Salvia Claro</div>
+                <div class="swatch-codes">#D8DFA4 · RGB 216, 223, 164</div>
+                <div class="swatch-use">Badges, acentos sobre azul y destacados editoriales.</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch" data-hex="#93A28E">
+              <div class="swatch-color" style="background: #93A28E; color: #FEFBE6">
+                <span>Acento</span><span>Copiar</span>
+              </div>
+              <div class="swatch-body">
+                <div class="swatch-name">Verde Grisáceo</div>
+                <div class="swatch-codes">#93A28E · RGB 147, 162, 142</div>
+                <div class="swatch-use">Bordes finos, divisores punteados, íconos y textura.</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch" data-hex="#FEFBE6">
+              <div class="swatch-color" style="background: #FEFBE6; color: #1B4860; border-bottom: 1px solid rgba(147,162,142,.4)">
+                <span>Fondo principal</span><span>Copiar</span>
+              </div>
+              <div class="swatch-body">
+                <div class="swatch-name">Crema Cálido</div>
+                <div class="swatch-codes">#FEFBE6 · RGB 254, 251, 230</div>
+                <div class="swatch-use">Papel principal, header, drawer de pedidos y texto sobre azul.</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch" data-hex="#ECEFD6">
+              <div class="swatch-color" style="background: #ECEFD6; color: #1B4860; border-bottom: 1px solid rgba(147,162,142,.4)">
+                <span>Fondo secundario</span><span>Copiar</span>
+              </div>
+              <div class="swatch-body">
+                <div class="swatch-name">Crema Salvia</div>
+                <div class="swatch-codes">#ECEFD6 · RGB 236, 239, 214</div>
+                <div class="swatch-use">Secciones alternas, cajas de promo y resúmenes.</div>
+              </div>
+            </button>
+
+            <button type="button" class="swatch" data-hex="#16A34A">
+              <div class="swatch-color" style="background: #16A34A; color: #FFFFFF">
+                <span>Acción UI</span><span>Copiar</span>
+              </div>
+              <div class="swatch-body">
+                <div class="swatch-name">Verde Pedido</div>
+                <div class="swatch-codes">#16A34A · Hover #15803D</div>
+                <div class="swatch-use">Solo en CTAs de conversión: botón flotante, agregar y WhatsApp.</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="ratio-bar" aria-label="Proporción 60 30 10">
+            <div class="ratio-seg" style="width: 60%; background: #FEFBE6; color: #1B4860">
+              60% Fondos cálidos (#FEFBE6 / #ECEFD6)
+            </div>
+            <div class="ratio-seg" style="width: 30%; background: #1B4860; color: #FEFBE6">
+              30% Estructura (#1B4860)
+            </div>
+            <div class="ratio-seg" style="width: 10%; background: #D8DFA4; color: #1B4860">
+              10%
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. DIRECCIÓN FOTOGRÁFICA -->
+      <section id="fotos" class="bg-petrol">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-num">09 · Dirección visual</span>
+              <h2>Fotografía real y apetitosa</h2>
+            </div>
+            <p class="section-note">Siempre fotos propias de BOIS, evitando stock genérico.</p>
+          </div>
+
+          <div class="photo-grid" style="margin-bottom: 20px">
+            <article class="photo-card">
+              <img src="/images/burgers/bacon-bbq.jpg" alt="Smash burger Bacon BBQ" />
+              <div>
+                <strong>Burgers</strong>
+                <span>Full-bleed centrado en ingredientes, costra smash y cheddar fundido.</span>
+              </div>
+            </article>
+
+            <article class="photo-card">
+              <img src="/images/menu-dia/sorrentinos.jpg" alt="Menú Ejecutivo BOIS" />
+              <div>
+                <strong>Menú Ejecutivo</strong>
+                <span>Luz cálida natural, plato casero y abundante sin artificios.</span>
+              </div>
+            </article>
+
+            <article class="photo-card">
+              <img src="/images/cocteleria/gin-tonic.jpg" alt="Coctelería de autor BOIS" />
+              <div>
+                <strong>Coctelería &amp; Barra</strong>
+                <span>Clima nocturno íntimo, brillos de copa y madera cálida.</span>
+              </div>
+            </article>
+
+            <article class="photo-card">
+              <img src="/images/hero-bois.jpg" alt="Ambiente nocturno en BOIS" />
+              <div>
+                <strong>La Esquina</strong>
+                <span>Cercanía real: charla, luces cálidas y ganas de quedarse.</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card" style="background: rgba(254, 251, 230, 0.08); border-color: rgba(216, 223, 164, 0.35); color: var(--cream)">
+              <span class="card-tag">Directrices para fotografía</span>
+              <h3>Sí buscar en cada toma</h3>
+              <ul class="bullet-list" style="color: rgba(254, 251, 230, 0.9)">
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Luz cálida y luminosa:</strong> aprovechar sol de mañana/tarde o lámparas cálidas bien expuestas.</li>
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Texturas reales:</strong> queso fundido, vapor, crocancia de papas, espuma del café y condensación en copas.</li>
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Paleta coherente:</strong> maderas, dorados, verdes salvia y acentos azul petróleo.</li>
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Aire y encuadre:</strong> producto centrado (ideal <code>4:5</code> y <code>1:1</code>) para adaptar fácil a web e IG.</li>
+              </ul>
+            </article>
+
+            <article class="card" style="background: rgba(254, 251, 230, 0.08); border-color: rgba(216, 223, 164, 0.35); color: var(--cream)">
+              <span class="card-tag">Directrices para fotografía</span>
+              <h3>Qué evitar</h3>
+              <ul class="bullet-list">
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Flash directo o luz fría:</strong> apaga los tonos dorados de la comida y la madera.</li>
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Fotos oscuras o subexpuestas:</strong> siempre priorizar luminosidad cálida, incluso de noche.</li>
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Filtros extremos o look artificial:</strong> la comida tiene que verse tal cual llega a la mesa.</li>
+                <li style="color: rgba(254, 251, 230, 0.9)"><strong>Encuadres demasiado cerrados:</strong> dejar margen alrededor del pan y las papas para recortes.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <img src="/logos/bois-crema.png" alt="BOIS" />
+        <div>
+          <strong>BOIS · café, cantina &amp; hamburguesería</strong><br />
+          Tucumán esq. Castelli · Mar del Plata · WhatsApp +54 9 2234 25-1674
+        </div>
+        <a href="/pedir" class="btn-pill" style="border-color: #D8DFA4; color: #FEFBE6">
+          Ir a /pedir
+        </a>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-open');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-open'), 1800);
+      }
+
+      document.querySelectorAll('.swatch[data-hex]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const hex = btn.getAttribute('data-hex');
+          try {
+            await navigator.clipboard.writeText(hex);
+            showToast('Copiado: ' + hex);
+          } catch {
+            showToast('Color: ' + hex);
+          }
+        });
+      });
+
+      // 33 historias reales con tono BOIS: concretas, tentadoras y cero cursis
+      const PLACAS = [
+        // --- CAFÉ & MAÑANA (5) ---
+        {
+          cat: 'cafe',
+          format: 'Café 1/3 · Charla',
+          bars: [1, 0, 0],
+          theme: 'cream',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Chicos, pasó hoy temprano ☕</span>
+            <div class="ig-chat-bubble">“Che, ¿el café que usan es Cabrales?”</div>
+            <h4 class="placa-title">Mirá lo que le <em>contestamos</em>…</h4>
+          `,
+          foot: 'Pasá a la siguiente →',
+          copyText: 'Chicos, pasó hoy temprano: "Che, ¿el café que usan es Cabrales?" · Mirá lo que le contestamos →',
+          note: 'Arranca como una charla real del mostrador. Deja la curiosidad abierta para que pasen a la siguiente historia.'
+        },
+        {
+          cat: 'cafe',
+          format: 'Café 2/3 · Trivia',
+          bars: [1, 1, 0],
+          theme: 'petrol',
+          handle: '@boiscantina',
+          body: `
+            <p class="placa-copy">A ver quién la acierta sin googlear:</p>
+            <div class="ig-quiz">
+              <div class="ig-quiz-head">¿De qué 3 países viene nuestro café?</div>
+              <div class="ig-quiz-list">
+                <div class="ig-quiz-opt is-win"><span class="ig-quiz-letter">A</span> Brasil, Colombia y Bolivia</div>
+                <div class="ig-quiz-opt"><span class="ig-quiz-letter">B</span> Italia, Perú y Chile</div>
+                <div class="ig-quiz-opt"><span class="ig-quiz-letter">C</span> Ni idea, solo sé que me encanta</div>
+              </div>
+            </div>
+          `,
+          foot: 'Y se tuesta acá nomás →',
+          copyText: '¿De qué 3 países viene nuestro café? A) Brasil, Colombia y Bolivia.',
+          note: 'La opción C con humor hace que cualquiera toque y participe.'
+        },
+        {
+          cat: 'cafe',
+          format: 'Café 3/3 · Cierre',
+          bars: [1, 1, 1],
+          theme: 'sage',
+          handle: '@boiscantina',
+          body: `
+            <h4 class="placa-title">Importado y <em>tostado acá en Mardel</em></h4>
+            <p class="placa-copy">Otro proveedor, otro aroma. Desde las 7:30hs ya está listo.</p>
+            <div class="ig-qbox">
+              <div class="ig-qbox-head">¿Vos qué café pedís siempre?</div>
+              <div class="ig-qbox-input">Contanos acá abajo…</div>
+            </div>
+          `,
+          foot: 'Hay promos de desayuno y merienda',
+          copyText: 'Café importado y tostado acá en Mardel. Otro proveedor, otro aroma. ¿Vos qué café pedís siempre?',
+          note: 'Cierra la duda y abre charla real sobre lo que pide cada uno.'
+        },
+        {
+          cat: 'cafe',
+          format: 'Encuesta · Mañana',
+          bars: [1, 0],
+          theme: 'cream',
+          handle: '@boiscantina',
+          body: `
+            <h4 class="placa-title">Buen día, <em>¿cómo arrancás?</em></h4>
+            <p class="placa-copy">Ya prendimos la máquina. Lun a Vie 7:30hs · Sábados 9hs.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-q">Para hoy a la mañana:</div>
+              <div class="ig-poll-opts">
+                <div class="ig-poll-opt">🥐 Medialunas y café</div>
+                <div class="ig-poll-opt">🥑 Tostón de palta y huevo</div>
+              </div>
+            </div>
+          `,
+          foot: 'Votá y pasate',
+          copyText: 'Buen día, ¿cómo arrancás? Encuesta: Medialunas y café vs Tostón de palta y huevo.',
+          note: 'Usar foto real del mostrador o de la taza bien iluminada de fondo.'
+        },
+        {
+          cat: 'cafe',
+          format: 'Post entreno · Fit',
+          bars: [1],
+          theme: 'sage',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">10% OFF Gym Mode On</span>
+            <h4 class="placa-title">¿Saliste de entrenar? <em>Pasate</em></h4>
+            <p class="placa-copy">Pancake fit, batidos de proteína, huevos con panceta y tostón de palta.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">🥞 Pancake fit</div>
+                <div class="ig-poll-opt" style="flex:1">🥤 Batido prote</div>
+              </div>
+            </div>
+          `,
+          foot: 'Merienda o desayuno',
+          copyText: '¿Saliste de entrenar? 10% OFF Gym Mode On. Pancake fit, batidos de proteína y tostón de palta.',
+          note: 'Directo al que entrena por la zona. Nombrar platos concretos que tienten.'
+        },
+
+        // --- MENÚ DEL DÍA (4) ---
+        {
+          cat: 'menu',
+          format: 'Ensalada · Caro',
+          bars: [1, 0],
+          theme: 'cream',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Hoy en Bois · Veranito</span>
+            <h4 class="placa-title">¡Miren la ensalada que nos preparó <em>Caro hoy</em>!</h4>
+            <p class="placa-copy">Perfecta para el veranito. Venite al salón o pasala a buscar desde las 11hs.</p>
+            <span class="ig-link-sticker">🔗 Preguntá el menú de hoy</span>
+          `,
+          foot: 'Usar foto real de la ensalada',
+          copyText: '¡Miren la ensalada que nos preparó Caro hoy, perfecta para el veranito!',
+          note: 'Poner la foto real de la ensalada recién armada a pantalla completa y sumar este texto encima.'
+        },
+        {
+          cat: 'menu',
+          format: 'Menú · 11 hs',
+          bars: [1, 1],
+          theme: 'photo',
+          img: '/images/menu-dia/bondiola-braseada.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Hoy en Bois</span>
+            <h4 class="placa-title">Tenemos un menú <em>riquísimo</em></h4>
+            <p class="placa-copy">Bondiola braseada con papas españolas. Lun a Vie desde las 11hs.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">🍽️ Salón 20.000</div>
+                <div class="ig-poll-opt" style="flex:1">🛍️ Llevar 15.000</div>
+              </div>
+            </div>
+          `,
+          foot: 'En salón incluye bebida y café',
+          copyText: 'Hoy en Bois tenemos un menú riquísimo: bondiola braseada con papas españolas. Salón 20.000 / Take Away 15.000.',
+          note: 'Subir a las 11hs con la foto real del plato del día. Los dos precios bien claros.'
+        },
+        {
+          cat: 'menu',
+          format: 'Pastas · Mediodía',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/menu-dia/sorrentinos.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Planazo para hoy</span>
+            <h4 class="placa-title">¿Salieron unos <em>sorrentinos caseros</em>?</h4>
+            <p class="placa-copy">Gratinados, bien abundantes y con bebida incluida. Sin cocinar hoy.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">Nivel de ganas de comer pastas:</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:86%"></div>
+                <span class="ig-slider-emoji">🤤</span>
+              </div>
+            </div>
+          `,
+          foot: 'Salón 20.000 · Take Away 15.000',
+          copyText: 'Planazo para hoy: sorrentinos caseros gratinados, con bebida. Salón 20.000 / Llevar 15.000.',
+          note: 'Foto de cerca del queso gratinado. Casi cero texto, puro antojo.'
+        },
+        {
+          cat: 'menu',
+          format: 'Braseado · Sándwich',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/menu-dia/sandwich-braseado.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Saliendo de cocina</span>
+            <h4 class="placa-title">Carne desmenuzada y <em>papas cuña</em></h4>
+            <p class="placa-copy">Para cortar el día con algo bien abundante.</p>
+            <div class="ig-qbox">
+              <div class="ig-qbox-head">¿Qué menú querés que hagamos la semana que viene?</div>
+              <div class="ig-qbox-input">Tirame tu favorito…</div>
+            </div>
+          `,
+          foot: 'Los leemos a todos',
+          copyText: 'Sándwich de carne desmenuzada con papas cuña. ¿Qué menú querés la semana que viene?',
+          note: 'Ideal para día fresco o lluvia. La cajita de preguntas junta ideas reales de clientes.'
+        },
+
+        // --- BURGERS & ANTOJO (10) ---
+        {
+          cat: 'burgers',
+          format: 'Antojo · Final Four',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/final-four.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Bomba 4 quesos</span>
+            <h4 class="placa-title">¿Te tienta una <em>Final Four</em>?</h4>
+            <p class="placa-copy">Roquefort, cheddar, mozzarella y provoleta, cebolla caramelizada, bacon crocante y salsa Chick-fil-A.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">¿Cuántas ganas de entrarle hoy?</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:92%"></div>
+                <span class="ig-slider-emoji">🧀</span>
+              </div>
+            </div>
+          `,
+          foot: 'Pedila doble o triple con papas',
+          copyText: '¿Te tienta una Final Four? Roquefort, cheddar, mozzarella, provoleta, cebolla caramelizada, bacon crocante y salsa Chick-fil-A.',
+          note: 'El nombre grande + los ingredientes que más tienten (roquefort, provoleta, bacon) + slider de queso.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Antojo · Bacon Jam',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/bacon-jam.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">★ Estrella de la casa</span>
+            <h4 class="placa-title">¿Ya probaste la <em>Bacon Jam</em>?</h4>
+            <p class="placa-copy">Cheddar fundido, mermelada casera de bacon, pepino agridulce y salsa BS. Sale con papas.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">Team agridulce:</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:88%"></div>
+                <span class="ig-slider-emoji">🤤</span>
+              </div>
+            </div>
+          `,
+          foot: 'Pedila en /pedir',
+          copyText: '¿Ya probaste la Bacon Jam? Cheddar fundido, mermelada casera de bacon, pepino agridulce y salsa BS.',
+          note: 'Resaltar "mermelada casera de bacon", es el diferencial que nadie más hace igual.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Antojo · Bacon BBQ',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/bacon-bbq.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">La más pedida</span>
+            <h4 class="placa-title">Che, ¿hoy sale una <em>Bacon BBQ</em>?</h4>
+            <p class="placa-copy">Cheddar fundido, bacon crocante y barbacoa. Con papas crocantes.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">Doble · 19.000</div>
+                <div class="ig-poll-opt" style="flex:1">Triple · 22.000</div>
+              </div>
+            </div>
+          `,
+          foot: 'Simple 15.500',
+          copyText: 'Che, ¿hoy sale una Bacon BBQ? Cheddar, bacon crocante y barbacoa. ¿Doble (19.000) o Triple (22.000)?',
+          note: 'Encuesta con tamaño y precio real. Sirve para antojo y para mostrar lo claro que es pedir.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Nueva · Tasty Bites',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/tasty-bites.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">★ Nueva en carta</span>
+            <h4 class="placa-title">¿Te tienta la <em>Tasty Bites</em>?</h4>
+            <p class="placa-copy">Crema ahumada, cheddar, cebolla picada, lechuga fresca y tomate.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">¿Le sumás extra bacon?</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:90%"></div>
+                <span class="ig-slider-emoji">🥓</span>
+              </div>
+            </div>
+          `,
+          foot: 'Extra bacon +1.000',
+          copyText: '¿Te tienta la Tasty Bites? Crema ahumada, cheddar, cebolla picada, lechuga y tomate. ¿Le sumás extra bacon?',
+          note: 'Recordar mencionar siempre la cebolla picada y el tip del extra bacon.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Antojo · Crossover',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/crossover.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Cebolla crispy</span>
+            <h4 class="placa-title">Si te gusta lo crocante, <em>mirá la Crossover</em></h4>
+            <p class="placa-copy">Cebolla crispy dorada, bacon crocante, cheddar y salsa Chick-fil-A.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">Qué tan fan de la cebolla crispy sos:</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:85%"></div>
+                <span class="ig-slider-emoji">🔥</span>
+              </div>
+            </div>
+          `,
+          foot: 'Sale con papas fritas',
+          copyText: 'Si te gusta lo crocante, mirá la Crossover: cebolla crispy, bacon crocante, cheddar y salsa Chick-fil-A.',
+          note: 'Foto bien nítida donde se vea la cebolla crispy dorada.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Antojo · Mex Bois',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/mex-bois.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Planazo Mex</span>
+            <h4 class="placa-title">¿Sale una <em>Mex Bois</em> hoy?</h4>
+            <p class="placa-copy">Guacamole casero, salsa criolla, nachos crocantes, cheddar y bacon en cubos.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">Sí, obvio</div>
+                <div class="ig-poll-opt" style="flex:1">Con extra cheddar</div>
+              </div>
+            </div>
+          `,
+          foot: 'También en promo Noche Mex',
+          copyText: '¿Sale una Mex Bois hoy? Guacamole casero, criolla, nachos, cheddar y bacon en cubos.',
+          note: 'Ideal para los miércoles de Noche Mex. Foto bien colorida con el guacamole.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Antojo · Argenbois',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/burger-de-la-semana.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Provoleta &amp; Chimi</span>
+            <h4 class="placa-title">Te presentamos la <em>Argenbois</em></h4>
+            <p class="placa-copy">Provoleta, chimi, morrones asados, huevo a la plancha, alioli y berenjenas al escabeche.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">Nivel de manija:</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:94%"></div>
+                <span class="ig-slider-emoji">🇦🇷</span>
+              </div>
+            </div>
+          `,
+          foot: 'Pedila doble o triple',
+          copyText: 'Te presentamos la Argenbois: provoleta, chimi, morrones asados, huevo a la plancha, alioli y berenjenas al escabeche.',
+          note: 'Perfecta para días de partido o fines de semana.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Antojo · Onion BS',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/onion-bs.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Estilo Oklahoma</span>
+            <h4 class="placa-title">Sencilla y <em>mortal</em>: Onion BS</h4>
+            <p class="placa-copy">Cebolla smasheada directo a la plancha y cheddar fundido. Nada más hace falta.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">Así solita</div>
+                <div class="ig-poll-opt" style="flex:1">Con extra huevo</div>
+              </div>
+            </div>
+          `,
+          foot: 'Doble 18.500 · Con papas',
+          copyText: 'Onion BS estilo Oklahoma: cebolla smasheada a la plancha y cheddar fundido.',
+          note: 'Para los que aman la burger sin mil vueltas, pura costra y sabor.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Duelo · ¿Cuál va?',
+          bars: [1, 1],
+          isVersus: true,
+          img1: '/images/burgers/tasty-bites.jpg',
+          img2: '/images/burgers/final-four.jpg',
+          theme: 'photo',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-versus-pill">¿A cuál le entrás hoy?</span>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+              <span class="ig-tag-sticker">Arriba: Tasty Bites</span>
+              <span class="ig-versus-pill" style="background:#D8DFA4">o</span>
+              <span class="ig-tag-sticker" style="background:#FEFBE6;transform:rotate(2deg)">Abajo: Final Four</span>
+            </div>
+            <div class="ig-poll" style="margin-top:4px">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">Tasty Bites</div>
+                <div class="ig-poll-opt" style="flex:1">Final Four</div>
+              </div>
+            </div>
+          `,
+          foot: '¡A ver cuál gana!',
+          copyText: 'Duelo de hoy: ¿Tasty Bites o Final Four? ¡A ver cuál gana!',
+          note: 'Se puede ir rotando con cualquier par de burgers de la carta.'
+        },
+        {
+          cat: 'burgers',
+          format: 'Planazo · 2 × 35.000',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/burgers/cheeseburger.jpg',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Todos los días</span>
+            <div class="ig-big-stat">2 × 35.000</div>
+            <p class="placa-copy">Dos burgers dobles <strong>con papas incluidas</strong>. Cada día vamos rotando las que entran.</p>
+            <span class="ig-link-sticker">🔗 Mirá cuáles tocan hoy</span>
+          `,
+          foot: 'Take Away &amp; Delivery',
+          copyText: 'Planazo para hoy: 2 burgers dobles con papas x 35.000. Cada día rotamos las que entran. Link: /pedir.',
+          note: 'Precio gigante y foto real de fondo. El sticker lleva directo a /pedir.'
+        },
+
+        // --- PEDIR DIRECTO (4) ---
+        {
+          cat: 'pedir',
+          format: 'Charla · Por qué',
+          bars: [1, 0, 0],
+          theme: 'cream',
+          handle: '@boisburgers',
+          body: `
+            <div class="ig-chat-bubble">“Che, ¿por qué en las apps me sale más cara la burger?”</div>
+            <div class="ig-chat-bubble is-reply">Porque te cobran comisión 😅 En nuestra web pagás el precio real.</div>
+          `,
+          foot: 'Te muestro cómo pedir →',
+          copyText: 'Che, ¿por qué en las apps sale más cara? Porque cobran comisión. En nuestra web pagás el precio real.',
+          note: 'Formato burbuja de chat que se lee en 2 segundos y explica el beneficio sin vueltas.'
+        },
+        {
+          cat: 'pedir',
+          format: 'Cómo pedir · 1 min',
+          bars: [1, 1, 0],
+          theme: 'petrol',
+          handle: '@boisburgers',
+          body: `
+            <h4 class="placa-title">En 1 minuto ya <em>estás comiendo</em></h4>
+            <div class="ig-steps-list">
+              <div class="ig-step-row"><span class="ig-step-num">1</span> Entrás a /pedir desde acá</div>
+              <div class="ig-step-row"><span class="ig-step-num">2</span> Armás tu burger como te gusta</div>
+              <div class="ig-step-row"><span class="ig-step-num">3</span> Nos cae directo a WhatsApp</div>
+            </div>
+            <span class="ig-link-sticker">🔗 bois-cantina.vercel.app/pedir</span>
+          `,
+          foot: 'Guardala para cuando pinte',
+          copyText: 'En 1 minuto ya estás comiendo: 1) /pedir 2) Armás tu burger 3) Nos cae a WhatsApp.',
+          note: 'Fijar en destacadas como "Cómo pedir". Si va con video de pantalla, mejor.'
+        },
+        {
+          cat: 'pedir',
+          format: 'Tip · Efectivo',
+          bars: [1, 1, 1],
+          theme: 'sage',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Si pasás por acá…</span>
+            <div class="ig-big-stat">10% OFF</div>
+            <p class="placa-copy">Pagando en efectivo en salón o take away. Retiro por la esquina sin cargo.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">🛵 Que me la traigan</div>
+                <div class="ig-poll-opt" style="flex:1">🛍️ Paso a buscarla</div>
+              </div>
+            </div>
+          `,
+          foot: 'Tucumán esq. Castelli',
+          copyText: 'Si pasás por acá tenés 10% OFF en efectivo en salón y take away. ¿Delivery o retiro?',
+          note: 'Contado como un datazo útil, nada de folleto frío.'
+        },
+        {
+          cat: 'pedir',
+          format: 'Sin TACC & Vegano',
+          bars: [1],
+          theme: 'cream',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Para que sepas</span>
+            <h4 class="placa-title">¿Pedís <em>Sin TACC</em> o <em>vegano</em>?</h4>
+            <p class="placa-copy">Cualquier burger de la carta sale con pan sin gluten o medallón vegano.</p>
+            <div class="ig-qbox">
+              <div class="ig-qbox-head">¿Querés chequear algún ingrediente?</div>
+              <div class="ig-qbox-input">Preguntanos por acá…</div>
+            </div>
+          `,
+          foot: 'Avisanos al armar tu pedido',
+          copyText: '¿Pedís Sin TACC o vegano? Cualquier burger sale con pan sin gluten o medallón vegano. Avisanos al pedir.',
+          note: 'Directo e informativo, sin slogans cursis. Poner foto de una burger linda si se quiere.'
+        },
+
+        // --- COCTELERÍA & SALÓN (5) ---
+        {
+          cat: 'salon',
+          format: 'Coctelería de autor',
+          bars: [1, 0],
+          theme: 'photo',
+          img: '/images/cocteleria/gin-tonic.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Nuestra barra</span>
+            <h4 class="placa-title">Tentate con nuestra <em>coctelería de autor</em></h4>
+            <p class="placa-copy">Penicillin, Whisky Sour, Espresso Martini, Negroni Cantinero y clásicos.</p>
+            <span class="ig-link-sticker">🔗 Mirá la carta de tragos</span>
+          `,
+          foot: 'Jue a Dom · Tucumán y Castelli',
+          copyText: 'Tentate con nuestra coctelería de autor: Penicillin, Whisky Sour, Espresso Martini, Negroni Cantinero y clásicos.',
+          note: 'Nombrar los tragos de autor concretos. La gente se tienta con nombres reales, no frases vacías.'
+        },
+        {
+          cat: 'salon',
+          format: 'Tarde · 17 hs',
+          bars: [1, 1],
+          theme: 'photo',
+          img: '/images/cocteleria/aperol-spritz.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Desde las 17hs</span>
+            <h4 class="placa-title">¿Venís a cortar la tarde <em>con unos tragos?</em></h4>
+            <p class="placa-copy">Te esperamos con vermut a <strong>6.000</strong> y Happy Hour hasta las 20hs.</p>
+            <div class="ig-slider">
+              <div class="ig-slider-label">¿Qué tan cerca estás de brindar hoy?</div>
+              <div class="ig-slider-track">
+                <div class="ig-slider-fill" style="width:82%"></div>
+                <span class="ig-slider-emoji">🍹</span>
+              </div>
+            </div>
+          `,
+          foot: 'Subir tipo 16:30hs',
+          copyText: '¿Venís a cortar la tarde con unos tragos? Te esperamos desde las 17hs con vermut a 6.000.',
+          note: 'Subir media hora antes del Happy Hour para ganar la decisión de "qué hacemos al salir".'
+        },
+        {
+          cat: 'salon',
+          format: 'After Office para 2',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/lugar/barra-amigos.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Planazo para hoy</span>
+            <h4 class="placa-title">After de a dos <em>en la esquina</em></h4>
+            <div class="ig-big-stat">Desde 20.000</div>
+            <p class="placa-copy">Combos para picar, brindar y charlar tranquilos.</p>
+            <span class="ig-link-sticker">🔗 Consultá combos por WA</span>
+          `,
+          foot: 'Mandáselo a quien ya sabés ↗',
+          copyText: 'Planazo para hoy: After para 2 desde 20.000 en BOIS. Mandáselo a quien ya sabés.',
+          note: 'Foto real de la barra con luz cálida. "Mandáselo a quien ya sabés" genera envíos reales por privado.'
+        },
+        {
+          cat: 'salon',
+          format: 'Birras & Juegos',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/lugar/juegos-birra.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Jue a Dom</span>
+            <h4 class="placa-title">La Paloma bien fría <em>y juegos de mesa</em></h4>
+            <p class="placa-copy">Jenga, Generala y UNO para quedarse un rato largo.</p>
+            <div class="ig-poll">
+              <div class="ig-poll-opts" style="flex-direction:row">
+                <div class="ig-poll-opt" style="flex:1">🪵 Jenga</div>
+                <div class="ig-poll-opt" style="flex:1">🃏 UNO</div>
+              </div>
+            </div>
+          `,
+          foot: 'Tucumán esq. Castelli',
+          copyText: 'La Paloma bien fría, Jenga, Generala y UNO en BOIS. ¿Hoy toca Jenga o UNO?',
+          note: 'Foto real de la heladera y los juegos. Muestra el diferencial de venir al salón.'
+        },
+        {
+          cat: 'salon',
+          format: 'Cumples & Partidos',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/lugar/fachada-noche.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">¿Se viene tu cumple?</span>
+            <h4 class="placa-title">Vos traé a tu gente, <em>nosotros armamos la mesa</em></h4>
+            <p class="placa-copy">Salón, deck exterior, buena música y todos los partidos en vivo.</p>
+            <span class="ig-link-sticker">🔗 Chusmeá /cumples</span>
+          `,
+          foot: 'A 5 cuadras de Paseo Aldrey',
+          copyText: '¿Se viene tu cumple? Vos traé a tu gente, nosotros armamos la mesa. Reservá en /cumples.',
+          note: 'Usar fachada de noche o un video real de mesa festejando.'
+        },
+
+        // --- HOY EN NUESTRAS RESEÑAS FAVORITAS (5) ---
+        {
+          cat: 'social',
+          format: 'Reseña favorita #1',
+          bars: [1, 0, 0],
+          theme: 'cream',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Hoy en nuestras reseñas favoritas:</span>
+            <div class="ig-review-card">
+              <div class="ig-review-head">
+                <span class="ig-review-author">
+                  <img src="/images/reviews/antonella.png" alt="Antonella Michielin" class="ig-review-avatar" />
+                  <span>Antonella Michielin</span>
+                </span>
+                <span class="ig-review-score">
+                  <span class="ig-review-stars">★★★★★</span>
+                  <span class="ig-review-count">5.0 / 5</span>
+                </span>
+              </div>
+              <p class="ig-review-text">“Exquisita la hamburguesa, si cerrás los ojos se disfruta el doble. Las papas un mil. El Aperol me dejó sin palabras.”</p>
+              <span class="ig-review-foot">Google Maps · Local Guide · 4.9★ (302 opiniones)</span>
+            </div>
+          `,
+          foot: '¡Gracias Anto! 💛',
+          copyText: 'Hoy en nuestras reseñas favoritas: Antonella Michielin (5/5 ★★★★★) — "Exquisita la hamburguesa, las papas un mil y el Aperol me dejó sin palabras."',
+          note: 'Poner captura real de Google + el contador de estrellas. Agradecer siempre por el nombre.'
+        },
+        {
+          cat: 'social',
+          format: 'Reseña favorita #2',
+          bars: [1, 1, 0],
+          theme: 'petrol',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Hoy en nuestras reseñas favoritas:</span>
+            <div class="ig-review-card">
+              <div class="ig-review-head">
+                <span class="ig-review-author">
+                  <img src="/images/reviews/tobias.png" alt="Tobias Vidal" class="ig-review-avatar" />
+                  <span>Tobias Vidal</span>
+                </span>
+                <span class="ig-review-score">
+                  <span class="ig-review-stars">★★★★★</span>
+                  <span class="ig-review-count">5.0 / 5</span>
+                </span>
+              </div>
+              <p class="ig-review-text">“Fui por un trago y la vibra del lugar me llevó a terminar tomando cuatro. La calidad humana es única.”</p>
+              <span class="ig-review-foot">Google Maps · Local Guide · 4.9★ (302 opiniones)</span>
+            </div>
+          `,
+          foot: '¡Te esperamos de nuevo, Tobi!',
+          copyText: 'Hoy en nuestras reseñas favoritas: Tobias Vidal (5/5 ★★★★★) — "Fui por un trago y la vibra del lugar me llevó a terminar tomando cuatro."',
+          note: 'Genial para subir un jueves o viernes antes de abrir la barra.'
+        },
+        {
+          cat: 'social',
+          format: 'Reseña favorita #3',
+          bars: [1, 1, 1],
+          theme: 'sage',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Hoy en nuestras reseñas favoritas:</span>
+            <div class="ig-review-card">
+              <div class="ig-review-head">
+                <span class="ig-review-author">
+                  <img src="/images/reviews/anselmo.png" alt="Anselmo Gomez" class="ig-review-avatar" />
+                  <span>Anselmo Gomez</span>
+                </span>
+                <span class="ig-review-score">
+                  <span class="ig-review-stars">★★★★★</span>
+                  <span class="ig-review-count">5.0 / 5</span>
+                </span>
+              </div>
+              <p class="ig-review-text">“Mención honorífica para las papas que es insulto llamarlas guarnición, son un plato principal, crocancia perfecta.”</p>
+              <span class="ig-review-foot">Google Maps · 4.9★ (302 opiniones)</span>
+            </div>
+          `,
+          foot: '¡Gracias Anselmo por el aguante!',
+          copyText: 'Hoy en nuestras reseñas favoritas: Anselmo Gomez (5/5 ★★★★★) — "Mención honorífica para las papas que es insulto llamarlas guarnición."',
+          note: 'Súper tentadora y graciosa. Acompañar con foto o video de papas recién salidas.'
+        },
+        {
+          cat: 'social',
+          format: 'Reseña favorita #4',
+          bars: [1],
+          theme: 'photo',
+          img: '/images/lugar/experiencia-burger.jpg',
+          handle: '@boiscantina',
+          body: `
+            <span class="ig-tag-sticker">Hoy en nuestras reseñas favoritas:</span>
+            <div class="ig-review-card">
+              <div class="ig-review-head">
+                <span class="ig-review-author">
+                  <img src="/images/reviews/barbara.png" alt="Barbara Prada" class="ig-review-avatar" />
+                  <span>Barbara Prada</span>
+                </span>
+                <span class="ig-review-score">
+                  <span class="ig-review-stars">★★★★★</span>
+                  <span class="ig-review-count">5.0 / 5</span>
+                </span>
+              </div>
+              <p class="ig-review-text">“Si hubiera 10 estrellas, se las pondríamos. Se transformará en un must cada vez que visitemos Mardel.”</p>
+              <span class="ig-review-foot">Google Maps · Local Guide · 4.9★ (302 opiniones)</span>
+            </div>
+            <span class="ig-link-sticker">🔗 Leé las 302 opiniones</span>
+          `,
+          foot: '¡Los esperamos siempre, Barbi!',
+          copyText: 'Hoy en nuestras reseñas favoritas: Barbara Prada (5/5 ★★★★★) — "Si hubiera 10 estrellas, se las pondríamos. Un must cada vez que visitemos Mardel."',
+          note: 'Excelente para turistas en temporada. Foto real de burger en la mesa atrás.'
+        },
+        {
+          cat: 'social',
+          format: 'Reseña favorita #5',
+          bars: [1],
+          theme: 'cream',
+          handle: '@boisburgers',
+          body: `
+            <span class="ig-tag-sticker">Hoy en nuestras reseñas favoritas:</span>
+            <div class="ig-review-card">
+              <div class="ig-review-head">
+                <span class="ig-review-author">
+                  <img src="/images/reviews/gabriel.png" alt="Gabriel Franco" class="ig-review-avatar" />
+                  <span>Gabriel Franco</span>
+                </span>
+                <span class="ig-review-score">
+                  <span class="ig-review-stars">★★★★★</span>
+                  <span class="ig-review-count">5.0 / 5</span>
+                </span>
+              </div>
+              <p class="ig-review-text">“Las burgas, 10 puntos, pan, contenido, carne, todo a tope. Pd: el baño estaba más hermoso que el de mi casa.”</p>
+              <span class="ig-review-foot">Google Maps · 4.9★ (302 opiniones)</span>
+            </div>
+          `,
+          foot: '¡Gracias Gabi! 😂',
+          copyText: 'Hoy en nuestras reseñas favoritas: Gabriel Franco (5/5 ★★★★★) — "Las burgas 10 puntos. Pd: el baño estaba más hermoso que el de mi casa."',
+          note: 'El toque de humor del baño la hace inolvidable. La gente la lee entera y se ríe.'
+        }
+      ];
+
+      const track = document.getElementById('placasTrack');
+      const counter = document.getElementById('placasCounter');
+      const prevBtn = document.getElementById('placasPrev');
+      const nextBtn = document.getElementById('placasNext');
+      let currentFilter = 'todas';
+
+      function getFiltered() {
+        return currentFilter === 'todas'
+          ? PLACAS
+          : PLACAS.filter((p) => p.cat === currentFilter);
+      }
+
+      function updateCounter() {
+        const items = track.querySelectorAll('.placa-item');
+        if (!items.length) {
+          counter.textContent = '00 / 00';
+          return;
+        }
+        const firstW = items[0].getBoundingClientRect().width + 18;
+        const idx = Math.min(
+          items.length,
+          Math.max(1, Math.round(track.scrollLeft / firstW) + 1)
+        );
+        counter.textContent =
+          String(idx).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+      }
+
+      function renderPlacas() {
+        const list = getFiltered();
+        track.innerHTML = '';
+        list.forEach((p, i) => {
+          const barsHtml = (p.bars || [1])
+            .map((b) => `<span class="ig-bar ${b ? 'is-done' : ''}"></span>`)
+            .join('');
+          const bgHtml = p.isVersus
+            ? `<div class="ig-versus-bg"><img src="${p.img1}" alt="" loading="lazy" /><img src="${p.img2}" alt="" loading="lazy" /></div>`
+            : p.img
+            ? `<img src="${p.img}" alt="" class="placa-bg-img" loading="lazy" />`
+            : '';
+
+          const item = document.createElement('article');
+          item.className = 'placa-item';
+          item.innerHTML = `
+            <div class="placa-card theme-${p.theme}">
+              ${bgHtml}
+              <div>
+                <div class="ig-bars">${barsHtml}</div>
+                <div class="placa-top">
+                  <span class="ig-profile">
+                    <img src="/logos/bs-azul-verde.png" alt="BOIS" class="ig-avatar" />
+                    <span>${p.handle}</span>
+                  </span>
+                  <span class="placa-format-pill">${p.format}</span>
+                </div>
+              </div>
+              <div class="placa-body">${p.body}</div>
+              <div class="placa-bottom">
+                <span class="placa-swipe-hint">${p.foot}</span>
+                <span class="placa-swipe-hint">${String(i + 1).padStart(2, '0')}/${String(list.length).padStart(2, '0')}</span>
+              </div>
+            </div>
+            <div class="placa-note-box">
+              <strong>Nota para el diseñador</strong>
+              <p>${p.note}</p>
+              <button type="button" class="btn-copy-placa" data-copy-idx="${i}">Copiar idea / texto</button>
+            </div>
+          `;
+          track.appendChild(item);
+        });
+        track.scrollLeft = 0;
+        updateCounter();
+
+        track.querySelectorAll('.btn-copy-placa').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const p = list[Number(btn.getAttribute('data-copy-idx'))];
+            try {
+              await navigator.clipboard.writeText(p.copyText);
+              showToast('Idea copiada');
+            } catch {
+              showToast('Listo para copiar');
+            }
+          });
+        });
+      }
+
+      document.querySelectorAll('.placa-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.placa-filter-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentFilter = btn.getAttribute('data-cat');
+          renderPlacas();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const card = track.querySelector('.placa-item');
+        const step = card ? card.getBoundingClientRect().width + 18 : 314;
+        track.scrollBy({ left: -step, behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const card = track.querySelector('.placa-item');
+        const step = card ? card.getBoundingClientRect().width + 18 : 314;
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      });
+
+      track.addEventListener('scroll', () => {
+        window.requestAnimationFrame(updateCounter);
+      });
+
+      renderPlacas();
+    </script>
+  </body>
+</html>

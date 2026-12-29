@@ -318,14 +318,17 @@ export default function App() {
 
   const addPromoInline = (promo) => {
     const itemKey = promo.id;
-    showCartToast(`¡Sumaste Promo ${promo.name}!`);
+    const promoDisplayName = promo.messageLabel
+      ? `${promo.messageLabel}: ${promo.name}`
+      : `Promo: ${promo.name}`;
+    showCartToast(`¡Sumaste ${promoDisplayName}!`);
     trackEvent('add_to_cart', {
       currency: 'ARS',
       value: promo.price,
       items: [
         {
           item_id: promo.id,
-          item_name: `Promo: ${promo.name}`,
+          item_name: promoDisplayName,
           item_variant: promo.subtitle,
           price: promo.price,
           quantity: 1,
@@ -345,7 +348,7 @@ export default function App() {
         {
           key: itemKey,
           burgerId: promo.id,
-          name: `Promo: ${promo.name}`,
+          name: promoDisplayName,
           size: '2 dobles',
           basePrice: promo.price,
           extras: [],
@@ -786,6 +789,10 @@ export default function App() {
                   <span className="hero-title-line">de Mar del Plata</span>
                 </span>
               </h1>
+
+              <p className="hero-voice-lead">
+                <strong>{SITE_CONFIG.taglineClosing}</strong>
+              </p>
 
               {/* Insignia de Reputación 4.9★ entre el título y el CTA principal */}
               <a
@@ -1673,8 +1680,8 @@ export default function App() {
                               <div
                                 className="review-avatar-fallback"
                                 style={{
-                                  backgroundColor: rev.avatarBg || '#1A4861',
-                                  color: rev.avatarColor || '#FCFBE4',
+                                  backgroundColor: rev.avatarBg || '#1B4860',
+                                  color: rev.avatarColor || '#FEFBE6',
                                 }}
                               >
                                 {rev.initials}
@@ -1789,8 +1796,14 @@ export default function App() {
                 <MapPin size={14} /> {SITE_CONFIG.about.eyebrow}
               </span>
               <h2 className="section-title about-plans-title">{SITE_CONFIG.about.title}</h2>
-              {SITE_CONFIG.about.intro && (
-                <p className="about-plans-intro">{renderRichText(SITE_CONFIG.about.intro)}</p>
+              {Array.isArray(SITE_CONFIG.about.manifesto) && (
+                <div className="about-plans-manifesto">
+                  {SITE_CONFIG.about.manifesto.map((paragraph, idx) => (
+                    <p key={idx} className={idx === 0 ? 'about-manifesto-lead' : 'about-plans-intro'}>
+                      {renderRichText(paragraph)}
+                    </p>
+                  ))}
+                </div>
               )}
             </div>
 
