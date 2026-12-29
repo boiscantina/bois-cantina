@@ -77,10 +77,12 @@ export default function BurgerMenuDrawer({
   const [openCartExtrasMap, setOpenCartExtrasMap] = useState({});
   const [zoomedBurger, setZoomedBurger] = useState(null);
   const [modalExtras, setModalExtras] = useState([]);
+  const [modalQty, setModalQty] = useState(1);
   const allExtras = SITE_CONFIG.burgerExtras || [];
 
   const openBurgerModal = (burgerObj, fallbackObj = null) => {
     setModalExtras([]);
+    setModalQty(1);
     if (burgerObj) {
       setZoomedBurger({
         ...burgerObj,
@@ -102,8 +104,9 @@ export default function BurgerMenuDrawer({
     });
   };
 
-  const addBurgerFromModal = (burger, size, extrasList = []) => {
+  const addBurgerFromModal = (burger, size, extrasList = [], qty = 1) => {
     setActiveBurgerId(burger.id);
+    const addCount = Math.max(1, Number(qty) || 1);
     const basePrice = burger.prices[size];
     const extrasSum = extrasList.reduce((sum, e) => sum + e.price, 0);
     const finalPrice = basePrice + extrasSum;
@@ -114,14 +117,14 @@ export default function BurgerMenuDrawer({
 
     trackEvent('add_to_cart', {
       currency: 'ARS',
-      value: finalPrice,
+      value: finalPrice * addCount,
       items: [
         {
           item_id: burger.id,
           item_name: burger.name,
           item_variant: size,
           price: finalPrice,
-          quantity: 1,
+          quantity: addCount,
         },
       ],
     });
@@ -132,7 +135,7 @@ export default function BurgerMenuDrawer({
         const updated = [...prev];
         updated[existingIndex] = {
           ...updated[existingIndex],
-          quantity: updated[existingIndex].quantity + 1,
+          quantity: updated[existingIndex].quantity + addCount,
         };
         return updated;
       }
@@ -146,7 +149,7 @@ export default function BurgerMenuDrawer({
           basePrice,
           extras: extrasList,
           price: finalPrice,
-          quantity: 1,
+          quantity: addCount,
           image: burger.image,
           note: '',
         },
@@ -160,7 +163,8 @@ export default function BurgerMenuDrawer({
         extrasList.length > 0
           ? ` (+${extrasList.map((e) => e.name).join(', ')})`
           : '';
-      onItemAdded(`¡Sumaste ${burger.name} ${sizeLabel}${extrasSuffix}!`);
+      const qtyPrefix = addCount > 1 ? `${addCount}x ` : '';
+      onItemAdded(`¡Sumaste ${qtyPrefix}${burger.name} ${sizeLabel}${extrasSuffix}!`);
     }
     setTimeout(() => {
       setAddedAnimationId(null);
@@ -168,6 +172,7 @@ export default function BurgerMenuDrawer({
 
     setZoomedBurger(null);
     setModalExtras([]);
+    setModalQty(1);
   };
 
   // Promo exclusiva del día en Argentina
@@ -648,7 +653,13 @@ export default function BurgerMenuDrawer({
                     burger.defaultSize ||
                     Object.keys(burger.prices)[0];
                   const itemKey = `${burger.id}_${currentSize}`;
-                  const cartItem = cart.find((i) => i.key === itemKey);
+                  const matchingItemsForSize = cart.filter(
+                    (i) => !i.isPromo && i.burgerId === burger.id && i.size === currentSize
+                  );
+                  const cardQty = matchingItemsForSize.reduce((sum, i) => sum + i.quantity, 0);
+                  const itemToDecrement =
+                    matchingItemsForSize.find((i) => i.key === itemKey) ||
+                    matchingItemsForSize[matchingItemsForSize.length - 1];
                   const isAdded = addedAnimationId === burger.id;
 
                   return (
@@ -721,7 +732,7 @@ export default function BurgerMenuDrawer({
                           })}
                         </div>
 
-                        {cartItem ? (
+                        {cardQty > 0 && itemToDecrement ? (
                           <div
                             className="drawer-card-qty-stepper"
                             onClick={(e) => e.stopPropagation()}
@@ -730,13 +741,13 @@ export default function BurgerMenuDrawer({
                             <button
                               type="button"
                               className="btn-drawer-stepper"
-                              onClick={() => updateQuantity(cartItem.key, -1)}
+                              onClick={() => updateQuantity(itemToDecrement.key, -1)}
                               aria-label="Quitar una unidad"
                             >
-                              {cartItem.quantity === 1 ? <Trash2 size={15} /> : <Minus size={15} />}
+                              {cardQty === 1 ? <Trash2 size={15} /> : <Minus size={15} />}
                             </button>
                             <span className="drawer-stepper-status">
-                              <strong>{cartItem.quantity}</strong> en tu pedido
+                              <strong>{cardQty}</strong> en tu pedido
                             </span>
                             <button
                               type="button"
@@ -1172,6 +1183,11 @@ export default function BurgerMenuDrawer({
         const modalBasePrice = modalBurger ? modalBurger.prices[modalSize] : 0;
         const modalExtrasSum = modalExtras.reduce((sum, e) => sum + e.price, 0);
         const modalFinalPrice = modalBasePrice + modalExtrasSum;
+        const modalBurgerInCartQty = modalBurger
+          ? cart
+              .filter((i) => !i.isPromo && i.burgerId === modalBurger.id)
+              .reduce((sum, i) => sum + i.quantity, 0)
+          : 0;
 
         return (
           <div
@@ -1274,17 +1290,56 @@ export default function BurgerMenuDrawer({
                       </div>
                     )}
 
-                    {/* Botón Agregar al pedido con total en vivo */}
-                    <button
-                      type="button"
-                      className="btn-drawer-modal-add"
-                      onClick={() => addBurgerFromModal(modalBurger, modalSize, modalExtras)}
-                    >
-                      <Plus size={17} />
-                      <span>
-                        Agregar al pedido · ${modalFinalPrice.toLocaleString('es-AR')}
-                      </span>
-                    </button>
+                    {/* Cantidad + Botón Agregar al pedido con total en vivo */}
+                    <div className="drawer-modal-action-row">
+                      <div className="drawer-modal-qty-stepper" aria-label="Cantidad a agregar">
+                        <button
+                          type="button"
+                          className="btn-drawer-modal-qty"
+                          onClick={() => setModalQty((q) => Math.max(1, q - 1))}
+                          disabled={modalQty <= 1}
+                          aria-label="Restar unidad"
+                        >
+                          <Minus size={15} />
+                        </button>
+                        <span className="drawer-modal-qty-val">{modalQty}</span>
+                        <button
+                          type="button"
+                          className="btn-drawer-modal-qty"
+                          onClick={() => setModalQty((q) => q + 1)}
+                          aria-label="Sumar unidad"
+                        >
+                          <Plus size={15} />
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="btn-drawer-modal-add"
+                        onClick={() =>
+                          addBurgerFromModal(modalBurger, modalSize, modalExtras, modalQty)
+                        }
+                      >
+                        <Plus size={17} />
+                        <span>
+                          Agregar · ${(modalFinalPrice * modalQty).toLocaleString('es-AR')}
+                        </span>
+                      </button>
+                    </div>
+
+                    {/* Contador en vivo del pedido actual (sincronizado con el carrito) */}
+                    {totalBurgers > 0 && (
+                      <div className="drawer-modal-cart-status">
+                        <span>
+                          🍔 <strong>{totalBurgers}</strong>{' '}
+                          {totalBurgers === 1 ? 'burger' : 'burgers'} en tu pedido
+                          {modalBurgerInCartQty > 0
+                            ? ` (${modalBurgerInCartQty} ${modalBurger.name})`
+                            : ''}
+                        </span>
+                        <strong>${totalPrice.toLocaleString('es-AR')}</strong>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
