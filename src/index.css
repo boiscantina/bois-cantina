@@ -13668,6 +13668,16 @@ body {
   font-family: var(--font-display);
 }
 
+.drawer-location-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #4A6D80;
+  line-height: 1.25;
+  margin-bottom: 2px;
+}
+
 .drawer-subtitle {
   color: #355d73;
 }

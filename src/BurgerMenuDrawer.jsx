@@ -558,6 +558,9 @@ export default function BurgerMenuDrawer({
               className="drawer-brand-logo"
             />
             <div className="drawer-header-info">
+              <span className="drawer-location-kicker">
+                Tucumán esquina Castelli - Mar del Plata - Argentina
+              </span>
               {step === 'checkout' ? (
                 <>
                   <h2 className="drawer-title">Confirmar tu pedido</h2>
