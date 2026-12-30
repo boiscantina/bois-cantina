@@ -1,6 +1,6 @@
 # BOIS · Manual Básico de Branding
 
-> Lineamientos de marca interpretados a partir de la web oficial de **BOIS** (`https://bois-cantina.vercel.app`) y la voz del dueño. Sirve como guía base para redes, diseño gráfico, fotografía, publicidad y redacción.
+> Lineamientos de marca interpretados a partir de la web oficial de **BOIS** (`https://boiscantina.com.ar`) y la voz del dueño. Sirve como guía base para redes, diseño gráfico, fotografía, publicidad y redacción.
 
 ---
 
@@ -99,7 +99,7 @@ Dejar de comunicar "un local más" y posicionar **BOIS como una esquina que resu
 - **Rol por canal:** **Instagram** (antojo visual + historias diarias), **Google Maps** (descubrimiento local y turístico), **Google Ads** (campañas por franja horaria: día café/menú, noche burgers), **WhatsApp** (cierre cálido y rápido).
 
 ### Canales oficiales
-- **Web:** `https://bois-cantina.vercel.app`
+- **Web:** `https://boiscantina.com.ar`
 - **WhatsApp (pedidos y reservas):** `+54 9 2234 25-1674`
 - **Instagram:** `@boisburgers` · `@boiscantina`
 - **Horarios:** Lun–Vie **7:30 a 00 hs** · Sáb **9 a 00 hs** · Dom **19 a 00 hs** *(Delivery: Lun–Sáb 12 a 15:30 hs · Lun–Dom 19 a 23:30 hs)*

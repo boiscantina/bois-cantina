@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>BOIS · Manual Básico de Branding</title>
     <link rel="icon" type="image/png" href="/favicon.png?v=3" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1641,9 +1642,226 @@
           flex: 0 0 82vw;
         }
       }
+
+      /* Pantalla de acceso privado BOIS */
+      html.bois-locked body {
+        background: #1B4860 !important;
+        overflow: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      html.bois-locked body > :not(#bois-lock-screen) {
+        display: none !important;
+      }
+      html:not(.bois-locked) #bois-lock-screen {
+        display: none !important;
+      }
+      #bois-lock-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: radial-gradient(circle at top, #215570 0%, #14374A 100%);
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .bois-lock-card {
+        width: 100%;
+        max-width: 400px;
+        background: #FEFBE6;
+        color: #1B4860;
+        border: 2px solid #D8DFA4;
+        border-radius: 22px;
+        padding: 32px 26px 26px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+        text-align: center;
+      }
+      .bois-lock-logo {
+        height: 46px;
+        width: auto;
+        margin: 0 auto 14px;
+        display: block;
+      }
+      .bois-lock-kicker {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #ECEFD6;
+        color: #1B4860;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .bois-lock-title {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.65rem;
+        line-height: 1.1;
+        margin: 0 0 8px;
+        color: #1B4860;
+      }
+      .bois-lock-sub {
+        font-size: 0.88rem;
+        color: #2E566A;
+        margin: 0 0 20px;
+        line-height: 1.45;
+      }
+      .bois-lock-field {
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .bois-lock-input {
+        width: 100%;
+        padding: 12px 46px 12px 14px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(27, 72, 96, 0.28);
+        background: #FFFFFF;
+        color: #1B4860;
+        font-size: 0.96rem;
+        font-family: inherit;
+        font-weight: 600;
+        outline: none;
+      }
+      .bois-lock-input:focus {
+        border-color: #1B4860;
+        box-shadow: 0 0 0 3px rgba(216, 223, 164, 0.65);
+      }
+      .bois-lock-toggle {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        color: #2E566A;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 6px;
+        font-family: inherit;
+      }
+      .bois-lock-btn {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 0;
+        background: #1B4860;
+        color: #FEFBE6;
+        font-size: 0.94rem;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background-color 0.15s ease;
+      }
+      .bois-lock-btn:hover {
+        background: #14374A;
+      }
+      .bois-lock-error {
+        min-height: 18px;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #B91C1C;
+      }
+      .bois-lock-back {
+        display: inline-block;
+        margin-top: 14px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #2E566A;
+        text-decoration: none;
+      }
+      .bois-lock-back:hover {
+        text-decoration: underline;
+      }
+      @media print {
+        #bois-lock-screen { display: none !important; }
+      }
     </style>
+    <script>
+      (function () {
+        var H = 'e563c571893f481a56c496f8c6b469aee48746f48e730c5a675143803f2dca58';
+        var K = 'bois_internal_auth_v1';
+        window.__BOIS_LOCK__ = { hash: H, key: K };
+        try {
+          if (sessionStorage.getItem(K) !== H) {
+            document.documentElement.classList.add('bois-locked');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('bois-locked');
+        }
+      })();
+    </script>
   </head>
   <body>
+    <div id="bois-lock-screen" role="dialog" aria-modal="true" aria-labelledby="bois-lock-heading">
+      <div class="bois-lock-card">
+        <img src="/logos/bs-azul-verde.png" alt="BOIS" class="bois-lock-logo" />
+        <span class="bois-lock-kicker">Acceso interno</span>
+        <h1 id="bois-lock-heading" class="bois-lock-title">Manual de Branding</h1>
+        <p class="bois-lock-sub">Ingresá la contraseña para ver esta sección privada.</p>
+        <form id="bois-lock-form" autocomplete="off">
+          <div class="bois-lock-field">
+            <input
+              id="bois-lock-input"
+              type="password"
+              class="bois-lock-input"
+              placeholder="Contraseña"
+              aria-label="Contraseña"
+              required
+            />
+            <button type="button" id="bois-lock-toggle" class="bois-lock-toggle">Ver</button>
+          </div>
+          <button type="submit" class="bois-lock-btn">Entrar</button>
+          <p id="bois-lock-error" class="bois-lock-error" role="alert"></p>
+        </form>
+        <a href="/" class="bois-lock-back">← Volver a la web</a>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var cfg = window.__BOIS_LOCK__;
+        var form = document.getElementById('bois-lock-form');
+        var input = document.getElementById('bois-lock-input');
+        var toggle = document.getElementById('bois-lock-toggle');
+        var err = document.getElementById('bois-lock-error');
+        if (!form || !input) return;
+        toggle.addEventListener('click', function () {
+          var isPwd = input.type === 'password';
+          input.type = isPwd ? 'text' : 'password';
+          toggle.textContent = isPwd ? 'Ocultar' : 'Ver';
+          input.focus();
+        });
+        async function sha256Hex(str) {
+          var buf = new TextEncoder().encode(str);
+          var digest = await crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest))
+            .map(function (b) { return b.toString(16).padStart(2, '0'); })
+            .join('');
+        }
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          err.textContent = '';
+          var val = input.value.trim();
+          try {
+            var h = await sha256Hex(val);
+            if (h === cfg.hash) {
+              try { sessionStorage.setItem(cfg.key, cfg.hash); } catch (_) {}
+              document.documentElement.classList.remove('bois-locked');
+              return;
+            }
+          } catch (_) {}
+          err.textContent = 'Contraseña incorrecta. Probá de nuevo.';
+          input.select();
+        });
+        if (document.documentElement.classList.contains('bois-locked')) {
+          setTimeout(function () { input.focus(); }, 60);
+        }
+      })();
+    </script>
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="/" class="brand-lockup" aria-label="Volver a BOIS">
@@ -2814,7 +3032,7 @@
               <div class="ig-step-row"><span class="ig-step-num">2</span> Armás tu burger como te gusta</div>
               <div class="ig-step-row"><span class="ig-step-num">3</span> Nos cae directo a WhatsApp</div>
             </div>
-            <span class="ig-link-sticker">🔗 bois-cantina.vercel.app/pedir</span>
+            <span class="ig-link-sticker">🔗 boiscantina.com.ar/pedir</span>
           `,
           foot: 'Guardala para cuando pinte',
           copyText: 'En 1 minuto ya estás comiendo: 1) /pedir 2) Armás tu burger 3) Nos cae a WhatsApp.',

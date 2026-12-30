@@ -5,7 +5,7 @@
 ## Datos Oficiales
 - **Nombre:** BOIS (café, cantina & hamburguesería)
 - **Ubicación:** Castelli 2011 esq. Tucumán (Tucumán 2900), B7602HLQ, Zona Paseo Aldrey, Mar del Plata, Provincia de Buenos Aires, Argentina
-- **Sitio web:** https://bois-cantina.vercel.app/
+- **Sitio web:** https://boiscantina.com.ar/
 - **Perfil de Google Maps:** https://www.google.com/maps/place/BOIS/@-38.0119645,-57.54876,17z/data=!3m1!4b1!4m6!3m5!1s0x9584df006451c991:0x7cdf5c4faba7a34e!8m2!3d-38.0119645!4d-57.54876!16s%2Fg%2F11xf7x3r28
 - **WhatsApp (Consultas, Pedidos y Reservas):** +54 9 2234 25-1674 (https://api.whatsapp.com/send?phone=5492234251674)
 - **Instagram:** @boisburgers (https://www.instagram.com/boisburgers/) y @boiscantina (https://www.instagram.com/boiscantina/)

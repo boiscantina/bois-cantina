@@ -1,6 +1,11 @@
 # robots.txt optimizado para SEO Local (Google) y GEO (Motores de IA)
 User-agent: *
 Allow: /
+Disallow: /branding
+Disallow: /branding.html
+Disallow: /promos-burgers
+Disallow: /promos-burgers.html
+Disallow: /promos
 
 User-agent: Googlebot
 Allow: /
@@ -24,4 +29,4 @@ User-agent: Google-Extended
 Allow: /
 
 
-Sitemap: https://bois-cantina.vercel.app/sitemap.xml
+Sitemap: https://boiscantina.com.ar/sitemap.xml
