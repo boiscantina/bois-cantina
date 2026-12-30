@@ -383,6 +383,15 @@ export const SITE_CONFIG = {
     ],
     3: [
       {
+        id: "promo-onion-tasty-bites",
+        name: "Onion BS + Tasty Bites",
+        subtitle: "2 Dobles con papas fritas",
+        burgers: ["Onion BS", "Tasty Bites"],
+        price: 35000,
+        regularPrice: 39500,
+        images: ["/images/burgers/onion-bs.jpg", "/images/burgers/tasty-bites.jpg"],
+      },
+      {
         id: "promo-onion-cheeseburger",
         name: "Onion BS + Cheeseburger",
         subtitle: "2 Dobles con papas fritas",

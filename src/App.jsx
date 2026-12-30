@@ -790,10 +790,6 @@ export default function App() {
                 </span>
               </h1>
 
-              <p className="hero-voice-lead">
-                <strong>{SITE_CONFIG.taglineClosing}</strong>
-              </p>
-
               {/* Insignia de Reputación 4.9★ entre el título y el CTA principal */}
               <a
                 href="#resenas"
