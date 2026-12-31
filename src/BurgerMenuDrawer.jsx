@@ -14,6 +14,7 @@ import {
   Truck,
   Store,
   MapPin,
+  Star,
   Banknote,
   Landmark,
   ChevronDown,
@@ -591,10 +592,17 @@ export default function BurgerMenuDrawer({
                 className="drawer-brand-logo"
               />
               <span className="drawer-brand-divider" aria-hidden="true" />
-              <span className="drawer-location-kicker">
-                <MapPin size={12} className="drawer-location-pin" aria-hidden="true" />
-                <span>Tucumán esquina Castelli - Mar del Plata</span>
-              </span>
+              <div className="drawer-header-meta">
+                <span className="drawer-location-kicker">
+                  <MapPin size={12} className="drawer-location-pin" aria-hidden="true" />
+                  <span>Tucumán esquina Castelli - Mar del Plata</span>
+                </span>
+                <span className="drawer-rating-detail">
+                  <Star size={10} fill="#D97706" color="#D97706" aria-hidden="true" />
+                  <strong>{SITE_CONFIG.googleRating.score}</strong>
+                  <span>({SITE_CONFIG.googleRating.reviewsCount} opiniones en Google)</span>
+                </span>
+              </div>
             </div>
             <button
               type="button"
@@ -644,14 +652,18 @@ export default function BurgerMenuDrawer({
                   </div>
                   {todayPromos.map((promo) => {
                     const isPromoAdded = addedAnimationId === promo.id;
+                    const savings = promo.regularPrice ? promo.regularPrice - promo.price : 0;
+                    const badgeLabel =
+                      promo.badge ||
+                      (savings > 0 ? `Ahorrás ${savings.toLocaleString('es-AR')}` : null);
                     return (
                       <div key={promo.id} className="drawer-daily-promo-row">
                         <div className="drawer-daily-promo-text">
                           <div className="drawer-daily-promo-title-row">
                             <strong>{promo.name}</strong>
-                            {promo.badge && (
+                            {badgeLabel && (
                               <span className="drawer-daily-promo-badge">
-                                {promo.badge}
+                                {badgeLabel}
                               </span>
                             )}
                           </div>

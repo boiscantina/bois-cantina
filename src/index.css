@@ -13780,9 +13780,32 @@ body {
 
 .drawer-brand-divider {
   width: 1px;
-  height: 22px;
+  height: 28px;
   background: rgba(27, 72, 96, 0.22);
   flex-shrink: 0;
+}
+
+.drawer-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drawer-rating-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: #456A7E;
+  line-height: 1.2;
+}
+
+.drawer-rating-detail strong {
+  color: #1B4860;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .drawer-header-info {
@@ -14723,6 +14746,10 @@ body {
 
   .drawer-location-kicker {
     font-size: 0.64rem;
+  }
+
+  .drawer-rating-detail {
+    font-size: 0.59rem;
   }
 
   .drawer-title {
