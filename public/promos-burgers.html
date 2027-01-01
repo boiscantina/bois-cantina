@@ -852,13 +852,129 @@
     @media print {
       body { background: #fff; padding: 0; }
       .sheet { box-shadow: none; border: none; border-radius: 0; }
-      .controls, .hero-actions, .copy-btn, .toast { display: none !important; }
+      .controls, .hero-actions, .copy-btn, .toast, .toggle-20off-panel { display: none !important; }
       .combo-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
       .combo-card { break-inside: avoid; }
       .combo-media { height: 92px; }
       .combo-body { padding: 9px 10px 10px; gap: 6px; }
       .week-box, .matrix-box { break-inside: avoid; }
       .week-grid { grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    }
+
+    /* Panel interruptor 20% OFF en la 2da burger */
+    .toggle-20off-panel {
+      margin: 0;
+      padding: 16px 26px;
+      background: #ECEFD6;
+      border-bottom: 1px solid var(--bois-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .toggle-20off-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 620px;
+    }
+    .toggle-20off-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #166534;
+    }
+    .toggle-20off-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--bois-navy);
+      margin: 0;
+    }
+    .toggle-20off-desc {
+      font-size: 12.5px;
+      color: var(--bois-navy-muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .toggle-20off-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-20off-switch {
+      appearance: none;
+      border: 2px solid var(--bois-navy);
+      background: #FFFFFF;
+      color: var(--bois-navy);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+    .btn-20off-switch .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94A3B8;
+    }
+    .btn-20off-switch.is-on {
+      background: #16A34A;
+      border-color: #15803D;
+      color: #FFFFFF;
+    }
+    .btn-20off-switch.is-on .dot {
+      background: #DCFCE7;
+      box-shadow: 0 0 0 3px rgba(220, 252, 231, 0.35);
+    }
+    .btn-20off-link {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--bois-border);
+      background: var(--bois-cream);
+      color: var(--bois-navy);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-20off-link:hover {
+      border-color: var(--bois-navy);
+    }
+    .pct-selector-group {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 1.5px solid var(--bois-border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .pct-pill {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--bois-navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .pct-pill.is-active {
+      background: var(--bois-navy);
+      color: var(--bois-cream);
     }
 
     /* Pantalla de acceso privado BOIS */
@@ -1123,6 +1239,32 @@
         </div>
       </div>
     </header>
+
+    <!-- INTERRUPTOR % OFF EN LA 2DA BURGER (10 / 15 / 20%) -->
+    <section class="toggle-20off-panel" aria-label="Control promo porcentaje OFF en la 2da burger">
+      <div class="toggle-20off-info">
+        <span class="toggle-20off-kicker">Descuento automático · Precio base (sin extras)</span>
+        <h2 class="toggle-20off-title"><span id="promo-pct-heading">20%</span> OFF en la 2da burger</h2>
+        <p class="toggle-20off-desc">
+          Protege margen: aplica en las más baratas (empate: <strong>Cheeseburger, Onion BS, Bacon Jam, Bacon BBQ</strong>).
+          Elegí <strong>10%, 15% o 20%</strong> para probarlo en este navegador. Para activarlo para todos los clientes:
+          actualizá <code>active</code> y <code>percent</code> en <code>src/config.js</code> y corré <code>subir_a_github.bat</code>.
+        </p>
+      </div>
+      <div class="toggle-20off-actions">
+        <div class="pct-selector-group" role="group" aria-label="Elegir porcentaje de descuento">
+          <button type="button" class="pct-pill" data-pct="10">10% OFF</button>
+          <button type="button" class="pct-pill" data-pct="15">15% OFF</button>
+          <button type="button" class="pct-pill is-active" data-pct="20">20% OFF</button>
+        </div>
+        <button type="button" id="btn-20off-toggle" class="btn-20off-switch" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="btn-20off-label">Desactivada</span>
+        </button>
+        <button type="button" id="btn-20off-copy" class="btn-20off-link">Copiar config</button>
+        <a href="/pedir" class="btn-20off-link">Probar en /pedir ↗</a>
+      </div>
+    </section>
 
     <!-- CONTROLS -->
     <section class="controls">
@@ -1510,6 +1652,74 @@
 
     initSelect();
     render();
+
+    // Control del % OFF en la 2da burger (10% / 15% / 20%)
+    (function () {
+      const KEY = 'bois_preview_20off_v1';
+      const PCT_KEY = 'bois_preview_20off_pct_v1';
+      const btn = document.getElementById('btn-20off-toggle');
+      const label = document.getElementById('btn-20off-label');
+      const heading = document.getElementById('promo-pct-heading');
+      const copyBtn = document.getElementById('btn-20off-copy');
+      const pctButtons = document.querySelectorAll('.pct-pill[data-pct]');
+      if (!btn || !label) return;
+
+      const isOn = () => {
+        try { return localStorage.getItem(KEY) === '1'; } catch { return false; }
+      };
+      const getPct = () => {
+        try {
+          const p = Number(localStorage.getItem(PCT_KEY));
+          return [10, 15, 20].includes(p) ? p : 20;
+        } catch {
+          return 20;
+        }
+      };
+
+      const paint = () => {
+        const on = isOn();
+        const pct = getPct();
+        if (heading) heading.textContent = pct + '%';
+        pctButtons.forEach((b) => {
+          b.classList.toggle('is-active', Number(b.getAttribute('data-pct')) === pct);
+        });
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', String(on));
+        label.textContent = on ? 'ACTIVA (' + pct + '% OFF)' : 'Desactivada';
+      };
+
+      paint();
+
+      pctButtons.forEach((b) => {
+        b.addEventListener('click', () => {
+          const pct = Number(b.getAttribute('data-pct'));
+          try { localStorage.setItem(PCT_KEY, String(pct)); } catch {}
+          paint();
+          if (typeof showToast === 'function') {
+            showToast('Descuento elegido: ' + pct + '% OFF en la 2da');
+          }
+        });
+      });
+
+      btn.addEventListener('click', () => {
+        const next = !isOn();
+        try { localStorage.setItem(KEY, next ? '1' : '0'); } catch {}
+        paint();
+        if (typeof showToast === 'function') {
+          showToast(next ? getPct() + '% OFF ACTIVADO en /pedir' : 'Promo desactivada');
+        }
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const snippet = `active: ${isOn()}, percent: ${getPct()},`;
+          try {
+            await navigator.clipboard.writeText(snippet);
+            if (typeof showToast === 'function') showToast('Copiado: ' + snippet);
+          } catch {}
+        });
+      }
+    })();
   </script>
 </body>
 </html>

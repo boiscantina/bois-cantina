@@ -50,6 +50,103 @@ function getBurgerNotePlaceholder(item, matchingBurger) {
   return `Aclaración (ej: ${hints.slice(0, 3).join(', ')}...)`;
 }
 
+const SECOND_BURGER_PREVIEW_KEY = 'bois_preview_20off_v1';
+const SECOND_BURGER_PREVIEW_PCT_KEY = 'bois_preview_20off_pct_v1';
+
+// Calcula el descuento automático en pares sobre el precio base (sin extras).
+// Protege margen: elige primero las más baratas; en empate prioriza Cheeseburger, Onion BS, Bacon Jam y Bacon BBQ.
+export function calculateSecondBurgerDiscount(cart, cfg) {
+  const percent = Number(cfg?.percent) || 0;
+  const isActive = Boolean(cfg?.active) && percent > 0;
+  const priorityIds = Array.isArray(cfg?.priorityIds) ? cfg.priorityIds : [];
+
+  const units = [];
+  cart.forEach((item) => {
+    if (item.isPromo) return;
+    const base = Number(item.basePrice) || 0;
+    const qty = Math.max(0, Number(item.quantity) || 0);
+    for (let i = 0; i < qty; i += 1) {
+      units.push({
+        burgerId: item.burgerId,
+        name: item.name,
+        size: item.size || '',
+        basePrice: base,
+      });
+    }
+  });
+
+  if (!isActive || units.length === 0) {
+    return {
+      isActive,
+      percent,
+      individualCount: units.length,
+      discountCount: 0,
+      discountAmount: 0,
+      discountedItems: [],
+      needsOneMore: false,
+    };
+  }
+
+  const discountCount = Math.floor(units.length / 2);
+  const needsOneMore = units.length % 2 === 1;
+
+  if (discountCount === 0) {
+    return {
+      isActive,
+      percent,
+      individualCount: units.length,
+      discountCount: 0,
+      discountAmount: 0,
+      discountedItems: [],
+      needsOneMore,
+    };
+  }
+
+  const priorityRank = (id) => {
+    const idx = priorityIds.indexOf(id);
+    return idx === -1 ? 999 : idx;
+  };
+
+  const sorted = [...units].sort((a, b) => {
+    if (a.basePrice !== b.basePrice) return a.basePrice - b.basePrice;
+    return priorityRank(a.burgerId) - priorityRank(b.burgerId);
+  });
+
+  const picked = sorted.slice(0, discountCount);
+  const groupedMap = new Map();
+  let discountAmount = 0;
+
+  picked.forEach((u) => {
+    const unitDiscount = Math.round(u.basePrice * (percent / 100));
+    discountAmount += unitDiscount;
+    const gKey = `${u.burgerId}_${u.size}_${unitDiscount}`;
+    if (groupedMap.has(gKey)) {
+      const existing = groupedMap.get(gKey);
+      existing.count += 1;
+      existing.totalDiscount += unitDiscount;
+    } else {
+      groupedMap.set(gKey, {
+        burgerId: u.burgerId,
+        name: u.name,
+        size: u.size,
+        count: 1,
+        unitDiscount,
+        totalDiscount: unitDiscount,
+      });
+    }
+  });
+
+  return {
+    isActive,
+    percent,
+    individualCount: units.length,
+    discountCount,
+    discountAmount,
+    discountedItems: Array.from(groupedMap.values()),
+    needsOneMore,
+  };
+}
+
 export default function BurgerMenuDrawer({
   isOpen,
   onClose,
@@ -80,7 +177,38 @@ export default function BurgerMenuDrawer({
   const [modalExtras, setModalExtras] = useState([]);
   const [modalQty, setModalQty] = useState(1);
   const [cardDraftQtys, setCardDraftQtys] = useState({});
+  const [preview20Off, setPreview20Off] = useState(() => {
+    try {
+      return localStorage.getItem(SECOND_BURGER_PREVIEW_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [preview20OffPct, setPreview20OffPct] = useState(() => {
+    try {
+      const p = Number(localStorage.getItem(SECOND_BURGER_PREVIEW_PCT_KEY));
+      return [10, 15, 20].includes(p) ? p : null;
+    } catch {
+      return null;
+    }
+  });
   const allExtras = SITE_CONFIG.burgerExtras || [];
+
+  useEffect(() => {
+    const syncPreview = () => {
+      try {
+        setPreview20Off(localStorage.getItem(SECOND_BURGER_PREVIEW_KEY) === '1');
+        const p = Number(localStorage.getItem(SECOND_BURGER_PREVIEW_PCT_KEY));
+        setPreview20OffPct([10, 15, 20].includes(p) ? p : null);
+      } catch {
+        setPreview20Off(false);
+        setPreview20OffPct(null);
+      }
+    };
+    syncPreview();
+    window.addEventListener('storage', syncPreview);
+    return () => window.removeEventListener('storage', syncPreview);
+  }, [isOpen]);
 
   const getDraftQty = (burgerId) => Math.max(1, cardDraftQtys[burgerId] || 1);
 
@@ -471,7 +599,21 @@ export default function BurgerMenuDrawer({
   const totalBurgers = cart.reduce((sum, item) => sum + item.quantity * (item.isPromo ? 2 : 1), 0);
   const totalItems = totalBurgers;
   const hasPromoInCart = cart.some((item) => item.isPromo);
-  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const rawSecondPromoCfg = SITE_CONFIG.secondBurgerDiscount || { active: false, percent: 20, priorityIds: [] };
+  const effectivePercent =
+    !rawSecondPromoCfg.active && preview20Off && preview20OffPct
+      ? preview20OffPct
+      : rawSecondPromoCfg.percent || 20;
+  const effectiveSecondPromoCfg = {
+    ...rawSecondPromoCfg,
+    active: Boolean(rawSecondPromoCfg.active) || preview20Off,
+    percent: effectivePercent,
+  };
+  const subtotalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const secondBurgerPromo = calculateSecondBurgerDiscount(cart, effectiveSecondPromoCfg);
+  const secondBurgerDiscountAmount = secondBurgerPromo.discountAmount;
+  const totalPrice = Math.max(0, subtotalPrice - secondBurgerDiscountAmount);
+  const secondBurgerLabel = `${effectivePercent}% OFF en la 2da burger`;
 
   // Link formateado para WhatsApp con modalidad, dirección y forma de pago
   const buildWhatsAppUrl = () => {
@@ -504,7 +646,17 @@ export default function BurgerMenuDrawer({
       }
     });
 
-    msg += `\n💰 *Total: $${totalPrice.toLocaleString('es-AR')}*\n`;
+    if (secondBurgerDiscountAmount > 0) {
+      msg += `\nSubtotal: $${subtotalPrice.toLocaleString('es-AR')}\n`;
+      msg += `🔥 *${secondBurgerLabel}:* -$${secondBurgerDiscountAmount.toLocaleString('es-AR')}\n`;
+      secondBurgerPromo.discountedItems.forEach((d) => {
+        const dSize = d.size ? ` (${d.size.charAt(0).toUpperCase() + d.size.slice(1)})` : '';
+        msg += `   ↳ Aplica en: ${d.count}x ${d.name}${dSize} (-$${d.totalDiscount.toLocaleString('es-AR')})\n`;
+      });
+      msg += `💰 *Total: $${totalPrice.toLocaleString('es-AR')}*\n`;
+    } else {
+      msg += `\n💰 *Total: $${totalPrice.toLocaleString('es-AR')}*\n`;
+    }
     if (orderType === 'delivery') {
       msg += `_(+ envío según zona)_\n`;
     }
@@ -643,6 +795,18 @@ export default function BurgerMenuDrawer({
                   <strong>Medallón veggie</strong> y <strong>pan sin TACC</strong> disponibles (aclaralo al confirmar).
                 </span>
               </div>
+
+              {secondBurgerPromo.isActive && (
+                <div className="drawer-20off-banner" role="status">
+                  <div className="drawer-20off-banner-main">
+                    <span className="drawer-20off-pill">{effectiveSecondPromoCfg.percent}% OFF</span>
+                    <span>
+                      <strong>{secondBurgerLabel}</strong>
+                      <small>Se aplica automático al armar tu pedido</small>
+                    </span>
+                  </div>
+                </div>
+              )}
 
               {todayPromos.length > 0 && (
                 <div className="drawer-daily-promo-box">
@@ -864,6 +1028,21 @@ export default function BurgerMenuDrawer({
             </div>
 
             {/* BARRA DE PASOS + PIE COMPACTO EN PASO 1 */}
+            {secondBurgerPromo.isActive && cart.length > 0 && (
+              secondBurgerDiscountAmount > 0 ? (
+                <div className="drawer-savings-bar is-active">
+                  <span>
+                    🎉 <strong>¡Ahorrás ${secondBurgerDiscountAmount.toLocaleString('es-AR')}!</strong> ({secondBurgerLabel})
+                  </span>
+                </div>
+              ) : secondBurgerPromo.needsOneMore ? (
+                <div className="drawer-savings-bar is-nudge">
+                  <span>
+                    🔥 Sumá <strong>1 burger más</strong> y llevate <strong>{effectiveSecondPromoCfg.percent || 20}% OFF</strong> en la segunda
+                  </span>
+                </div>
+              ) : null
+            )}
             {stepperBar}
             <footer className="drawer-footer drawer-footer-compact">
               {cart.length > 0 ? (
@@ -873,6 +1052,11 @@ export default function BurgerMenuDrawer({
                       🍔 {totalBurgers} {totalBurgers === 1 ? 'burger' : 'burgers'} con papas
                     </span>
                     <strong className="drawer-footer-total-price">
+                      {secondBurgerDiscountAmount > 0 && (
+                        <s className="drawer-footer-old-total">
+                          ${subtotalPrice.toLocaleString('es-AR')}
+                        </s>
+                      )}
                       ${totalPrice.toLocaleString('es-AR')}
                     </strong>
                   </div>
@@ -1175,8 +1359,53 @@ export default function BurgerMenuDrawer({
                   })}
                 </div>
 
+                {/* RESUMEN DE AHORRO 20% OFF EN LA 2DA BURGER */}
+                {secondBurgerPromo.isActive && secondBurgerDiscountAmount > 0 && (
+                  <div className="checkout-discount-box">
+                    <div className="checkout-discount-row is-sub">
+                      <span>Subtotal</span>
+                      <span>${subtotalPrice.toLocaleString('es-AR')}</span>
+                    </div>
+                    <div className="checkout-discount-row is-off">
+                      <span className="checkout-discount-label">
+                        <span className="drawer-daily-promo-badge">
+                          Ahorrás {secondBurgerDiscountAmount.toLocaleString('es-AR')}
+                        </span>
+                        <strong>{secondBurgerLabel}</strong>
+                      </span>
+                      <strong>-${secondBurgerDiscountAmount.toLocaleString('es-AR')}</strong>
+                    </div>
+                    <div className="checkout-discount-items">
+                      {secondBurgerPromo.discountedItems
+                        .map((d) => {
+                          const dSize = d.size ? ` (${d.size.charAt(0).toUpperCase() + d.size.slice(1)})` : '';
+                          return `${d.count}x ${d.name}${dSize}: -$${d.totalDiscount.toLocaleString('es-AR')}`;
+                        })
+                        .join(' · ')}
+                    </div>
+                  </div>
+                )}
+
+                {/* AVISO PARA SUMAR 1 BURGER Y ACTIVAR EL 20% OFF */}
+                {secondBurgerPromo.isActive && secondBurgerDiscountAmount === 0 && secondBurgerPromo.needsOneMore && (
+                  <div className="checkout-promo-upsell is-20off-nudge">
+                    <div className="checkout-promo-upsell-text">
+                      <span className="checkout-promo-upsell-kicker">🔥 {secondBurgerLabel}</span>
+                      <strong>Sumá 1 burger más y activá el descuento automático</strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-checkout-upsell-add"
+                      onClick={() => setStep('catalog')}
+                    >
+                      <Plus size={13} />
+                      <span>Elegir</span>
+                    </button>
+                  </div>
+                )}
+
                 {/* TIP INTELIGENTE DE AHORRO CON LA PROMO DE HOY (SI LLEVA 1 BURGER Y SIN PROMO) */}
-                {totalItems === 1 && !cart.some((i) => i.isPromo) && todayPromos.length > 0 && (
+                {!secondBurgerPromo.isActive && totalItems === 1 && !cart.some((i) => i.isPromo) && todayPromos.length > 0 && (
                   <div className="checkout-promo-upsell">
                     <div className="checkout-promo-upsell-text">
                       <span className="checkout-promo-upsell-kicker">🔥 ¿Sabías? Promo de hoy {todayDayLabel}</span>
@@ -1206,9 +1435,17 @@ export default function BurgerMenuDrawer({
                     🍔 {totalBurgers} {totalBurgers === 1 ? 'burger' : 'burgers'} con papas
                   </span>
                   <strong className="drawer-footer-total-price">
+                    {secondBurgerDiscountAmount > 0 && (
+                      <s className="drawer-footer-old-total">
+                        ${subtotalPrice.toLocaleString('es-AR')}
+                      </s>
+                    )}
                     ${totalPrice.toLocaleString('es-AR')}
                   </strong>
                   <span className="drawer-footer-shipping-note">
+                    {secondBurgerDiscountAmount > 0
+                      ? `Ahorrás $${secondBurgerDiscountAmount.toLocaleString('es-AR')} · `
+                      : ''}
                     {orderType === 'delivery' ? '+ envío según zona' : 'Retiro sin cargo'}
                   </span>
                 </div>

@@ -346,6 +346,16 @@ export const SITE_CONFIG = {
     { id: "medallon", name: "Medallón", price: 4000 },
   ],
 
+  // Descuento automático: 20% OFF en la 2da burger (sobre precio base sin extras).
+  // Siempre protege margen: aplica a la de menor valor (desempate: Cheeseburger, Onion BS, Bacon Jam, Bacon BBQ).
+  // Para activarlo/apagarlo para todos los clientes: cambiá active a true/false y corré subir_a_github.bat.
+  secondBurgerDiscount: {
+    active: false,
+    percent: 20,
+    label: "20% OFF en la 2da burger",
+    priorityIds: ["cheeseburger", "onion-bs", "bacon-jam", "bacon-bbq"],
+  },
+
   // Promos exclusivas por día de la semana (0 = Domingo ... 6 = Sábado) — 2 Dobles con papas por $35.000
   dailyBurgerPromos: {
     1: [
