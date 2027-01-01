@@ -424,6 +424,24 @@ export const SITE_CONFIG = {
     ],
     5: [
       {
+        id: "promo-cheeseburger-onion-bs-vie",
+        name: "Cheeseburger + Onion BS",
+        subtitle: "2 Dobles con papas fritas",
+        burgers: ["Cheeseburger", "Onion BS"],
+        price: 35000,
+        regularPrice: 37000,
+        images: ["/images/burgers/cheeseburger.jpg", "/images/burgers/onion-bs.jpg"],
+      },
+      {
+        id: "promo-bacon-bbq-bacon-jam-vie",
+        name: "Bacon BBQ + Bacon Jam",
+        subtitle: "2 Dobles con papas fritas",
+        burgers: ["Bacon BBQ", "Bacon Jam"],
+        price: 35000,
+        regularPrice: 38000,
+        images: ["/images/burgers/bacon-bbq.jpg", "/images/burgers/bacon-jam.jpg"],
+      },
+      {
         id: "promo-2-bacon-bbq",
         name: "2 Bacon BBQ",
         subtitle: "2 Dobles con papas fritas",
